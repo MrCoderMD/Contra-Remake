@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://cep056bsmxqdc"]
+
+[ext_resource type="Script" uid="uid://dfjqrrydef52u" path="res://Scripts/stage_transition.gd" id="1_uqvuv"]
+[ext_resource type="LabelSettings" uid="uid://8km75gk3x115" path="res://content_label.tres" id="2_daq8l"]
+
+[node name="StageTransition" type="Control" unique_id=1360105693]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_uqvuv")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1501096669]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="Lives" type="Label" parent="MarginContainer" unique_id=864660116]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+text = "
+REST 3"
+label_settings = ExtResource("2_daq8l")
+
+[node name="Stage" type="Label" parent="MarginContainer" unique_id=735893229]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "STAGE 1
+
+JUNGLE"
+label_settings = ExtResource("2_daq8l")
+
+[node name="Score" type="Label" parent="MarginContainer" unique_id=1251176215]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+text = "  0
+
+HI 20000"
+label_settings = ExtResource("2_daq8l")
+
+[node name="FadeTimer" type="Timer" parent="." unique_id=2086640671]
+wait_time = 0.25
+autostart = true
+
+[connection signal="timeout" from="FadeTimer" to="." method="_on_fade_timer_timeout"]

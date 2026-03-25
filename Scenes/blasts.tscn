@@ -1,0 +1,77 @@
+[gd_scene load_steps=12 format=3 uid="uid://bglia8siyng34"]
+
+[ext_resource type="Texture2D" uid="uid://ch5t7y8fjm0uv" path="res://Images/blast_11.png" id="1_gjb6i"]
+[ext_resource type="Texture2D" uid="uid://b1h7isd3b3lqs" path="res://Images/blast_12.png" id="2_sc6oa"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aylda"]
+atlas = ExtResource("1_gjb6i")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4x8lm"]
+atlas = ExtResource("1_gjb6i")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lmwdg"]
+atlas = ExtResource("1_gjb6i")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_blldn"]
+atlas = ExtResource("1_gjb6i")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ihb1"]
+atlas = ExtResource("2_sc6oa")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gp7ha"]
+atlas = ExtResource("2_sc6oa")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_01qp5"]
+atlas = ExtResource("2_sc6oa")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fd06e"]
+atlas = ExtResource("2_sc6oa")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ftjmh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aylda")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4x8lm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lmwdg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_blldn")
+}],
+"loop": false,
+"name": &"red",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ihb1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gp7ha")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_01qp5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fd06e")
+}],
+"loop": false,
+"name": &"yellow",
+"speed": 6.0
+}]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D"]
+sprite_frames = SubResource("SpriteFrames_ftjmh")
+animation = &"red"

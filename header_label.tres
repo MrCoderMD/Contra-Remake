@@ -1,0 +1,8 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://cdnem6pgnaa70"]
+
+[ext_resource type="FontFile" uid="uid://dsbpnw1b1xb15" path="res://PressStart2P.ttf" id="1_1epuw"]
+
+[resource]
+line_spacing = 10.0
+font = ExtResource("1_1epuw")
+font_color = Color(0.53333336, 0.53333336, 0.53333336, 1)

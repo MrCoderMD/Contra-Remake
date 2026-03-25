@@ -1,0 +1,21 @@
+extends Node2D
+class_name Level
+
+@onready var bill=self.get_node("Bill")
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	set_sound()
+	await get_tree().create_timer(0.5).timeout
+	bill.has_control=true
+	
+func _process(_delta: float) -> void:
+	if bill.global_position.y>self.get_node("CameraFollower/Camera2D").global_position.y+180:
+		if bill.state!=bill.get_node("StateMachine/Death"):
+			bill.get_node("StateMachine/Death").enter()
+
+func resume_music():
+	self.get_node("CameraFollower/BgMusic").play()
+
+func set_sound():
+	var sound=Config.load_game_settings()
+	self.get_node("CameraFollower/BgMusic").volume_linear=sound["music_volume"]*0.01

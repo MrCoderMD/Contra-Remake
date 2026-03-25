@@ -1,0 +1,134 @@
+[gd_scene load_steps=18 format=3 uid="uid://c54ysp7yey4rv"]
+
+[ext_resource type="Script" uid="uid://7yuqt34k2pt0" path="res://Scripts/wall_capsule.gd" id="1_wuk20"]
+[ext_resource type="Texture2D" uid="uid://b1h7isd3b3lqs" path="res://Images/blast_12.png" id="2_j8do6"]
+[ext_resource type="Texture2D" uid="uid://bwxi1i6uuf43i" path="res://Images/NES - Contra - Enemies & Bosses - Turrets.png" id="2_vjvdd"]
+[ext_resource type="Texture2D" uid="uid://cide4qwt1qblf" path="res://Images/wall_capsule.png" id="3_j8do6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_488ya"]
+atlas = ExtResource("2_j8do6")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a131v"]
+atlas = ExtResource("2_j8do6")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1jtgq"]
+atlas = ExtResource("2_j8do6")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ern6v"]
+atlas = ExtResource("2_j8do6")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ek2c7"]
+atlas = ExtResource("2_vjvdd")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8gdvk"]
+atlas = ExtResource("3_j8do6")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q07j6"]
+atlas = ExtResource("3_j8do6")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b707a"]
+atlas = ExtResource("3_j8do6")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h8os7"]
+atlas = ExtResource("2_vjvdd")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x1ygy"]
+atlas = ExtResource("2_vjvdd")
+region = Rect2(33, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s5luo"]
+atlas = ExtResource("2_vjvdd")
+region = Rect2(66, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_488ya"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_488ya")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a131v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1jtgq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ern6v")
+}],
+"loop": false,
+"name": &"blast",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ek2c7")
+}],
+"loop": false,
+"name": &"closed",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8gdvk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q07j6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b707a")
+}],
+"loop": true,
+"name": &"open",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h8os7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x1ygy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s5luo")
+}],
+"loop": false,
+"name": &"opening",
+"speed": 3.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a131v"]
+size = Vector2(32, 32)
+
+[node name="WallCapsule" type="Area2D"]
+scale = Vector2(1.5, 1.5)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_wuk20")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_488ya")
+animation = &"blast"
+autoplay = "closed"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_a131v")
+
+[node name="Activate" type="Timer" parent="."]
+wait_time = 3.0
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+rect = Rect2(13, -1, 3, 1)
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="timeout" from="Activate" to="." method="_on_activate_timeout"]
+[connection signal="screen_entered" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

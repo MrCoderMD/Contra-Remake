@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://b1naa4xccceer"]
+
+[ext_resource type="Script" uid="uid://c32w10yhvke" path="res://Scripts/title_screen.gd" id="1_4gxqj"]
+[ext_resource type="Texture2D" uid="uid://by6dtfwqmy86m" path="res://Images/title_screen.png" id="1_p3fck"]
+[ext_resource type="FontFile" uid="uid://dsbpnw1b1xb15" path="res://PressStart2P.ttf" id="2_p3fck"]
+[ext_resource type="AudioStream" uid="uid://bv0cc7vjciugc" path="res://Sounds/1 - Title Screen.mp3" id="4_twnyg"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_twnyg"]
+font = ExtResource("2_p3fck")
+font_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p3fck"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4gxqj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4gxqj"]
+bg_color = Color(0, 0, 0, 1)
+border_width_top = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_twnyg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_twnyg"]
+bg_color = Color(0, 0, 0, 1)
+border_width_top = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+
+[node name="TitleScreen" type="Node2D" unique_id=1304470506]
+script = ExtResource("1_4gxqj")
+
+[node name="Title" type="Sprite2D" parent="." unique_id=1980379494]
+position = Vector2(829.75, 180)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("1_p3fck")
+
+[node name="ColorRect" type="ColorRect" parent="Title" unique_id=2011115314]
+offset_left = -88.666664
+offset_top = 31.333334
+offset_right = 10.000008
+offset_bottom = 73.99999
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="Title" unique_id=1751286872]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -146.5
+offset_top = -142.5
+offset_right = -106.5
+offset_bottom = -119.5
+grow_horizontal = 2
+grow_vertical = 0
+text = "A REMAKE PROJECT BY MR.MD"
+label_settings = SubResource("LabelSettings_twnyg")
+horizontal_alignment = 1
+
+[node name="Control" type="Control" parent="." unique_id=1787036814]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 176.0
+offset_top = 217.0
+offset_right = 329.0
+offset_bottom = 299.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=1285096521]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Play" type="Button" parent="Control/VBoxContainer" unique_id=122193362]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_p3fck")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_p3fck")
+text = "PLAY DEMO"
+
+[node name="VSeparator" type="VSeparator" parent="Control/VBoxContainer" unique_id=1769790174]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_4gxqj")
+
+[node name="Settings" type="Button" parent="Control/VBoxContainer" unique_id=257975249]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_p3fck")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_4gxqj")
+text = "SETTINGS"
+
+[node name="VSeparator2" type="VSeparator" parent="Control/VBoxContainer" unique_id=1110676090]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_twnyg")
+
+[node name="Quit" type="Button" parent="Control/VBoxContainer" unique_id=997710784]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_p3fck")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_twnyg")
+text = "QUIT"
+
+[node name="BgMusic" type="AudioStreamPlayer2D" parent="." unique_id=437535446]
+stream = ExtResource("4_twnyg")
+
+[connection signal="pressed" from="Control/VBoxContainer/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Control/VBoxContainer/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="Control/VBoxContainer/Quit" to="." method="_on_quit_pressed"]

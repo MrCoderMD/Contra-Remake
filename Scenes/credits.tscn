@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://bs2rp7doiorv8"]
+
+[ext_resource type="Script" uid="uid://copyhv1axc5ro" path="res://Scripts/credits.gd" id="1_ccovl"]
+[ext_resource type="LabelSettings" uid="uid://cdnem6pgnaa70" path="res://header_label.tres" id="1_gryuy"]
+[ext_resource type="FontFile" uid="uid://dsbpnw1b1xb15" path="res://PressStart2P.ttf" id="2_ccovl"]
+
+[node name="Credits" type="CanvasLayer" unique_id=2042977871]
+script = ExtResource("1_ccovl")
+
+[node name="Label" type="Label" parent="." unique_id=799111111]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -344.0
+offset_top = 47.0
+offset_right = 344.0
+offset_bottom = 193.0
+grow_horizontal = 2
+text = "THANK YOU FOR PLAYING THIS DEMO.
+THIS DEMO CONTAINS ONLY THE FIRST STAGE
+ OF THE GAME TO CHECK FOR MECHANICS.
+IF YOU FIND ANY ISSUES, YOU CAN TELL ME
+ABOUT IT ON THE LINK GIVEN BELOW.
+THANK YOU FOR PLAYING!!!"
+label_settings = ExtResource("1_gryuy")
+horizontal_alignment = 1
+autowrap_mode = 1
+
+[node name="Button" type="Button" parent="." unique_id=1291423462]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -79.0
+offset_top = -88.0
+offset_right = 79.0
+offset_bottom = -57.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.53333336, 0.53333336, 0.53333336, 1)
+theme_override_fonts/font = ExtResource("2_ccovl")
+text = "GO TO MAIN MENU"
+
+[node name="LinkButton" type="LinkButton" parent="." unique_id=531133980]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -146.0
+offset_top = -40.0
+offset_right = 146.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.53333336, 0.53333336, 0.53333336, 1)
+theme_override_fonts/font = ExtResource("2_ccovl")
+theme_override_font_sizes/font_size = 11
+text = "Click here to access my other projects"
+underline = 2
+uri = "https://www.github.com/MrCoderMD"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

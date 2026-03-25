@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://b7xhdwqa4lbij"]
+
+[ext_resource type="PackedScene" uid="uid://bl86e4brni0f3" path="res://Scenes/ui.tscn" id="1_l756w"]
+[ext_resource type="PackedScene" uid="uid://kxkgd745ole0" path="res://Scenes/stage_1.tscn" id="2_pu3va"]
+
+[node name="MainGame" type="CanvasLayer" unique_id=856595500]
+
+[node name="UI" parent="." unique_id=1787892788 instance=ExtResource("1_l756w")]
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=754587222]
+size = Vector2i(480, 360)
+
+[node name="Stage1" parent="SubViewport" unique_id=1261559871 instance=ExtResource("2_pu3va")]

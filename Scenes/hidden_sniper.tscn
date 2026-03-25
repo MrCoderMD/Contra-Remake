@@ -1,0 +1,162 @@
+[gd_scene format=3 uid="uid://cl81tas5kbbyc"]
+
+[ext_resource type="Script" uid="uid://cwkqttc3s1slk" path="res://Scripts/hidden_sniper.gd" id="1_xrpvi"]
+[ext_resource type="Texture2D" uid="uid://dgv7lwm2qijvs" path="res://Images/192883.png" id="2_67x1u"]
+[ext_resource type="Texture2D" uid="uid://6eracvgi10y0" path="res://Images/blast_21.png" id="3_jr07q"]
+[ext_resource type="Script" uid="uid://bls2tscpjgl6k" path="res://Scripts/state_machine.gd" id="3_lwayg"]
+[ext_resource type="Script" uid="uid://c0ki4j2pfa66g" path="res://Scripts/hidden.gd" id="4_67x1u"]
+[ext_resource type="Script" uid="uid://42bj607oeclx" path="res://Scripts/crouch.gd" id="5_s11yb"]
+[ext_resource type="Script" uid="uid://bskjfauvr7jfw" path="res://Scripts/stand.gd" id="6_jr07q"]
+[ext_resource type="AudioStream" uid="uid://dsnnlamlymtor" path="res://Sounds/enemy-hit2.wav" id="8_hmn4v"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s11yb"]
+atlas = ExtResource("2_67x1u")
+region = Rect2(454, 17, 24, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nj4t3"]
+atlas = ExtResource("3_jr07q")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_52far"]
+atlas = ExtResource("3_jr07q")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0efve"]
+atlas = ExtResource("3_jr07q")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jr07q"]
+atlas = ExtResource("2_67x1u")
+region = Rect2(504, 17, 18, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hmn4v"]
+atlas = ExtResource("2_67x1u")
+region = Rect2(411, 17, 18, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q1b4d"]
+atlas = ExtResource("2_67x1u")
+region = Rect2(411, 17, 18, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fu6ec"]
+atlas = ExtResource("2_67x1u")
+region = Rect2(429, 17, 23, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f3mad"]
+atlas = ExtResource("2_67x1u")
+region = Rect2(411, 17, 18, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x3ha7"]
+atlas = ExtResource("2_67x1u")
+region = Rect2(479, 17, 18, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mxqnp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s11yb")
+}],
+"loop": false,
+"name": &"crouch",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nj4t3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_52far")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0efve")
+}],
+"loop": false,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jr07q")
+}],
+"loop": false,
+"name": &"dstand",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hmn4v")
+}],
+"loop": false,
+"name": &"hidden",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q1b4d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fu6ec")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s11yb")
+}],
+"loop": false,
+"name": &"to_crouch",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f3mad")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s11yb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x3ha7")
+}],
+"loop": false,
+"name": &"to_stand",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fmgxo"]
+size = Vector2(20, 15)
+
+[node name="HiddenSniper" type="Area2D" unique_id=473292953]
+collision_layer = 6
+collision_mask = 0
+script = ExtResource("1_xrpvi")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=738180494]
+sprite_frames = SubResource("SpriteFrames_mxqnp")
+animation = &"hidden"
+autoplay = "hidden"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1902219092]
+position = Vector2(0, 8.5)
+shape = SubResource("RectangleShape2D_fmgxo")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=594986153]
+position = Vector2(-9, -11.5)
+
+[node name="StateMachine" type="Node" parent="." unique_id=1818402438]
+script = ExtResource("3_lwayg")
+
+[node name="Hidden" type="Node" parent="StateMachine" unique_id=1411354947]
+script = ExtResource("4_67x1u")
+
+[node name="Crouch" type="Node" parent="StateMachine" unique_id=873032779]
+script = ExtResource("5_s11yb")
+
+[node name="Stand" type="Node" parent="StateMachine" unique_id=2112190738]
+script = ExtResource("6_jr07q")
+
+[node name="ChangeState" type="Timer" parent="." unique_id=769099363]
+wait_time = 3.0
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1857214481]
+rect = Rect2(-10, -10, 2, 20)
+
+[node name="DmgSnd" type="AudioStreamPlayer2D" parent="." unique_id=1848501786]
+stream = ExtResource("8_hmn4v")
+
+[connection signal="timeout" from="ChangeState" to="." method="_on_change_state_timeout"]

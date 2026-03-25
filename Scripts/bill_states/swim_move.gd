@@ -1,0 +1,28 @@
+extends State
+
+func enter():
+	parent.timer_start.emit()
+	parent.state=self
+
+func process_physics(_delta:float):
+	if parent.is_on_floor():
+		parent.collision.shape.height=32
+		parent.collision.position=Vector2(1,1)
+		parent.upper.offset.y=-16
+		parent.lower.visible=true
+		$"../Idle".enter()
+		
+	if parent.direction.x==0:
+		$"../SwimIdle".enter()
+		
+	elif parent.direction.y>0:
+		$"../Drowned".enter()
+		
+	elif parent.direction.y<0:
+		parent.upper.play("swim_dshoot")
+		parent.marker.position.y=-32
+		
+	elif parent.direction.y==0:
+		if !parent.shoot_anim:
+			parent.upper.play("swim_idle")
+	

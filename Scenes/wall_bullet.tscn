@@ -1,0 +1,80 @@
+[gd_scene load_steps=12 format=3 uid="uid://b7yil1kjdkfcn"]
+
+[ext_resource type="Script" uid="uid://cahtuyygc735g" path="res://Scripts/wall_bullet.gd" id="1_c647q"]
+[ext_resource type="Texture2D" uid="uid://ch5t7y8fjm0uv" path="res://Images/blast_11.png" id="2_8otgx"]
+[ext_resource type="Texture2D" uid="uid://dd4j0x4wfl74b" path="res://Images/wall_bullet.png" id="3_ocpxe"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jyi4n"]
+atlas = ExtResource("2_8otgx")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_crhbn"]
+atlas = ExtResource("2_8otgx")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5t133"]
+atlas = ExtResource("2_8otgx")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7fo4t"]
+atlas = ExtResource("2_8otgx")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3j6ly"]
+atlas = ExtResource("3_ocpxe")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4u1gy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jyi4n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_crhbn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5t133")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7fo4t")
+}],
+"loop": false,
+"name": &"blast",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3j6ly")
+}],
+"loop": false,
+"name": &"default",
+"speed": 0.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_b4pe4"]
+radius = 3.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vsycw"]
+radius = 4.5
+
+[node name="WallBullet" type="RigidBody2D"]
+linear_velocity = Vector2(0, -32)
+script = ExtResource("1_c647q")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_4u1gy")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_b4pe4")
+
+[node name="HurtBox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox"]
+shape = SubResource("CircleShape2D_vsycw")
+debug_color = Color(0.5862383, 0.50781864, 0.576713, 0.41960785)
+
+[connection signal="body_entered" from="HurtBox" to="." method="_on_hurt_box_body_entered"]

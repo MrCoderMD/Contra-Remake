@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://btnj0b0gk6bnb"]
+
+[ext_resource type="Texture2D" uid="uid://bwxi1i6uuf43i" path="res://Images/NES - Contra - Enemies & Bosses - Turrets.png" id="1_c8vqn"]
+[ext_resource type="Script" uid="uid://4d7grwqro7je" path="res://Scripts/gulcan.gd" id="1_v1yt4"]
+[ext_resource type="Texture2D" uid="uid://ch5t7y8fjm0uv" path="res://Images/blast_11.png" id="3_bicb2"]
+[ext_resource type="AudioStream" uid="uid://dtpk38ehjkogl" path="res://Sounds/enemy-hit.mp3" id="4_a55kd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0p2y4"]
+atlas = ExtResource("3_bicb2")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b2jok"]
+atlas = ExtResource("3_bicb2")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lv7q4"]
+atlas = ExtResource("3_bicb2")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4xc04"]
+atlas = ExtResource("3_bicb2")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8arl2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0p2y4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b2jok")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lv7q4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4xc04")
+}],
+"loop": false,
+"name": &"blast",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v1yt4"]
+size = Vector2(48, 48)
+
+[node name="Gulcan" type="Area2D" unique_id=1712346785]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_v1yt4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=641712949]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("1_c8vqn")
+region_enabled = true
+region_rect = Rect2(0, 32, 32, 32)
+
+[node name="DeathAnimation" type="AnimatedSprite2D" parent="." unique_id=1821125737]
+visible = false
+scale = Vector2(1.5, 1.5)
+sprite_frames = SubResource("SpriteFrames_8arl2")
+animation = &"blast"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1314995109]
+shape = SubResource("RectangleShape2D_v1yt4")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=142618063]
+position = Vector2(-24, 0)
+
+[node name="Activate" type="Timer" parent="." unique_id=1810669946]
+wait_time = 2.0
+autostart = true
+
+[node name="DmgSnd" type="AudioStreamPlayer2D" parent="." unique_id=96319098]
+stream = ExtResource("4_a55kd")
+
+[connection signal="timeout" from="Activate" to="." method="_on_activate_timeout"]

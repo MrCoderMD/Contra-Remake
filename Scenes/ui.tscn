@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://bl86e4brni0f3"]
+
+[ext_resource type="PackedScene" uid="uid://t7f7copm1cc8" path="res://Scenes/joy_stick.tscn" id="1_2246s"]
+[ext_resource type="Script" uid="uid://bhirfoipdxtow" path="res://Scripts/ui.gd" id="1_q7pk6"]
+[ext_resource type="Texture2D" uid="uid://bwuf2o33d63p5" path="res://Images/UI/ui_jump.png" id="2_q7pk6"]
+[ext_resource type="Texture2D" uid="uid://c3tnt4l6qjcux" path="res://Images/UI/ShootButton.png" id="3_m78vo"]
+[ext_resource type="Texture2D" uid="uid://djqjphit0xkwg" path="res://Images/UI/PauseButton.png" id="4_smcll"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ryf15"]
+radius = 38.4
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mmixe"]
+radius = 40.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nt8jn"]
+radius = 16.0
+
+[node name="UI" type="CanvasLayer" unique_id=1787892788]
+script = ExtResource("1_q7pk6")
+
+[node name="joystick" parent="." unique_id=87661162 instance=ExtResource("1_2246s")]
+position = Vector2(91, 272)
+
+[node name="jump" type="TouchScreenButton" parent="." unique_id=234471013]
+position = Vector2(568, 196)
+shape = SubResource("CircleShape2D_ryf15")
+action = "ui_accept"
+
+[node name="Sprite2D" type="Sprite2D" parent="jump" unique_id=493947795]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_q7pk6")
+
+[node name="shoot" type="TouchScreenButton" parent="." unique_id=1315302967]
+position = Vector2(513, 296)
+shape = SubResource("CircleShape2D_mmixe")
+action = "ui_shoot"
+
+[node name="Sprite2D" type="Sprite2D" parent="shoot" unique_id=880982635]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_m78vo")
+
+[node name="pause" type="TouchScreenButton" parent="." unique_id=799045399]
+position = Vector2(612, 25)
+shape = SubResource("CircleShape2D_nt8jn")
+action = "ui_cancel"
+
+[node name="Sprite2D" type="Sprite2D" parent="pause" unique_id=1817795597]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("4_smcll")

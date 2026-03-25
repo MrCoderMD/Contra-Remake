@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cqsflqdrqdmqb"
+path="res://.godot/imported/2 - Jungle  Hangar (Stages 1  7).mp3-2ff06987689603a82a3f1443b5d00b6d.mp3str"
+
+[deps]
+
+source_file="res://Sounds/2 - Jungle  Hangar (Stages 1  7).mp3"
+dest_files=["res://.godot/imported/2 - Jungle  Hangar (Stages 1  7).mp3-2ff06987689603a82a3f1443b5d00b6d.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
