@@ -1,2 +1,14 @@
-res://Scenes/pause_menu.tscn
+res://Scenes/bill.tscn
+res://Scripts/stage_6.gdshader
+res://Scripts/gordea.gdshader
 res://Scripts/blur_shader.gdshader
+res://Scripts/main_game.gdshader
+res://stage_6.tres
+res://Scripts/bill.gd
+res://Scenes/bill_3d.tscn
+res://Scenes/stage_2.tscn
+res://Scripts/bill_states/idle.gd
+res://Scripts/bill_states/jump.gd
+res://Scripts/bill_states/prone.gd
+res://Scripts/bill_states/run.gd
+res://Scripts/bill_states/death.gd

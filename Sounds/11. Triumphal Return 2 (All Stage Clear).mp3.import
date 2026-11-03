@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://er21ht87fiad"
+path="res://.godot/imported/11. Triumphal Return 2 (All Stage Clear).mp3-b60a1f007a979cae1f25051e374ba5ac.mp3str"
+
+[deps]
+
+source_file="res://Sounds/11. Triumphal Return 2 (All Stage Clear).mp3"
+dest_files=["res://.godot/imported/11. Triumphal Return 2 (All Stage Clear).mp3-b60a1f007a979cae1f25051e374ba5ac.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -19,11 +19,11 @@ func _on_change_state_timeout() -> void:
 	if state==$StateMachine/Hidden:
 		final_state.enter()
 		await get_tree().create_timer(0.5).timeout
-		self.set_collision_layer_value(2,true)
+		self.set_collision_layer_value(6,true)
 	else:
 		$StateMachine/Hidden.enter()
 		await get_tree().create_timer(0.5).timeout
-		self.set_collision_layer_value(2,false)
+		self.set_collision_layer_value(6,false)
 		
 func death():
 	$ChangeState.stop()
@@ -35,7 +35,3 @@ func death():
 	anim.play("death")
 	await anim.animation_finished
 	self.queue_free()
-
-
-func _on_visible_on_screen_notifier_2d_screen_entered() -> void:
-	pass # Replace with function body.

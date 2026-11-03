@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://cl0tgww7hsuq4"]
+[gd_scene format=3 uid="uid://cl0tgww7hsuq4"]
 
 [ext_resource type="Script" uid="uid://bc4nlr4xsd73r" path="res://Scripts/bullet_laser.gd" id="1_p34fn"]
 [ext_resource type="Texture2D" uid="uid://bm5rr25w0se66" path="res://Images/bullet_laser.png" id="2_ex7l1"]
@@ -7,22 +7,22 @@
 radius = 1.5
 height = 8.0
 
-[node name="Bullet_Laser" type="Area2D"]
+[node name="Bullet_Laser" type="Area2D" unique_id=673842152]
 collision_layer = 12
-collision_mask = 2
+collision_mask = 32
 script = ExtResource("1_p34fn")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=197477227]
 position = Vector2(4, 0)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_ex7l1")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1786737352]
 position = Vector2(4, 0)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_jyosj")
 
-[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=793665047]
 rect = Rect2(0, -1.5, 3, 3)
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]

@@ -24,7 +24,3 @@ func _physics_process(_delta: float) -> void:
 		$AnimatedSprite2D.play("blast")
 		await $AnimatedSprite2D.animation_finished
 		self.queue_free()
-
-
-func _on_hurt_box_body_entered(body: CharacterBody2D) -> void:
-	body.death()

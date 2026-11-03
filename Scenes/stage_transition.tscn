@@ -8,6 +8,8 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -1.0
+offset_right = -1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_uqvuv")
@@ -39,6 +41,7 @@ text = "STAGE 1
 
 JUNGLE"
 label_settings = ExtResource("2_daq8l")
+horizontal_alignment = 1
 
 [node name="Score" type="Label" parent="MarginContainer" unique_id=1251176215]
 layout_mode = 2

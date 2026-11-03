@@ -2,18 +2,18 @@ extends AreaEnemy
 
 @onready var anim=$AnimatedSprite2D
 @onready var marker=$Marker2D
-@onready var level=get_tree().current_scene.stage
 var base_hp=1
-var points=500
+var points:=500
 
 func _ready() -> void:
 	$VisibleOnScreenNotifier2D.screen_entered.connect(func():
-		_on_activate_timeout())
+		_on_activate_timeout()
+		$Activate.start(2.0))
 	$VisibleOnScreenNotifier2D.screen_exited.connect(func():
 		self.queue_free())
 
 func _on_activate_timeout() -> void:
-	var bill=level.get_node("Bill")
+	var bill=level.bill
 	var dir=(bill.global_position-self.global_position).normalized()
 	var angle=(atan2(dir.y,dir.x)) #calculating the angle b/w bill and sniper
 	if angle<0:
@@ -22,20 +22,20 @@ func _on_activate_timeout() -> void:
 		angle=2*PI-angle
 	anim.flip_h=(angle>PI/2 and angle<3*PI/2)
 	angle=int(8*angle/PI)*PI/8 #setting the angle in 16-direction shooting
-	marker.position.x=sign(dir.x)*13
-	if angle>=PI/16 and angle<=15*PI/16:
-		anim.play("up")
-		marker.position.y=-43
-	elif (angle>=17*PI/16 and angle<=31*PI/16):
+	if angle/PI>1.0:
 		anim.play("down")
-		marker.position.y=-12
-	else:
+		marker.position=Vector2(-12 if anim.flip_h else 12,7)
+	elif angle/PI==1.0:
 		anim.play("front")
-		marker.position.y=-28
+		marker.position=Vector2(-12 if anim.flip_h else 12,-8)
+	else:
+		anim.play("up")
+		marker.position=Vector2(-9 if anim.flip_h else 9,-19)
 	var bullet=load("res://Scenes/bullet_5.tscn").instantiate()
 	bullet.dir=Vector2(cos(angle),-sin(angle))
 	bullet.global_position=marker.global_position
 	level.get_node("Enemies").call_deferred("add_child",bullet)
+	$Shoot.play()
 
 func death():
 	super()

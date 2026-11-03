@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://ccxml0tik3xjq"]
+
+[ext_resource type="Texture2D" uid="uid://dgv7lwm2qijvs" path="res://Images/192883.png" id="1_0owgr"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_klefl"]
+friction = 0.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4brle"]
+atlas = ExtResource("1_0owgr")
+region = Rect2(243, 246, 16, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hfil6"]
+atlas = ExtResource("1_0owgr")
+region = Rect2(260, 246, 16, 9)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wq0kw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4brle")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hfil6")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wq0kw"]
+radius = 4.0
+height = 16.0
+
+[node name="Disk" type="RigidBody2D" unique_id=1162786435]
+collision_layer = 20
+physics_material_override = SubResource("PhysicsMaterial_klefl")
+can_sleep = false
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=500550310]
+sprite_frames = SubResource("SpriteFrames_wq0kw")
+frame_progress = 0.46448293
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1261573166]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_wq0kw")

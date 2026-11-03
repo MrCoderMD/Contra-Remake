@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://clhxouuy2ewat"]
+
+[ext_resource type="Script" uid="uid://dqwv8s6bbgn3j" path="res://Scripts/bullet_5.gd" id="1_caeq2"]
+[ext_resource type="Texture2D" uid="uid://cjxso53hswqc0" path="res://Images/Boss3projectile.png" id="2_eqvmg"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_e22uk"]
+radius = 8.0
+
+[node name="Boss3Projectile" type="Area2D" unique_id=505935471]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("1_caeq2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1227000094]
+texture = ExtResource("2_eqvmg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1201616421]
+shape = SubResource("CircleShape2D_e22uk")

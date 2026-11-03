@@ -1,19 +1,24 @@
 extends Area2D
 
 var weapon:Global.Weapons
-var inity:float
+var init:float
 var time:=0.0
+var horiz:=true
 
 func _ready() -> void:
-	inity=self.global_position.y
+	init=self.global_position.y if horiz else self.global_position.x
 
 func _process(delta: float) -> void:
 	if $Sprite2D.animation!="blast":
 		time+=3
 		if time>=360:
 			time=0
-		self.global_position.x+=150*delta
-		self.global_position.y=inity-sin(deg_to_rad(time))*16
+		if horiz:
+			self.global_position.x+=150*delta
+			self.global_position.y=init-sin(deg_to_rad(time))*16
+		else:
+			self.global_position.y-=100*delta
+			self.global_position.x=init-sin(deg_to_rad(time))*16
 
 
 func _on_area_entered(area: Area2D) -> void:

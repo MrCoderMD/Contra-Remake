@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://carg324q52j7p"]
+[gd_scene format=3 uid="uid://carg324q52j7p"]
 
 [ext_resource type="Texture2D" uid="uid://dway02lcspv65" path="res://Images/PlayerBullet1.png" id="1_qvmwg"]
 [ext_resource type="Script" uid="uid://dqwv8s6bbgn3j" path="res://Scripts/bullet_5.gd" id="1_sknh2"]
@@ -6,19 +6,18 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sknh2"]
 size = Vector2(3, 3)
 
-[node name="Bullet5" type="Area2D"]
-collision_layer = 4
-collision_mask = 4
+[node name="Bullet5" type="Area2D" unique_id=747132980]
+collision_layer = 28
+collision_mask = 0
 script = ExtResource("1_sknh2")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=872319210]
 texture = ExtResource("1_qvmwg")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1737269707]
 shape = SubResource("RectangleShape2D_sknh2")
 
-[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=243603140]
 rect = Rect2(-1.5, -1.5, 3, 3)
 
-[connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

@@ -6,10 +6,11 @@ func enter():
 	parent.lower.visible=false
 	parent.upper.play("jump")
 	parent.state=self
-	parent.set_collision_mask_value(1,false)
-	parent.collision.shape.height=16
-	parent.collision.position=Vector2(0,-14)
-	parent.get_node("ReCollide").start(0.5)
+	if parent.get_node("ReCollide"):
+		parent.set_collision_mask_value(1,false)
+		parent.get_node("ReCollide").start(0.25)
+		parent.timer_start.emit()
+	parent.collisionJump.disabled=false
 
 func process_physics(delta:float):
 	if !parent.is_on_floor():
@@ -18,7 +19,6 @@ func process_physics(delta:float):
 		
 	else:
 		parent.lower.visible=true
-		parent.global_position.y-=24
-		parent.collision.shape.height=32
-		parent.collision.position=Vector2(1,1)
+		parent.collisionJump.disabled=true
+		parent.collisionStand.disabled=false
 		$"../Idle".enter()

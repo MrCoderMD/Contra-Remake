@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://d0ixbkwpqsua3"]
+
+[ext_resource type="Script" uid="uid://ccdrbdfcennnn" path="res://Scripts/bullet_6.gd" id="1_bv0h6"]
+[ext_resource type="Texture2D" uid="uid://deks7fpq22mbl" path="res://Images/bullet_7.png" id="2_m3usn"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wq0kw"]
+radius = 4.0
+
+[node name="Bullet7" type="Area2D" unique_id=1073578858]
+collision_layer = 16
+collision_mask = 5
+script = ExtResource("1_bv0h6")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1443415787]
+texture = ExtResource("2_m3usn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=901628026]
+shape = SubResource("CircleShape2D_wq0kw")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=35037951]
+position = Vector2(6, 6)
+rect = Rect2(-10, -10, 8, 8)
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered" flags=6]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

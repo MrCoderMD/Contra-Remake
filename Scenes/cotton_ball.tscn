@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://c8iv5lvalyjm0"]
+
+[ext_resource type="Script" uid="uid://b1exnwp7qejt8" path="res://Scripts/cotton_ball.gd" id="1_cgteu"]
+[ext_resource type="Texture2D" uid="uid://cmkw8pljdixmm" path="res://Images/cotton_ball.png" id="2_an2i4"]
+[ext_resource type="Texture2D" uid="uid://d38tvgqbo6fq5" path="res://Images/blast_22.png" id="2_s041e"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cufg4"]
+atlas = ExtResource("2_s041e")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jrmip"]
+atlas = ExtResource("2_s041e")
+region = Rect2(33, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tidph"]
+atlas = ExtResource("2_s041e")
+region = Rect2(66, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s041e"]
+atlas = ExtResource("2_an2i4")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nv24y"]
+atlas = ExtResource("2_an2i4")
+region = Rect2(17, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s5bpv"]
+atlas = ExtResource("2_an2i4")
+region = Rect2(34, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wq0kw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cufg4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jrmip")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tidph")
+}],
+"loop": 0,
+"name": &"blast",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s041e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nv24y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s5bpv")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wq0kw"]
+radius = 8.0
+
+[node name="CottonBall" type="Area2D" unique_id=761935847]
+collision_layer = 52
+collision_mask = 0
+script = ExtResource("1_cgteu")
+metadata/_custom_type_script = "uid://cqcxf6hn1aq66"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=597434882]
+sprite_frames = SubResource("SpriteFrames_wq0kw")
+animation = &"blast"
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=442646125]
+shape = SubResource("CircleShape2D_wq0kw")
+
+[node name="HomingTimer" type="Timer" parent="." unique_id=43804286]
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="HomingTimer" to="." method="_on_homing_timer_timeout"]

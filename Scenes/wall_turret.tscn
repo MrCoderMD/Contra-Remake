@@ -42,10 +42,10 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tu4cc"]
-size = Vector2(48, 48)
+size = Vector2(32, 32)
 
 [node name="WallTurret" type="Area2D" unique_id=507499152]
-collision_layer = 6
+collision_layer = 36
 collision_mask = 0
 script = ExtResource("1_2sy2v")
 metadata/_edit_vertical_guides_ = [-64.0, -112.0]
@@ -56,7 +56,6 @@ frame = 3
 frame_progress = 1.0
 
 [node name="Mount" type="Sprite2D" parent="." unique_id=257283740]
-scale = Vector2(1.5, 1.5)
 texture = ExtResource("2_kaggp")
 
 [node name="Gun" type="Sprite2D" parent="Mount" unique_id=1532776732]
@@ -68,7 +67,7 @@ shape = SubResource("RectangleShape2D_tu4cc")
 wait_time = 2.0
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=2007974693]
-position = Vector2(0, 24)
+position = Vector2(0, 16)
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1299646774]
 

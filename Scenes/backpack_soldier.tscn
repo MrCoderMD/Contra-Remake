@@ -4,8 +4,10 @@
 [ext_resource type="Texture2D" uid="uid://6eracvgi10y0" path="res://Images/blast_21.png" id="1_lbqcx"]
 [ext_resource type="Texture2D" uid="uid://dgv7lwm2qijvs" path="res://Images/192883.png" id="2_40kgw"]
 [ext_resource type="Script" uid="uid://bls2tscpjgl6k" path="res://Scripts/state_machine.gd" id="4_2x4a3"]
+[ext_resource type="AudioStream" uid="uid://dtpk38ehjkogl" path="res://Sounds/enemy-hit.mp3" id="4_8imb8"]
 [ext_resource type="Script" uid="uid://bviwnsrok2naq" path="res://Scripts/run_left.gd" id="5_8imb8"]
 [ext_resource type="Script" uid="uid://cu3di2cx1hl5k" path="res://Scripts/enemy_jump.gd" id="7_2x4a3"]
+[ext_resource type="Script" uid="uid://d2rhbolcpuou" path="res://Scripts/enemy_shoot.gd" id="8_8imb8"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nj4t3"]
 atlas = ExtResource("1_lbqcx")
@@ -23,6 +25,10 @@ region = Rect2(64, 0, 32, 32)
 atlas = ExtResource("2_40kgw")
 region = Rect2(378, 17, 16, 32)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_8imb8"]
+atlas = ExtResource("2_40kgw")
+region = Rect2(313, 36, 30, 12)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_y1dra"]
 atlas = ExtResource("2_40kgw")
 region = Rect2(158, 17, 16, 32)
@@ -34,6 +40,14 @@ region = Rect2(175, 17, 16, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_2x4a3"]
 atlas = ExtResource("2_40kgw")
 region = Rect2(192, 17, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0fbmb"]
+atlas = ExtResource("2_40kgw")
+region = Rect2(261, 18, 23, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_undrw"]
+atlas = ExtResource("2_40kgw")
+region = Rect2(287, 18, 23, 30)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_8imb8"]
 animations = [{
@@ -47,7 +61,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_0efve")
 }],
-"loop": false,
+"loop": 0,
 "name": &"blast",
 "speed": 6.0
 }, {
@@ -55,9 +69,17 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_37on4")
 }],
-"loop": false,
+"loop": 0,
 "name": &"jump",
 "speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8imb8")
+}],
+"loop": 0,
+"name": &"prone",
+"speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -69,34 +91,33 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_2x4a3")
 }],
-"loop": true,
+"loop": 1,
 "name": &"run",
 "speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0fbmb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_undrw")
+}],
+"loop": 0,
+"name": &"shoot",
+"speed": 5.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0fbmb"]
-size = Vector2(13, 31)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_2x4a3"]
-size = Vector2(15, 1)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_8imb8"]
-size = Vector2(15, 1)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_undrw"]
-size = Vector2(1, 31)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_b5ymp"]
-size = Vector2(1, 31)
+size = Vector2(12, 32)
 
 [node name="BackpackSoldier" type="CharacterBody2D" unique_id=167805896]
-collision_layer = 6
+collision_layer = 52
 collision_mask = 2
 script = ExtResource("1_grrey")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1578371351]
 sprite_frames = SubResource("SpriteFrames_8imb8")
-animation = &"run"
+animation = &"prone"
 autoplay = "run"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=504420922]
@@ -106,30 +127,7 @@ shape = SubResource("RectangleShape2D_0fbmb")
 target_position = Vector2(20, 20)
 
 [node name="DmgSnd" type="AudioStreamPlayer2D" parent="." unique_id=1483136457]
-
-[node name="HitBox" type="Area2D" parent="." unique_id=1333725191]
-collision_layer = 0
-collision_mask = 4
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=213864395]
-position = Vector2(0, -16.5)
-shape = SubResource("RectangleShape2D_2x4a3")
-debug_color = Color(0.6664581, 0.5116498, 0, 0.41960785)
-
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="HitBox" unique_id=15048025]
-position = Vector2(0, 16.5)
-shape = SubResource("RectangleShape2D_8imb8")
-debug_color = Color(0.6500005, 0.52026314, 3.85046e-07, 0.41960785)
-
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="HitBox" unique_id=410215676]
-position = Vector2(-7.5, 0)
-shape = SubResource("RectangleShape2D_undrw")
-debug_color = Color(0.6576823, 0.51629776, 0, 0.41960785)
-
-[node name="CollisionShape2D4" type="CollisionShape2D" parent="HitBox" unique_id=1292109994]
-position = Vector2(7.5, 0)
-shape = SubResource("RectangleShape2D_b5ymp")
-debug_color = Color(0.6699229, 0.50977933, 0, 0.41960785)
+stream = ExtResource("4_8imb8")
 
 [node name="StateMachine" type="Node" parent="." unique_id=91229202]
 script = ExtResource("4_2x4a3")
@@ -141,4 +139,13 @@ metadata/_custom_type_script = "uid://bls2tscpjgl6k"
 [node name="Jump" type="Node" parent="StateMachine" unique_id=155692436]
 script = ExtResource("7_2x4a3")
 
-[connection signal="body_entered" from="HitBox" to="." method="_on_hit_box_body_entered"]
+[node name="Shoot" type="Node" parent="StateMachine" unique_id=1364195445]
+script = ExtResource("8_8imb8")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=545802834]
+position = Vector2(13, -9)
+gizmo_extents = 5.0
+
+[node name="ShootTimer" type="Timer" parent="." unique_id=432495106]
+
+[connection signal="timeout" from="ShootTimer" to="." method="_on_shoot_timer_timeout"]

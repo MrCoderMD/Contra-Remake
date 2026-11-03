@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://tyq8mmuhdmoa"]
+
+[ext_resource type="Texture2D" uid="uid://dgv7lwm2qijvs" path="res://Images/192883.png" id="1_10hdc"]
+[ext_resource type="Script" uid="uid://cktg3b1ea8j6w" path="res://Scripts/acuba_smol_bullet.gd" id="1_mayeb"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wq0kw"]
+radius = 3.0
+
+[node name="AcubaSmolBullet" type="Area2D" unique_id=1520708352]
+collision_layer = 0
+collision_mask = 16
+script = ExtResource("1_mayeb")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=885549252]
+texture = ExtResource("1_10hdc")
+region_enabled = true
+region_rect = Rect2(420, 239, 6, 6)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1675794225]
+shape = SubResource("CircleShape2D_wq0kw")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://b4v4mt8o118fo"]
+
+[ext_resource type="Script" uid="uid://dfiykiq2qumys" path="res://Scripts/claw.gd" id="1_8412e"]
+[ext_resource type="Texture2D" uid="uid://3b06vi4yi31s" path="res://Images/claw_3.png" id="2_p07vi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wq0kw"]
+size = Vector2(14, 32)
+
+[node name="Claw" type="Area2D" unique_id=1379678400]
+collision_layer = 20
+collision_mask = 0
+script = ExtResource("1_8412e")
+
+[node name="Pivot" type="Sprite2D" parent="." unique_id=1904045218]
+texture = ExtResource("2_p07vi")
+centered = false
+offset = Vector2(-8, 0)
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Joints" type="Node2D" parent="." unique_id=503291145]
+position = Vector2(0, 16)
+
+[node name="End" type="Sprite2D" parent="." unique_id=1446629770]
+position = Vector2(0, 16)
+texture = ExtResource("2_p07vi")
+centered = false
+offset = Vector2(-8, 0)
+region_enabled = true
+region_rect = Rect2(0, 32, 16, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1267627118]
+position = Vector2(0, 16)
+shape = SubResource("RectangleShape2D_wq0kw")

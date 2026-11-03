@@ -9,10 +9,10 @@ func _ready() -> void:
 		config.set_value("game","sfx_volume",100)
 		config.set_value("game","sensi",50)
 		
-		config.set_value("controls","jump",[Vector2(568,196),1.0,1.0])
-		config.set_value("controls","shoot",[Vector2(513,296),1.0,1.0])
-		config.set_value("controls","pause",[Vector2(612,25),1.0,1.0])
-		config.set_value("controls","joystick",[Vector2(91,272),1.0,1.0])
+		config.set_value("controls","jump",[Vector2(393,133),1.0,1.0])
+		config.set_value("controls","shoot",[Vector2(375,196),1.0,1.0])
+		config.set_value("controls","pause",[Vector2(413,14),1.0,1.0])
+		config.set_value("controls","joystick",[Vector2(61,174),1.0,1.0])
 		
 		config.set_value("play","hiscore",20000)
 		config.set_value("play","level",1)

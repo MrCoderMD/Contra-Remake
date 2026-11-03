@@ -1,6 +1,5 @@
 extends AreaEnemy
 
-@onready var level=get_tree().current_scene.stage
 var base_hp=8
 var points=300
 

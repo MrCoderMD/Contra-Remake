@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://cnqygjaiucj66"]
+
+[ext_resource type="Script" uid="uid://wf1gnl5ctisv" path="res://Scripts/boulder.gd" id="1_4dqbg"]
+[ext_resource type="Texture2D" uid="uid://dgv7lwm2qijvs" path="res://Images/192883.png" id="2_umxe1"]
+[ext_resource type="AudioStream" uid="uid://dtpk38ehjkogl" path="res://Sounds/enemy-hit.mp3" id="4_vxn5h"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_4dqbg"]
+rough = true
+bounce = 0.25
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vxn5h"]
+radius = 12.0
+
+[node name="Boulder" type="RigidBody2D" unique_id=536856313]
+collision_layer = 32
+physics_material_override = SubResource("PhysicsMaterial_4dqbg")
+gravity_scale = 0.0
+can_sleep = false
+script = ExtResource("1_4dqbg")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1046895040]
+texture = ExtResource("2_umxe1")
+region_enabled = true
+region_rect = Rect2(192, 102, 24, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1404977103]
+shape = SubResource("CircleShape2D_vxn5h")
+
+[node name="Recollide" type="Timer" parent="." unique_id=1253381961]
+one_shot = true
+
+[node name="Invert" type="Timer" parent="." unique_id=701686483]
+wait_time = 0.1
+autostart = true
+
+[node name="DmgSnd" type="AudioStreamPlayer2D" parent="." unique_id=82424553]
+stream = ExtResource("4_vxn5h")
+
+[connection signal="timeout" from="Recollide" to="." method="_on_recollide_timeout"]
+[connection signal="timeout" from="Invert" to="." method="_on_invert_timeout"]

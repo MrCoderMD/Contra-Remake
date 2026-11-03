@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dynyxkqjkvt2k"]
+
+[ext_resource type="Script" uid="uid://bb8jyla2d2e52" path="res://Scripts/purifire.gd" id="1_y6gev"]
+[ext_resource type="AudioStream" uid="uid://4t28ai131if1" path="res://Sounds/flame-3.mp3" id="2_5w30j"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wq0kw"]
+resource_local_to_scene = true
+radius = 8.0
+height = 16.0
+
+[node name="Purifire" type="Area2D" unique_id=1066580257]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_y6gev")
+
+[node name="Flame3" type="AudioStreamPlayer" parent="." unique_id=1686541577]
+stream = ExtResource("2_5w30j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1065141942]
+shape = SubResource("CapsuleShape2D_wq0kw")

@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://550tqxf636es"]
+
+[ext_resource type="Script" uid="uid://diyxr62qqoi5r" path="res://Scripts/stage_2.gd" id="1_eoyph"]
+[ext_resource type="Texture2D" uid="uid://ddwmsl6n2koqn" path="res://Images/NES - Contra - Stages - Stage 2 & 4.png" id="2_0kk3p"]
+[ext_resource type="AudioStream" uid="uid://1wgqb7o3766n" path="res://Sounds/3 - Bases I  II (Stages 2  4).mp3" id="3_eoyph"]
+[ext_resource type="PackedScene" uid="uid://cxpyehovc1wl4" path="res://Scenes/bill.tscn" id="4_eoyph"]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_wq0kw"]
+b = Vector2(192, 0)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_eoyph"]
+b = Vector2(0, 152)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_wxne6"]
+b = Vector2(192, 0)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_j7yc3"]
+b = Vector2(0, 152)
+
+[node name="Stage2" type="Node2D" unique_id=553043484]
+script = ExtResource("1_eoyph")
+metadata/_custom_type_script = "uid://crwggfv3kfud"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=512941209]
+position = Vector2(160, 120)
+texture = ExtResource("2_0kk3p")
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 224)
+
+[node name="CameraFollower" type="Node2D" parent="." unique_id=427835446]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="CameraFollower" unique_id=639987264]
+position = Vector2(160, 120)
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CameraFollower/StaticBody2D" unique_id=274717256]
+position = Vector2(-96, -80)
+shape = SubResource("SegmentShape2D_wq0kw")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="CameraFollower/StaticBody2D" unique_id=365027256]
+position = Vector2(-96, -80)
+shape = SubResource("SegmentShape2D_eoyph")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="CameraFollower/StaticBody2D" unique_id=796471537]
+position = Vector2(-96, 64)
+shape = SubResource("SegmentShape2D_wxne6")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="CameraFollower/StaticBody2D" unique_id=1058138611]
+position = Vector2(96, -80)
+shape = SubResource("SegmentShape2D_j7yc3")
+
+[node name="BgMusic" type="AudioStreamPlayer2D" parent="CameraFollower" unique_id=1813168728]
+stream = ExtResource("3_eoyph")
+
+[node name="Bill" parent="." unique_id=646882302 instance=ExtResource("4_eoyph")]
+position = Vector2(162.76027, 154.70447)

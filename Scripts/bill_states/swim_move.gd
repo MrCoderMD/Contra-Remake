@@ -6,8 +6,8 @@ func enter():
 
 func process_physics(_delta:float):
 	if parent.is_on_floor():
-		parent.collision.shape.height=32
-		parent.collision.position=Vector2(1,1)
+		parent.collisionStand.disabled=false
+		parent.collisionJump.disabled=true
 		parent.upper.offset.y=-16
 		parent.lower.visible=true
 		$"../Idle".enter()

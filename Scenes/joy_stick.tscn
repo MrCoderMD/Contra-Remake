@@ -8,7 +8,7 @@
 script = ExtResource("1_0anfc")
 
 [node name="Area" type="Sprite2D" parent="." unique_id=613254559]
-scale = Vector2(0.5, 0.5)
+scale = Vector2(0.25, 0.25)
 texture = ExtResource("1_bsxat")
 
 [node name="Knob" type="Sprite2D" parent="Area" unique_id=1327684181]

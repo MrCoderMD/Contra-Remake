@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://bjiodteb1t47i"]
+
+[ext_resource type="Script" uid="uid://cyhdpi7pjtmk7" path="res://Scripts/cart.gd" id="1_ovega"]
+[ext_resource type="Texture2D" uid="uid://dgv7lwm2qijvs" path="res://Images/192883.png" id="2_ci2cr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_meqka"]
+atlas = ExtResource("2_ci2cr")
+region = Rect2(489, 66, 31, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wum0c"]
+atlas = ExtResource("2_ci2cr")
+region = Rect2(489, 98, 31, 21)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wq0kw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_meqka")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wum0c")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wq0kw"]
+size = Vector2(29, 17.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j3oe0"]
+size = Vector2(3, 15.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ujlcv"]
+size = Vector2(28, 2.5)
+
+[node name="Cart" type="CharacterBody2D" unique_id=1522964521]
+collision_layer = 37
+collision_mask = 0
+script = ExtResource("1_ovega")
+metadata/_custom_type_script = "uid://dicaf2p0ylgxv"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1173266908]
+sprite_frames = SubResource("SpriteFrames_wq0kw")
+frame = 1
+frame_progress = 0.58283705
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=705856747]
+position = Vector2(0, 0.75)
+shape = SubResource("RectangleShape2D_wq0kw")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1197898633]
+collision_layer = 16
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=623360510]
+position = Vector2(-16, 0.75)
+shape = SubResource("RectangleShape2D_j3oe0")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Hitbox" unique_id=392501306]
+position = Vector2(16, 1)
+shape = SubResource("RectangleShape2D_j3oe0")
+
+[node name="Mover" type="Area2D" parent="." unique_id=1353330516]
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mover" unique_id=787434025]
+position = Vector2(0, -9.25)
+shape = SubResource("RectangleShape2D_ujlcv")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1840786330]
+rect = Rect2(-15, -10, 30, 20)
+
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
+[connection signal="body_entered" from="Mover" to="." method="_on_mover_body_entered"]
+[connection signal="screen_entered" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

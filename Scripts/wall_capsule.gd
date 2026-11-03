@@ -2,6 +2,7 @@ extends Area2D
 
 @export var weapon:Global.Weapons
 @onready var anim=$AnimatedSprite2D
+
 @onready var level=get_tree().current_scene.stage
 
 var is_opened:=false
@@ -38,7 +39,3 @@ func _on_area_entered(_area: Area2D) -> void:
 		anim.play("blast") # Replace with function body.
 		await anim.animation_finished
 		self.queue_free()
-
-
-func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
-	self.queue_free() # Replace with function body.

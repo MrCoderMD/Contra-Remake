@@ -1,33 +1,44 @@
-72322a848ab928aa5c89f0cb78209805
-::res://::1774411672
-bullet_3.gd::GDScript::7202480405611972586::1774374552::0::1::::<>PlayerBullet<><>0<>0<><>::
-content_label.tres::LabelSettings::2337662952375858098::1774174117::0::1::::<><><>0<>0<><>::uid://dsbpnw1b1xb15::::res://PressStart2P.ttf
-export_presets.cfg::TextFile::-1::1774364370::0::1::::<><><>0<>0<><>::
+9cad1ddce9e5a63143ba340c9520626b
+::res://::1793716730
+content_label.tres::LabelSettings::2337662952375858098::1782405997::0::1::::<><><>0<>0<><>::uid://dsbpnw1b1xb15::::res://PressStart2P.ttf
+export_presets.cfg::TextFile::-1::1774447576::0::1::::<><><>0<>0<><>::
 header_label.tres::LabelSettings::5010510758286907689::1774335159::0::1::::<><><>0<>0<><>::uid://dsbpnw1b1xb15::::res://PressStart2P.ttf
 icon.svg::CompressedTexture2D/CompressedTexture2D::460729973574238649::1761221788::1761221794::1::::<><><>0<>0<>3ba711da8a0b19bc3af31b442886636d<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
 PressStart2P.ttf::FontFile::8425660780289910670::1770313528::1773413766::1::::<><><>0<>0<>16da152db8a5167ba7f655b71e6a05cd<>res://.godot/imported/PressStart2P.ttf-01b421b2059bc9d11e989c6910b33153.fontdata::
-::res://Builds/::1774364370
-::res://Images/::1774362247
+spike_wall.gd::GDScript::4668107636568257651::1793284660::0::1::::<>AreaEnemy<><>0<>0<><>::
+stage_6.tres::VisualShader::6965585927106795674::1793531330::0::1::::<><><>0<>0<><>::
+::res://Images/::1792775353
 192883.png::CompressedTexture2D/CompressedTexture2D::7625710808544053024::1769868110::1769868113::1::::<><><>0<>0<>20b4b6b8dd2204d3d9f7e2568e0e713d<>res://.godot/imported/192883.png-dda7808e0e45ef7e7388b32d382ab143.ctex::
-223815.png::CompressedTexture2D/CompressedTexture2D::7236411474825492826::1761056891::1761223233::1::::<><><>0<>0<>29983b0d4ab5b506b4f44afc9340fc19<>res://.godot/imported/223815.png-944eb7eb0608cce5f47aab4b303d0094.ctex::
+223815.png::CompressedTexture2D/CompressedTexture2D::7236411474825492826::1784050203::1784050204::1::::<><><>0<>0<>9ee2e7860b3ed9d249e8afee9c45b802<>res://.godot/imported/223815.png-944eb7eb0608cce5f47aab4b303d0094.ctex::
 223816.png::CompressedTexture2D/CompressedTexture2D::8154330845670870306::1761056906::1761223233::1::::<><><>0<>0<>44520d3d47005845d833ab2c73e0e90e<>res://.godot/imported/223816.png-9ca0ebb70be38e0e60c5d9d92b1f5ac6.ctex::
-223817.png::CompressedTexture2D/CompressedTexture2D::7733192268532481594::1761056866::1761223233::1::::<><><>0<>0<>9c058f59682107f90c1ceac2392db9ca<>res://.godot/imported/223817.png-2c490dca6c5b2020114a2abb25c22dec.ctex::
-223818.png::CompressedTexture2D/CompressedTexture2D::2714000396258204969::1761056920::1761223233::1::::<><><>0<>0<>8b83ba19d44e668a265366f86fd7f0d4<>res://.godot/imported/223818.png-88ea7ff350219614b26ecbad385534c8.ctex::
+223817.png::CompressedTexture2D/CompressedTexture2D::7733192268532481594::1783756680::1783756681::1::::<><><>0<>0<>8cb50d66a26d591263683a727b2168a0<>res://.godot/imported/223817.png-2c490dca6c5b2020114a2abb25c22dec.ctex::
+223818.png::CompressedTexture2D::2714000396258204969::1791297686::1791297692::1::::<><><>0<>0<>2e4b99580c298328be88d900df81ac26<>res://.godot/imported/223818.png-88ea7ff350219614b26ecbad385534c8.ctex::
 223819.png::CompressedTexture2D/CompressedTexture2D::2106556544309057927::1761056845::1761223233::1::::<><><>0<>0<>af50f0bf08044c54a02b1e339be9e786<>res://.godot/imported/223819.png-f44bd3741aaf03a12b1b9a77425a8dcb.ctex::
 223820.png::CompressedTexture2D/CompressedTexture2D::6107987290162949087::1769702168::1769702168::1::::<><><>0<>0<>44d796a64e92111aba1170f7614eec58<>res://.godot/imported/223820.png-a9db2677fb0606eaf28952ef42269fd5.ctex::
 223821.png::CompressedTexture2D/CompressedTexture2D::1332447033454463079::1761056878::1761223233::1::::<><><>0<>0<>72c9b12af3714a415d580f213ed84381<>res://.godot/imported/223821.png-f564793fd66283a11ce20b24b9218a5a.ctex::
+alien_block.png::CompressedTexture2D::2559545277969845823::1791297112::1791297116::1::::<><><>0<>0<>736c4dbdb509773e85d49c1e0faf8010<>res://.godot/imported/alien_block.png-cc4485dc7a5d6c2471694fe0b9722d44.ctex::
 blast_11.png::CompressedTexture2D::5327306685520396145::1769270669::1769271045::1::::<><><>0<>0<>37039df6c9ff1cbf424ed6e02d10700a<>res://.godot/imported/blast_11.png-4fd08132ef3bfe5d055da2d459fb0ca7.ctex::
 blast_12.png::CompressedTexture2D::4227739444009485326::1769270942::1769271045::1::::<><><>0<>0<>99f9a923a7ac2e2a9f7b690cb52a0ed7<>res://.godot/imported/blast_12.png-46634dad2cff9f5bb28bc96ab86788af.ctex::
-blast_21.png::CompressedTexture2D::2185143990444220797::1769270998::1769271045::1::::<><><>0<>0<>8e4753510f5789be02239ab54fd74619<>res://.godot/imported/blast_21.png-ef50e8721504e0e3b0fa7b12a4519faf.ctex::
+blast_21.png::CompressedTexture2D::2185143990444220797::1785942556::1769271045::1::::<><><>0<>0<>8e4753510f5789be02239ab54fd74619<>res://.godot/imported/blast_21.png-ef50e8721504e0e3b0fa7b12a4519faf.ctex::
 blast_22.png::CompressedTexture2D::9193865603285088586::1769271042::1769271045::1::::<><><>0<>0<>22281bb6607bc4738a8156086ab3b0a2<>res://.godot/imported/blast_22.png-8fdf8d5f479f75b93634ef27edec6c4a.ctex::
+Boss3end.png::CompressedTexture2D::5511688783466557400::1781713961::1781714031::1::::<><><>0<>0<>05d4c3918b2d320b35051241e439a48e<>res://.godot/imported/Boss3end.png-6d2969bc7f5bcb92a298505a687151b6.ctex::
+Boss3joints.png::CompressedTexture2D::8935486227852287038::1781713851::1781714031::1::::<><><>0<>0<>2c7bfa9841a98169dc62ff784282b267<>res://.godot/imported/Boss3joints.png-796d03c91ee26f5cd674784b2afeacb6.ctex::
+Boss3projectile.png::CompressedTexture2D::5453141174754346573::1781714001::1781714031::1::::<><><>0<>0<>8578fb376f54ce3ca2bab9e5742ff374<>res://.godot/imported/Boss3projectile.png-e5c8b499352f9fa7c20c8ffc2a2b15f3.ctex::
 bullet1.png::CompressedTexture2D/CompressedTexture2D::3514053552724405069::1761837255::1761837258::1::::<><><>0<>0<>fe8e6adf63db91c4ce5b962378e1faeb<>res://.godot/imported/bullet1.png-172c7367b8d2bdcf3ef88ee2d872fd20.ctex::
 bullet2.png::CompressedTexture2D/CompressedTexture2D::4632260290834610539::1763998158::1763998160::1::::<><><>0<>0<>bfaaaec77db8fe893148bad791e821fa<>res://.godot/imported/bullet2.png-3a8e41e089ca5691f8c5985ba2bb7ba0.ctex::
 bullet3_1.png::CompressedTexture2D::7135825627775390706::1763998061::1763998102::1::::<><><>0<>0<>6a4518f23ef1ca8aa82f89b41ba35669<>res://.godot/imported/bullet3_1.png-7159f9152ef85043dd2c7d5d58ad9110.ctex::
 bullet3_2.png::CompressedTexture2D::2550537679485997768::1763998098::1763998102::1::::<><><>0<>0<>11fc4399a325567620ab872792b8dcae<>res://.godot/imported/bullet3_2.png-7a4952306d725b691d98646fe0875677.ctex::
 bullet_4.png::CompressedTexture2D::9020016246514968461::1765211996::1765211999::1::::<><><>0<>0<>f72895975275110af675028e76f56272<>res://.godot/imported/bullet_4.png-e9f3019a18bb5f617d4f695671966cc3.ctex::
+bullet_7.png::CompressedTexture2D::7461811540999723429::1788461525::1788461908::1::::<><><>0<>0<>29d4e0496c5e65b029ea5b010569e64b<>res://.godot/imported/bullet_7.png-9dee4408214f5ba5f89075e69f5ce8ac.ctex::
 bullet_laser.bmp::CompressedTexture2D::7648443432568596659::1768834595::1768834718::1::::<><><>0<>0<>9966512ca80aac1cf20af0279c5915d0<>res://.godot/imported/bullet_laser.bmp-09ac603659cbb64cb4625ab5a5d7e40a.ctex::
 bullet_laser.png::CompressedTexture2D::3291682152852983341::1769004396::1769004404::1::::<><><>0<>0<>ffcc53428577229c074bbb320074522d<>res://.godot/imported/bullet_laser.png-25fe84476542b215c54debd47367e8a6.ctex::
-cursor.png::CompressedTexture2D/CompressedTexture2D::936863306961428659::1761223528::1761223531::1::::<><><>0<>0<>9ba5e6ca849716d0e88c863241de1077<>res://.godot/imported/cursor.png-e2783060d73e14915b2f4ad8c619f242.ctex::
+bundle.png::CompressedTexture2D::1515436531207619854::1791300991::1791300992::1::::<><><>0<>0<>30112ca21aaa274b650359126d78e5fd<>res://.godot/imported/bundle.png-7a94e77744ab7d3f87d9b34ddb531774.ctex::
+claw_3.png::CompressedTexture2D::1968926400748015318::1789739808::1789739809::1::::<><><>0<>0<>a500aefa2aa1465c3d4c5b591f4582cb<>res://.godot/imported/claw_3.png-5ac0738db9fcd5aeec7d4e3c94762ceb.ctex::
+cotton_ball.png::CompressedTexture2D::5637146778879282256::1791389905::1791389907::1::::<><><>0<>0<>cfb8b74aa8c68bdfa2093eb7844c83cc<>res://.godot/imported/cotton_ball.png-739b37a6e411a02d69cd7b14ca9524dc.ctex::
+cursor.png::CompressedTexture2D/CompressedTexture2D::936863306961428659::1782402989::1782402993::1::::<><><>0<>0<>ac4eea54af3cc5f944a2536cd043c44f<>res://.godot/imported/cursor.png-e2783060d73e14915b2f4ad8c619f242.ctex::
+gordea.png::CompressedTexture2D::5208770896389334640::1789296196::1789296198::1::::<><><>0<>0<>730d1e5afe2f4593f358067805dc7f4d<>res://.godot/imported/gordea.png-4c208e51fb65d64803c3130e860c3a14.ctex::
+grenade_strip.png::CompressedTexture2D::5859028150004785900::1788271118::1788272293::1::::<><><>0<>0<>68df7774c8a876076e62e65ce663334a<>res://.godot/imported/grenade_strip.png-21bdaa7d1de1621b7c55f49b8977764d.ctex::
+Gromaides_openmouth.png::CompressedTexture2D::915234156320669695::1784049611::1784049645::1::::<><><>0<>0<>4edb1a87fca730c1c6da8bf8429c1c83<>res://.godot/imported/Gromaides_openmouth.png-3bce1aed49a19a54f367a9dbfc101d3c.ctex::
 Icon.png::CompressedTexture2D::628948182629301911::1774362226::1774362247::1::::<><><>0<>0<>c856c81e6a31778afb5a6fa1ad3e769e<>res://.godot/imported/Icon.png-981e4c9ab5f13993194bfcc21573b376.ctex::
 NES - Contra - Enemies & Bosses - Turrets.png::CompressedTexture2D/CompressedTexture2D::3978588567668251612::1769354702::1769354705::1::::<><><>0<>0<>c3ab245b7120138d2ed0d7a79085d7d8<>res://.godot/imported/NES - Contra - Enemies & Bosses - Turrets.png-9f8112ef4061a59b45562b862229c2b1.ctex::
 NES - Contra - Miscellaneous - Title Screens.png::CompressedTexture2D/CompressedTexture2D::2564053839200520429::1761222219::1761223233::1::::<><><>0<>0<>752dfefe527dca9d780834f0e7e2ae5d<>res://.godot/imported/NES - Contra - Miscellaneous - Title Screens.png-2a1fe36f974b79993e406f023d67b817.ctex::
@@ -43,8 +54,20 @@ NES - Contra - Stages - Stage 8.png::CompressedTexture2D/CompressedTexture2D::33
 NES - Contra - Tilesets - Stage 1 - bridge.png::CompressedTexture2D::6932864050814597395::1769265494::1769265495::1::::<><><>0<>0<>950f29da0e75b3e933d1d08693317bdc<>res://.godot/imported/NES - Contra - Tilesets - Stage 1 - bridge.png-3dff198b4ecbc03a326e6483205401df.ctex::
 NES - Contra - Tilesets - Stage 1 - grass.png::CompressedTexture2D::5855812567841343274::1769102762::1769102764::1::::<><><>0<>0<>ecf789d55e49cd563d64cc466efae5bc<>res://.godot/imported/NES - Contra - Tilesets - Stage 1 - grass.png-156620b3bda44eac33a729dfb4bca77f.ctex::
 NES - Contra - Tilesets - Stage 1.png::CompressedTexture2D/CompressedTexture2D::3677943152518808715::1773251081::1773251082::1::::<><><>0<>0<>cbe305b7ebf9d1d6833a9ab174dfc4a7<>res://.godot/imported/NES - Contra - Tilesets - Stage 1.png-f63fae0b48168e7efd8649d17869e96a.ctex::
-NES - Contra - Tilesets - Stage 3.png::CompressedTexture2D/CompressedTexture2D::5393885724701585528::1761057035::1761223233::1::::<><><>0<>0<>c7d52a6f8a46f0413558a7f689ba1424<>res://.godot/imported/NES - Contra - Tilesets - Stage 3.png-9e7f14525cf02b0410ceaacad09bf23d.ctex::
+NES - Contra - Tilesets - Stage 3.png::CompressedTexture2D/CompressedTexture2D::5393885724701585528::1775396857::1775396858::1::::<><><>0<>0<>28ba139323a99638275ca12a491ba4e7<>res://.godot/imported/NES - Contra - Tilesets - Stage 3.png-9e7f14525cf02b0410ceaacad09bf23d.ctex::
+NES - Contra - Tilesets - Stage 5.png::CompressedTexture2D::4463389351444077768::1783250137::1783250140::1::::<><><>0<>0<>6cdee13408b2175a927fa0cbf8d62b2e<>res://.godot/imported/NES - Contra - Tilesets - Stage 5.png-f811f6072cc4c539dc8762709ef8b52c.ctex::
+NES - Contra - Tilesets - Stage 6.png::CompressedTexture2D::5751419379998664450::1783445176::1783445177::1::::<><><>0<>0<>90986282ecd54cc46d0f50a7c8dff4c5<>res://.godot/imported/NES - Contra - Tilesets - Stage 6.png-a1095f313a241f1da40ce35790c24517.ctex::
+NES - Contra - Tilesets - Stage 7 - BG.png::CompressedTexture2D::1049511752617703980::1790266915::1790266917::1::::<><><>0<>0<>5f667a5da2076c3e43f10e18cd4eaf77<>res://.godot/imported/NES - Contra - Tilesets - Stage 7 - BG.png-debb90dae58132c0dc0f6aea40f78540.ctex::
+NES - Contra - Tilesets - Stage 7 - FG.png::CompressedTexture2D::8495071368064273948::1790092901::1790092903::1::::<><><>0<>0<>ad777ea2b296f5d9e19200297ed7e5d4<>res://.godot/imported/NES - Contra - Tilesets - Stage 7 - FG.png-d9ce9c5838db75d8b171abb3ae96b5d9.ctex::
+NES - Contra - Tilesets - Stage 8.png::CompressedTexture2D::1534481883595120985::1791727608::1791727610::1::::<><><>0<>0<>605bc83608e74790cbc979369eb8f99e<>res://.godot/imported/NES - Contra - Tilesets - Stage 8.png-65f76b2c5f4b6c788abf078f1c460393.ctex::
 PlayerBullet1.png::CompressedTexture2D/CompressedTexture2D::8704919899028875432::1763885880::1763885884::1::::<><><>0<>0<>063e55b3d4640491ef27a4ce000ff2c7<>res://.godot/imported/PlayerBullet1.png-6b9613cdbfa09f804c7232df9201861f.ctex::
+purifire.png::CompressedTexture2D::6415142380806433238::1788880054::1788880057::1::::<><><>0<>0<>6801d7a8c70559152c76ae1e837c7893<>res://.godot/imported/purifire.png-391ece673c31c012714a54a82be1b565.ctex::
+spider.png::CompressedTexture2D::7893775261129348163::1791997210::1791997213::1::::<><><>0<>0<>3b3436c6ab58c597324ec5bb91a631f9<>res://.godot/imported/spider.png-dc5f8f36d323b0078d90c253c77911e1.ctex::
+spike_wall.png::CompressedTexture2D::947720395233697611::1790173642::1790173643::1::::<><><>0<>0<>4505ed1f5a99b9332df7ccd53e84b609<>res://.godot/imported/spike_wall.png-efa387dabec648d269057e14790fbc5d.ctex::
+spike_wall_2.png::CompressedTexture2D::6777927612439125129::1790178284::1790178296::1::::<><><>0<>0<>091e56e56657721e9b02394ad5ebb548<>res://.godot/imported/spike_wall_2.png-e64bccb9aaf3e4f3a1b215066ca24bd2.ctex::
+spike_wall_3.png::CompressedTexture2D::8610030881725012549::1790264365::1790264461::1::::<><><>0<>0<>277ddba987b07e0ab0873ddc43dc11f4<>res://.godot/imported/spike_wall_3.png-d1e4eafc8b1e8b735a147796945d177c.ctex::
+spike_wall_ruined.png::CompressedTexture2D::7182022235300220155::1790264526::1790264560::1::::<><><>0<>0<>c92fdbbd44c092fc8c74085c1f890696<>res://.godot/imported/spike_wall_ruined.png-918e63b89331a515c3c70da3b1b02e76.ctex::
+spike_wall_ruined_2.png::CompressedTexture2D::8161002372463526340::1790174205::1790264560::1::::<><><>0<>0<>d92f9cb0695f8d07ff3c759da24847ff<>res://.godot/imported/spike_wall_ruined_2.png-ded6ab355322b47cb67b811a42730627.ctex::
 title_screen.png::CompressedTexture2D/CompressedTexture2D::4135165019790656942::1761223322::1761223325::1::::<><><>0<>0<>61f41aa690e814f741905309eecfeb51<>res://.godot/imported/title_screen.png-448678771b42f4bad047f331617f71af.ctex::
 wall_bullet.png::CompressedTexture2D::7430287888486767107::1769608153::1769608157::1::::<><><>0<>0<>5fe6de1ed937b3d6f9d7edbc10fd15ca<>res://.godot/imported/wall_bullet.png-48ed2dd1e8c2215d9b572cb142dd4b5b.ctex::
 wall_capsule.png::CompressedTexture2D::5340840781004895999::1769190424::1769190452::1::::<><><>0<>0<>370d45841babbdfacef7ab88aaa64cc5<>res://.godot/imported/wall_capsule.png-ceb64c771ec9397a97719d452cf3333e.ctex::
@@ -59,97 +82,174 @@ JoyStickSprite.png::CompressedTexture2D::1933671094044458202::1774176698::177417
 PauseButton.png::CompressedTexture2D::7824565308649506754::1770999077::1770999079::1::::<><><>0<>0<>db4cc6cf4ac2ebafc8949f5788f4167b<>res://.godot/imported/PauseButton.png-602dd25f758ecaefa22b64fc9ce48dae.ctex::
 ShootButton.png::CompressedTexture2D::6778176959168640687::1770999021::1770999023::1::::<><><>0<>0<>7038bd83e9ba3a4f8a9d44f9826654f7<>res://.godot/imported/ShootButton.png-4ce967930ac7d41b6e1b14b88f58eb1e.ctex::
 ui_jump.png::CompressedTexture2D::3972215380069151412::1770999063::1770999107::1::::<><><>0<>0<>ebd3a24a05d284a6947664ca64cf4a46<>res://.godot/imported/ui_jump.png-7773e37aa21d2c9f4e075a0c53080e7f.ctex::
-::res://Scenes/::1774411656
-backpack_soldier.tscn::PackedScene::4294814087455933673::1774171360::0::1::::<><><>0<>0<><>::uid://dw6bscgydn2pw::::res://Scripts/backpack_soldier.gd<>uid://6eracvgi10y0::::res://Images/blast_21.png<>uid://dgv7lwm2qijvs::::res://Images/192883.png<>uid://bls2tscpjgl6k::::res://Scripts/state_machine.gd<>uid://bviwnsrok2naq::::res://Scripts/run_left.gd<>uid://cu3di2cx1hl5k::::res://Scripts/enemy_jump.gd
-bill.tscn::PackedScene::6419615178622435451::1774411557::0::1::::<><><>0<>0<><>::uid://myp67v4vltnx::::res://Images/NES - Contra - Playable Characters - Bill & Lance.png<>uid://s7mgf2y0fktf::::res://Scripts/bill.gd<>uid://bcvhjon4dmw7a::::res://Sounds/machine-gun.mp3<>uid://bls2tscpjgl6k::::res://Scripts/state_machine.gd<>uid://ca5520n7ies51::::res://Scripts/bill_states/idle.gd<>uid://nfhph626126w::::res://Scripts/bill_states/run.gd<>uid://cycsusec07jda::::res://Scripts/bill_states/jump.gd<>uid://nx5atbpkm4bb::::res://Scripts/bill_states/prone.gd<>uid://cs6nreacuuf84::::res://Scripts/bill_states/swim_idle.gd<>uid://clx1xdw0xvnc1::::res://Scripts/bill_states/swim_move.gd<>uid://fx70ugfm3no5::::res://Scripts/bill_states/drowned.gd<>uid://lgx61atnk8es::::res://Scripts/bill_states/death.gd<>uid://cjlhlx8vqykqg::::res://Scripts/touch_controls.gd
-blasts.tscn::PackedScene::2830749398231193173::1769618552::0::1::::<><><>0<>0<><>::uid://ch5t7y8fjm0uv::::res://Images/blast_11.png<>uid://b1h7isd3b3lqs::::res://Images/blast_12.png
-bullet_1.tscn::PackedScene::9014132440937228433::1770993147::0::1::::<><><>0<>0<><>::uid://bqch7it6kkefd::::res://Images/bullet1.png<>uid://cvenb3msistlg::::res://Scripts/player_bullet.gd
-bullet_2.tscn::PackedScene::6517779140485542962::1774114859::0::1::::<><><>0<>0<><>::uid://cvenb3msistlg::::res://Scripts/player_bullet.gd<>uid://b685wdv127yr0::::res://Images/bullet2.png
-bullet_3.tscn::PackedScene::2317197383593418850::1774115563::0::1::::<><><>0<>0<><>::uid://dau62g1ut4xla::::res://bullet_3.gd<>uid://b685wdv127yr0::::res://Images/bullet2.png
-bullet_4.tscn::PackedScene::4206856241107911079::1770992744::0::1::::<><><>0<>0<><>::uid://d1rml5kfeo43r::::res://Images/bullet_4.png<>uid://cnu1lfvk5bpyy::::res://Scripts/bullet_4.gd
-bullet_5.tscn::PackedScene::4808351557089065707::1770741979::0::1::::<><><>0<>0<><>::uid://dway02lcspv65::::res://Images/PlayerBullet1.png<>uid://dqwv8s6bbgn3j::::res://Scripts/bullet_5.gd
-bullet_laser.tscn::PackedScene::5597693619845464333::1770744480::0::1::::<><><>0<>0<><>::uid://bc4nlr4xsd73r::::res://Scripts/bullet_laser.gd<>uid://bm5rr25w0se66::::res://Images/bullet_laser.png
+::res://Scenes/::1793531333
+acuba.tscn::PackedScene::3525778526748095040::1786976609::0::1::::<><><>0<>0<><>::uid://dgv7lwm2qijvs::::res://Images/192883.png<>uid://dyqqsd516reu2::::res://Scripts/acuba.gd<>uid://dtpk38ehjkogl::::res://Sounds/enemy-hit.mp3
+acuba_big_bullet.tscn::PackedScene::6490590061865012478::1785942747::0::1::::<><><>0<>0<><>::uid://dgv7lwm2qijvs::::res://Images/192883.png<>uid://cnmg6go55uyam::::res://Scripts/acuba_big_bullet.gd
+acuba_smol_bullet.tscn::PackedScene::1384164148039224724::1786114409::0::1::::<><><>0<>0<><>::uid://dgv7lwm2qijvs::::res://Images/192883.png<>uid://cktg3b1ea8j6w::::res://Scripts/acuba_smol_bullet.gd
+backpack_soldier.tscn::PackedScene::4294814087455933673::1791126717::0::1::::<><><>0<>0<><>::uid://dw6bscgydn2pw::::res://Scripts/backpack_soldier.gd<>uid://6eracvgi10y0::::res://Images/blast_21.png<>uid://dgv7lwm2qijvs::::res://Images/192883.png<>uid://bls2tscpjgl6k::::res://Scripts/state_machine.gd<>uid://dtpk38ehjkogl::::res://Sounds/enemy-hit.mp3<>uid://bviwnsrok2naq::::res://Scripts/run_left.gd<>uid://cu3di2cx1hl5k::::res://Scripts/enemy_jump.gd<>uid://d2rhbolcpuou::::res://Scripts/enemy_shoot.gd
+bill.tscn::PackedScene::6419615178622435451::1793531333::0::1::::<><><>0<>0<><>::uid://myp67v4vltnx::::res://Images/NES - Contra - Playable Characters - Bill & Lance.png<>uid://s7mgf2y0fktf::::res://Scripts/bill.gd<>uid://bcvhjon4dmw7a::::res://Sounds/machine-gun.mp3<>uid://bls2tscpjgl6k::::res://Scripts/state_machine.gd<>uid://ca5520n7ies51::::res://Scripts/bill_states/idle.gd<>uid://nfhph626126w::::res://Scripts/bill_states/run.gd<>uid://cycsusec07jda::::res://Scripts/bill_states/jump.gd<>uid://nx5atbpkm4bb::::res://Scripts/bill_states/prone.gd<>uid://cs6nreacuuf84::::res://Scripts/bill_states/swim_idle.gd<>uid://clx1xdw0xvnc1::::res://Scripts/bill_states/swim_move.gd<>uid://fx70ugfm3no5::::res://Scripts/bill_states/drowned.gd<>uid://lgx61atnk8es::::res://Scripts/bill_states/death.gd<>uid://debfs8ob38srd::::res://Scripts/pc_controls.gd
+bill_3d.tscn::PackedScene::3638284392013618848::1793531330::0::1::::<><><>0<>0<><>::uid://5kujelmvlab2::::res://Scripts/bill_3d.gd<>uid://myp67v4vltnx::::res://Images/NES - Contra - Playable Characters - Bill & Lance.png<>uid://bcvhjon4dmw7a::::res://Sounds/machine-gun.mp3<>uid://bls2tscpjgl6k::::res://Scripts/state_machine.gd<>uid://bqmt4l1rtjx7q::::res://Scripts/bill3d_states/idle.gd<>uid://nfhph626126w::::res://Scripts/bill_states/run.gd<>uid://cycsusec07jda::::res://Scripts/bill_states/jump.gd<>uid://nx5atbpkm4bb::::res://Scripts/bill_states/prone.gd<>uid://lgx61atnk8es::::res://Scripts/bill_states/death.gd<>uid://debfs8ob38srd::::res://Scripts/pc_controls.gd
+blasts.tscn::PackedScene::2830749398231193173::1789488260::0::1::::<><><>0<>0<><>::uid://ch5t7y8fjm0uv::::res://Images/blast_11.png<>uid://b1h7isd3b3lqs::::res://Images/blast_12.png<>uid://bgs7c62vtab07::::res://Scripts/blasts.gd<>uid://tygs7rw0xm4j::::res://Sounds/enemy_death.wav
+blasts_2.tscn::PackedScene::2562716991178309453::1790608267::0::1::::<><><>0<>0<><>::uid://bsjeijneasm5o::::res://Scripts/blasts_2.gd<>uid://6eracvgi10y0::::res://Images/blast_21.png<>uid://d38tvgqbo6fq5::::res://Images/blast_22.png
+bomb.tscn::PackedScene::2156720208748102913::1788373301::0::1::::<><><>0<>0<><>::uid://ctuq1qsvoato8::::res://Scripts/bomb.gd
+boss_3_projectile.tscn::PackedScene::5560791866121079099::1782492377::0::1::::<><><>0<>0<><>::uid://dqwv8s6bbgn3j::::res://Scripts/bullet_5.gd<>uid://cjxso53hswqc0::::res://Images/Boss3projectile.png
+boulder.tscn::PackedScene::5719794774435855537::1785852772::0::1::::<><><>0<>0<><>::uid://wf1gnl5ctisv::::res://Scripts/boulder.gd<>uid://dgv7lwm2qijvs::::res://Images/192883.png<>uid://dtpk38ehjkogl::::res://Sounds/enemy-hit.mp3
+bullet_1.tscn::PackedScene::9014132440937228433::1785940165::0::1::::<><><>0<>0<><>::uid://bqch7it6kkefd::::res://Images/bullet1.png<>uid://cvenb3msistlg::::res://Scripts/player_bullet.gd
+bullet_2.tscn::PackedScene::6517779140485542962::1782915897::0::1::::<><><>0<>0<><>::uid://cvenb3msistlg::::res://Scripts/player_bullet.gd<>uid://b685wdv127yr0::::res://Images/bullet2.png
+bullet_3.tscn::PackedScene::2317197383593418850::1787064187::0::1::::<><><>0<>0<><>::uid://dau62g1ut4xla::::res://Scripts/bullet_3.gd<>uid://b685wdv127yr0::::res://Images/bullet2.png
+bullet_4.tscn::PackedScene::4206856241107911079::1789139735::0::1::::<><><>0<>0<><>::uid://d1rml5kfeo43r::::res://Images/bullet_4.png<>uid://cnu1lfvk5bpyy::::res://Scripts/bullet_4.gd
+bullet_5.tscn::PackedScene::4808351557089065707::1785851872::0::1::::<><><>0<>0<><>::uid://dway02lcspv65::::res://Images/PlayerBullet1.png<>uid://dqwv8s6bbgn3j::::res://Scripts/bullet_5.gd
+bullet_6.tscn::PackedScene::2514189723814965181::1787753827::0::1::::<><><>0<>0<><>::uid://dgv7lwm2qijvs::::res://Images/192883.png<>uid://dqwv8s6bbgn3j::::res://Scripts/bullet_5.gd
+bullet_7.tscn::PackedScene::8931897000612966492::1788718285::0::1::::<><><>0<>0<><>::uid://ccdrbdfcennnn::::res://Scripts/bullet_6.gd<>uid://deks7fpq22mbl::::res://Images/bullet_7.png
+bullet_laser.tscn::PackedScene::5597693619845464333::1782915929::0::1::::<><><>0<>0<><>::uid://bc4nlr4xsd73r::::res://Scripts/bullet_laser.gd<>uid://bm5rr25w0se66::::res://Images/bullet_laser.png
+bundle.tscn::PackedScene::3642229989540079976::1792429621::0::1::::<><><>0<>0<><>::uid://dd7r4i4wqv5j2::::res://Scripts/bundle.gd<>uid://vudavdy0u4ms::::res://Images/bundle.png<>uid://d38tvgqbo6fq5::::res://Images/blast_22.png<>uid://dt4mstiyspmqx::::res://Sounds/enemy-gun-2.mp3
+cart.tscn::PackedScene::3035491697952147860::1790694546::0::1::::<><><>0<>0<><>::uid://cyhdpi7pjtmk7::::res://Scripts/cart.gd<>uid://dgv7lwm2qijvs::::res://Images/192883.png
+claw.tscn::PackedScene::4467032353942481068::1789759586::0::1::::<><><>0<>0<><>::uid://dfiykiq2qumys::::res://Scripts/claw.gd<>uid://3b06vi4yi31s::::res://Images/claw_3.png
+cotton_ball.tscn::PackedScene::7106917470352389765::1792505590::0::1::::<><><>0<>0<><>::uid://b1exnwp7qejt8::::res://Scripts/cotton_ball.gd<>uid://cmkw8pljdixmm::::res://Images/cotton_ball.png<>uid://d38tvgqbo6fq5::::res://Images/blast_22.png
 credits.tscn::PackedScene::3706618730351876383::1774411032::0::1::::<><><>0<>0<><>::uid://copyhv1axc5ro::::res://Scripts/credits.gd<>uid://cdnem6pgnaa70::::res://header_label.tres<>uid://dsbpnw1b1xb15::::res://PressStart2P.ttf
+disk.tscn::PackedScene::4961449333464804830::1789406503::0::1::::<><><>0<>0<><>::uid://dgv7lwm2qijvs::::res://Images/192883.png
+dogra.tscn::PackedScene::5750963160010270797::1788372119::0::1::::<><><>0<>0<><>::uid://kqpkqwjx623t::::res://Scripts/dogra.gd<>uid://5aoxcmjmf8o6::::res://Images/223819.png<>uid://dtpk38ehjkogl::::res://Sounds/enemy-hit.mp3
 enemy_bullet_1.tscn::PackedScene/PackedScene::-1::1763909398::0::1::::<><><>0<>0<><>::
 game_over.tscn::PackedScene::8539439054044201934::1774332505::0::1::::<><><>0<>0<><>::uid://deaknk1xbbcc::::res://Scripts/game_over.gd<>uid://8km75gk3x115::::res://content_label.tres<>uid://dsbpnw1b1xb15::::res://PressStart2P.ttf<>uid://bi7o8ik43j8qo::::res://Sounds/11 - Game Over.mp3
-gulcan.tscn::PackedScene::3747436812831670487::1773942072::0::1::::<><><>0<>0<><>::uid://bwxi1i6uuf43i::::res://Images/NES - Contra - Enemies & Bosses - Turrets.png<>uid://4d7grwqro7je::::res://Scripts/gulcan.gd<>uid://ch5t7y8fjm0uv::::res://Images/blast_11.png<>uid://dtpk38ehjkogl::::res://Sounds/enemy-hit.mp3
-hidden_sniper.tscn::PackedScene::5614655714367598878::1774267605::0::1::::<><><>0<>0<><>::uid://cwkqttc3s1slk::::res://Scripts/hidden_sniper.gd<>uid://dgv7lwm2qijvs::::res://Images/192883.png<>uid://6eracvgi10y0::::res://Images/blast_21.png<>uid://bls2tscpjgl6k::::res://Scripts/state_machine.gd<>uid://c0ki4j2pfa66g::::res://Scripts/hidden.gd<>uid://42bj607oeclx::::res://Scripts/crouch.gd<>uid://bskjfauvr7jfw::::res://Scripts/stand.gd<>uid://dsnnlamlymtor::::res://Sounds/enemy-hit2.wav
-joy_stick.tscn::PackedScene::1400008974993870941::1774187943::0::1::::<><><>0<>0<><>::uid://cm73giqidhblo::::res://Scripts/joy_stick.gd<>uid://bjh7f5ia6l1k6::::res://Images/UI/JoyStickArea.png<>uid://bs2oyhbsdj5y2::::res://Images/UI/JoyStickButton.png
-layout.tscn::PackedScene::7865614792889087333::1774363125::0::1::::<><><>0<>0<><>::uid://2sxjsfcw4al3::::res://Images/UI/JoyStickSprite.png<>uid://doneblbrvt8ob::::res://Scripts/layout.gd<>uid://djqjphit0xkwg::::res://Images/UI/PauseButton.png<>uid://c3tnt4l6qjcux::::res://Images/UI/ShootButton.png<>uid://fepgt1fa21an::::res://Scripts/button.gd<>uid://bwuf2o33d63p5::::res://Images/UI/ui_jump.png<>uid://8km75gk3x115::::res://content_label.tres<>uid://2d4pn7n7mbpf::::res://Scripts/setting_sliders.gd<>uid://dsbpnw1b1xb15::::res://PressStart2P.ttf
-main_game.tscn::PackedScene::4680375925054353477::1774334158::0::1::::<><><>0<>0<><>::uid://dob666dnrj5ay::::res://Scripts/main_game.gd<>uid://bl86e4brni0f3::::res://Scenes/ui.tscn<>uid://kxkgd745ole0::::res://Scenes/stage_1.tscn
-pause_menu.tscn::PackedScene::6024469654723712120::1774411656::0::1::::<><><>0<>0<><>::uid://l6v4s1gcawdt::::res://Scripts/pause_menu.gd<>uid://68fx0tu52k5x::::res://Scripts/blur_shader.gdshader<>uid://dsbpnw1b1xb15::::res://PressStart2P.ttf
-settings.tscn::PackedScene::2135144638050666077::1774363912::0::1::::<><><>0<>0<><>::uid://bxijoqagnatp2::::res://Scripts/settings.gd<>uid://cdnem6pgnaa70::::res://header_label.tres<>uid://8km75gk3x115::::res://content_label.tres<>uid://dsbpnw1b1xb15::::res://PressStart2P.ttf<>uid://2d4pn7n7mbpf::::res://Scripts/setting_sliders.gd
-sniper.tscn::PackedScene::4455839359494857460::1770993405::0::1::::<><><>0<>0<><>::uid://dfw4oy3ntujea::::res://Scripts/sniper.gd<>uid://6eracvgi10y0::::res://Images/blast_21.png<>uid://dgv7lwm2qijvs::::res://Images/192883.png<>uid://dsnnlamlymtor::::res://Sounds/enemy-hit2.wav
-stage_1.tscn::PackedScene::749987217776864957::1774411226::0::1::::<><><>0<>0<><>::uid://b8laxj8l2ngsf::::res://Scripts/stage_1.gd<>uid://bsnvglo87oxp8::::res://Images/NES - Contra - Tilesets - Stage 1.png<>uid://cxpyehovc1wl4::::res://Scenes/bill.tscn<>uid://cpoum3lgty2nu::::res://Images/NES - Contra - Tilesets - Stage 1 - grass.png<>uid://cqsflqdrqdmqb::::res://Sounds/2 - Jungle  Hangar (Stages 1  7).mp3<>uid://ckepijjlvjprb::::res://Sounds/explode-2.mp3<>uid://b1h7isd3b3lqs::::res://Images/blast_12.png<>uid://b4qpa14uumv3i::::res://Scenes/sniper.tscn<>uid://skeujass54at::::res://Scripts/stage_1.gdshader<>uid://c54ysp7yey4rv::::res://Scenes/wall_capsule.tscn<>uid://dna0krk0epxdj::::res://Scenes/wall_turret.tscn<>uid://cl81tas5kbbyc::::res://Scenes/hidden_sniper.tscn<>uid://cy1ole4ena6y::::res://Scripts/defence_wall.gd<>uid://cta0wm8cosyeh::::res://Images/223820.png<>uid://3n8nr407f8i0::::res://Scripts/cannon.gd<>uid://d4iwb15virodv::::res://Scripts/sprite_2d1.gd<>uid://buhkmms56m6od::::res://Scripts/sprite_2d2.gd<>uid://dtpk38ehjkogl::::res://Sounds/enemy-hit.mp3
-stage_transition.tscn::PackedScene::5086135537488991904::1774267257::0::1::::<><><>0<>0<><>::uid://dfjqrrydef52u::::res://Scripts/stage_transition.gd<>uid://8km75gk3x115::::res://content_label.tres
-title_screen.tscn::PackedScene::4238169087886002777::1774334505::0::1::::<><><>0<>0<><>::uid://c32w10yhvke::::res://Scripts/title_screen.gd<>uid://by6dtfwqmy86m::::res://Images/title_screen.png<>uid://dsbpnw1b1xb15::::res://PressStart2P.ttf<>uid://bv0cc7vjciugc::::res://Sounds/1 - Title Screen.mp3
-ui.tscn::PackedScene::3228513325058886554::1774333384::0::1::::<><><>0<>0<><>::uid://t7f7copm1cc8::::res://Scenes/joy_stick.tscn<>uid://bhirfoipdxtow::::res://Scripts/ui.gd<>uid://bwuf2o33d63p5::::res://Images/UI/ui_jump.png<>uid://c3tnt4l6qjcux::::res://Images/UI/ShootButton.png<>uid://djqjphit0xkwg::::res://Images/UI/PauseButton.png
-wall_bullet.tscn::PackedScene::4682515507351132165::1770740055::0::1::::<><><>0<>0<><>::uid://cahtuyygc735g::::res://Scripts/wall_bullet.gd<>uid://ch5t7y8fjm0uv::::res://Images/blast_11.png<>uid://dd4j0x4wfl74b::::res://Images/wall_bullet.png
-wall_capsule.tscn::PackedScene::6939863821892356811::1773247252::0::1::::<><><>0<>0<><>::uid://7yuqt34k2pt0::::res://Scripts/wall_capsule.gd<>uid://b1h7isd3b3lqs::::res://Images/blast_12.png<>uid://bwxi1i6uuf43i::::res://Images/NES - Contra - Enemies & Bosses - Turrets.png<>uid://cide4qwt1qblf::::res://Images/wall_capsule.png
-wall_turret.tscn::PackedScene::8073253710618778531::1774269336::0::1::::<><><>0<>0<><>::uid://bbwyhgvq6jg61::::res://Scripts/wall_turret.gd<>uid://bmbtenmxglk7h::::res://Images/wall_turret_closed.png<>uid://ch5t7y8fjm0uv::::res://Images/blast_11.png<>uid://dtpk38ehjkogl::::res://Sounds/enemy-hit.mp3
-weapon.tscn::PackedScene::6719272956589256292::1773247252::0::1::::<><><>0<>0<><>::uid://txt06q06c235::::res://Images/NES - Contra - Miscellaneous - Weapon Pickups.png<>uid://di7hnrntnbxx6::::res://Scripts/weapon.gd<>uid://8byrwo3oelkw::::res://Sounds/1-up.mp3
-weapon_capsule.tscn::PackedScene::7721008959476972234::1774115185::0::1::::<><><>0<>0<><>::uid://dlis435rcl3ex::::res://Scripts/weapon_capsule.gd<>uid://txt06q06c235::::res://Images/NES - Contra - Miscellaneous - Weapon Pickups.png<>uid://ch5t7y8fjm0uv::::res://Images/blast_11.png
-::res://Scripts/::1774411656
-area_enemy.gd::GDScript::5901398680568903165::1774268614::0::1::::AreaEnemy<>Area2D<><>0<>0<><>::
-backpack_soldier.gd::GDScript::8767505298185451928::1774265302::0::1::::<>SolidEnemy<><>0<>0<><>::
-bill.gd::GDScript::1330198897741659947::1774411557::0::1::::<>CharacterBody2D<><>0<>0<><>::
-blur_shader.gdshader::Shader::2244324620271531315::1774408545::0::1::::<><><>0<>0<><>::
+gulcan.tscn::PackedScene::3747436812831670487::1787671685::0::1::::<><><>0<>0<><>::uid://bwxi1i6uuf43i::::res://Images/NES - Contra - Enemies & Bosses - Turrets.png<>uid://4d7grwqro7je::::res://Scripts/gulcan.gd<>uid://ch5t7y8fjm0uv::::res://Images/blast_11.png<>uid://dtpk38ehjkogl::::res://Sounds/enemy-hit.mp3
+guldaf.gd::GDScript::1534531918138035311::1793284655::0::1::::<>AreaEnemy<><>0<>0<><>::
+gunner.tscn::PackedScene::8605412754441608775::1790607483::0::1::::<><><>0<>0<><>::uid://doshjj6gioxf8::::res://Scripts/gunner.gd<>uid://dgv7lwm2qijvs::::res://Images/192883.png<>uid://dtpk38ehjkogl::::res://Sounds/enemy-hit.mp3<>uid://dt4mstiyspmqx::::res://Sounds/enemy-gun-2.mp3
+hidden_sniper.tscn::PackedScene::5614655714367598878::1787576234::0::1::::<><><>0<>0<><>::uid://cwkqttc3s1slk::::res://Scripts/hidden_sniper.gd<>uid://dgv7lwm2qijvs::::res://Images/192883.png<>uid://6eracvgi10y0::::res://Images/blast_21.png<>uid://bls2tscpjgl6k::::res://Scripts/state_machine.gd<>uid://c0ki4j2pfa66g::::res://Scripts/hidden.gd<>uid://42bj607oeclx::::res://Scripts/crouch.gd<>uid://bskjfauvr7jfw::::res://Scripts/stand.gd<>uid://dsnnlamlymtor::::res://Sounds/enemy-hit2.wav
+joy_stick.tscn::PackedScene::1400008974993870941::1783759024::0::1::::<><><>0<>0<><>::uid://cm73giqidhblo::::res://Scripts/joy_stick.gd<>uid://bjh7f5ia6l1k6::::res://Images/UI/JoyStickArea.png<>uid://bs2oyhbsdj5y2::::res://Images/UI/JoyStickButton.png
+layout.tscn::PackedScene::7865614792889087333::1787674595::0::1::::<><><>0<>0<><>::uid://2sxjsfcw4al3::::res://Images/UI/JoyStickSprite.png<>uid://doneblbrvt8ob::::res://Scripts/layout.gd<>uid://djqjphit0xkwg::::res://Images/UI/PauseButton.png<>uid://c3tnt4l6qjcux::::res://Images/UI/ShootButton.png<>uid://fepgt1fa21an::::res://Scripts/button.gd<>uid://bwuf2o33d63p5::::res://Images/UI/ui_jump.png<>uid://8km75gk3x115::::res://content_label.tres<>uid://2d4pn7n7mbpf::::res://Scripts/setting_sliders.gd<>uid://dsbpnw1b1xb15::::res://PressStart2P.ttf
+main_game.tscn::PackedScene::4680375925054353477::1793289240::0::1::::<><><>0<>0<><>::uid://dob666dnrj5ay::::res://Scripts/main_game.gd<>uid://bl86e4brni0f3::::res://Scenes/ui.tscn<>uid://550tqxf636es::::res://Scenes/stage_2.tscn
+mouth.tscn::PackedScene::3157614664578644030::1792504892::0::1::::<><><>0<>0<><>::uid://bfi6npfdm56w1::::res://Scripts/mouth.gd<>uid://6eracvgi10y0::::res://Images/blast_21.png<>uid://dgv7lwm2qijvs::::res://Images/192883.png
+pause_menu.tscn::PackedScene::6024469654723712120::1774411821::0::1::::<><><>0<>0<><>::uid://l6v4s1gcawdt::::res://Scripts/pause_menu.gd<>uid://68fx0tu52k5x::::res://Scripts/blur_shader.gdshader<>uid://dsbpnw1b1xb15::::res://PressStart2P.ttf
+purifire.tscn::PackedScene::8872130040654567764::1789488258::0::1::::<><><>0<>0<><>::uid://bb8jyla2d2e52::::res://Scripts/purifire.gd<>uid://4t28ai131if1::::res://Sounds/flame-3.mp3
+settings.tscn::PackedScene::2135144638050666077::1787674358::0::1::::<><><>0<>0<><>::uid://bxijoqagnatp2::::res://Scripts/settings.gd<>uid://cdnem6pgnaa70::::res://header_label.tres<>uid://8km75gk3x115::::res://content_label.tres<>uid://dsbpnw1b1xb15::::res://PressStart2P.ttf<>uid://2d4pn7n7mbpf::::res://Scripts/setting_sliders.gd
+sniper.tscn::PackedScene::4455839359494857460::1789490382::0::1::::<><><>0<>0<><>::uid://dfw4oy3ntujea::::res://Scripts/sniper.gd<>uid://6eracvgi10y0::::res://Images/blast_21.png<>uid://dgv7lwm2qijvs::::res://Images/192883.png<>uid://dsnnlamlymtor::::res://Sounds/enemy-hit2.wav<>uid://b245dhi0q7m31::::res://Sounds/enemy-gun.mp3
+spider.tscn::PackedScene::3733211980664903204::1792505043::0::1::::<><><>0<>0<><>::uid://chv3u183nhr4g::::res://Scripts/spider.gd<>uid://6eracvgi10y0::::res://Images/blast_21.png<>uid://dgv7lwm2qijvs::::res://Images/192883.png<>uid://dkp2lb84bib5t::::res://Images/spider.png
+spike_wall.tscn::PackedScene::2775442625353790118::1790265655::0::1::::<><><>0<>0<><>::uid://b7rjbyw5a37gh::::res://spike_wall.gd<>uid://dala4et7dj6yx::::res://Images/spike_wall_ruined.png<>uid://nrc202t63tpr::::res://Images/spike_wall.png<>uid://dtpk38ehjkogl::::res://Sounds/enemy-hit.mp3
+spike_wall_2.tscn::PackedScene::8852647217525656879::1790348391::0::1::::<><><>0<>0<><>::uid://duhca4rxvnsfq::::res://Scripts/spike_wall_2.gd<>uid://c3tjqiaa2p242::::res://Images/spike_wall_2.png<>uid://dala4et7dj6yx::::res://Images/spike_wall_ruined.png<>uid://dtpk38ehjkogl::::res://Sounds/enemy-hit.mp3
+spike_wall_3.tscn::PackedScene::8807466648798621616::1790875945::0::1::::<><><>0<>0<><>::uid://b7rjbyw5a37gh::::res://spike_wall.gd<>uid://dojirtl3nqtom::::res://Images/spike_wall_ruined_2.png<>uid://duw07k8s6iclx::::res://Images/spike_wall_3.png<>uid://dtpk38ehjkogl::::res://Sounds/enemy-hit.mp3
+stage_1.tscn::PackedScene::749987217776864957::1790266259::0::1::::<><><>0<>0<><>::uid://b8laxj8l2ngsf::::res://Scripts/stage_1.gd<>uid://bsnvglo87oxp8::::res://Images/NES - Contra - Tilesets - Stage 1.png<>uid://cxpyehovc1wl4::::res://Scenes/bill.tscn<>uid://cpoum3lgty2nu::::res://Images/NES - Contra - Tilesets - Stage 1 - grass.png<>uid://cqsflqdrqdmqb::::res://Sounds/2 - Jungle  Hangar (Stages 1  7).mp3<>uid://ckepijjlvjprb::::res://Sounds/explode-2.mp3<>uid://b1h7isd3b3lqs::::res://Images/blast_12.png<>uid://b4qpa14uumv3i::::res://Scenes/sniper.tscn<>uid://skeujass54at::::res://Scripts/stage_1.gdshader<>uid://c54ysp7yey4rv::::res://Scenes/wall_capsule.tscn<>uid://dna0krk0epxdj::::res://Scenes/wall_turret.tscn<>uid://cl81tas5kbbyc::::res://Scenes/hidden_sniper.tscn<>uid://cy1ole4ena6y::::res://Scripts/defence_wall.gd<>uid://cta0wm8cosyeh::::res://Images/223820.png<>uid://3n8nr407f8i0::::res://Scripts/cannon.gd<>uid://d4iwb15virodv::::res://Scripts/sprite_2d1.gd<>uid://buhkmms56m6od::::res://Scripts/sprite_2d2.gd<>uid://dtpk38ehjkogl::::res://Sounds/enemy-hit.mp3
+stage_2.tscn::PackedScene::2169149372839963334::1793365320::0::1::::<><><>0<>0<><>::uid://diyxr62qqoi5r::::res://Scripts/stage_2.gd<>uid://ddwmsl6n2koqn::::res://Images/NES - Contra - Stages - Stage 2 & 4.png<>uid://br3oaokpd2nhw::::res://Scenes/bill_3d.tscn<>uid://1wgqb7o3766n::::res://Sounds/3 - Bases I  II (Stages 2  4).mp3
+stage_3.tscn::PackedScene::4210836835583130575::1787672449::0::1::::<><><>0<>0<><>::uid://b805a5pkl0i86::::res://Scripts/stage_3.gd<>uid://b8li4hicg1g41::::res://Images/NES - Contra - Stages - Stage 3.png<>uid://ci33rlmlg76q3::::res://Images/NES - Contra - Tilesets - Stage 3.png<>uid://bbeh0dkd7av6i::::res://Sounds/5 - Waterfall (Stage 3).mp3<>uid://c54ysp7yey4rv::::res://Scenes/wall_capsule.tscn<>uid://dna0krk0epxdj::::res://Scenes/wall_turret.tscn<>uid://b4qpa14uumv3i::::res://Scenes/sniper.tscn<>uid://cxpyehovc1wl4::::res://Scenes/bill.tscn<>uid://bqh6b7exuf2tg::::res://Scenes/acuba.tscn<>uid://bx0dxqiemk8ot::::res://Scripts/gromaides.gd<>uid://dbdmv0sifjwg5::::res://Images/223815.png<>uid://ckr5ydumywc2k::::res://Images/Boss3end.png<>uid://o53iseeqjgot::::res://Scripts/arm_1.gd<>uid://nbl1jnugw1rf::::res://Images/Gromaides_openmouth.png<>uid://ch5t7y8fjm0uv::::res://Images/blast_11.png<>uid://d0kofgraiv0so::::res://Images/Boss3joints.png<>uid://dtpk38ehjkogl::::res://Sounds/enemy-hit.mp3<>uid://bglia8siyng34::::res://Scenes/blasts.tscn<>uid://dgv7lwm2qijvs::::res://Images/192883.png
+stage_5.tscn::PackedScene::7211851577491048528::1790266232::0::1::::<><><>0<>0<><>::uid://coo6vbon03oic::::res://Scripts/stage_5.gd<>uid://b4udmukqoypwa::::res://Images/NES - Contra - Tilesets - Stage 5.png<>uid://buefphr6bplhe::::res://Sounds/6 - Snowfield (Stage 5).mp3<>uid://c54ysp7yey4rv::::res://Scenes/wall_capsule.tscn<>uid://cxpyehovc1wl4::::res://Scenes/bill.tscn<>uid://duur5j076q5mh::::res://Scenes/gunner.tscn<>uid://b4qpa14uumv3i::::res://Scenes/sniper.tscn<>uid://bqh6b7exuf2tg::::res://Scenes/acuba.tscn<>uid://cn62r1u0khavl::::res://Scenes/dogra.tscn<>uid://v4lrtcjjpjbb::::res://Scenes/guldaf.gd<>uid://dogavxe2o04be::::res://Images/223816.png<>uid://dtpk38ehjkogl::::res://Sounds/enemy-hit.mp3
+stage_6.gd::GDScript::7823477417839089816::1793284662::0::1::::<>HLevel<><>0<>0<><>::
+stage_6.tscn::PackedScene::8235776827161456590::1790609013::0::1::::<><><>0<>0<><>::uid://djp0say8q22bs::::res://Scenes/stage_6.gd<>uid://cn7bbiwfbllj3::::res://Images/NES - Contra - Tilesets - Stage 6.png<>uid://bcsh55rkbqhat::::res://Scripts/stage_6.gdshader<>uid://c54ysp7yey4rv::::res://Scenes/wall_capsule.tscn<>uid://sgga8cuye7u8::::res://Sounds/7 - Energy Zone (Stage 6).mp3<>uid://cxpyehovc1wl4::::res://Scenes/bill.tscn<>uid://dynyxkqjkvt2k::::res://Scenes/purifire.tscn<>uid://b4qpa14uumv3i::::res://Scenes/sniper.tscn<>uid://bvloto2xeoq7p::::res://Scripts/gordea.gd<>uid://duur5j076q5mh::::res://Scenes/gunner.tscn<>uid://cghfxwf6t7c53::::res://Images/gordea.png<>uid://dtpk38ehjkogl::::res://Sounds/enemy-hit.mp3<>uid://8eywrmelyfux::::res://Scripts/gordea.gdshader
+stage_7.tscn::PackedScene::1062623501823270107::1791125927::0::1::::<><><>0<>0<><>::uid://biwwdr8qbhsht::::res://Scripts/stage_7.gd<>uid://o7nkm304yorc::::res://Images/NES - Contra - Tilesets - Stage 7 - BG.png<>uid://dtbct4o2fshb5::::res://Images/NES - Contra - Tilesets - Stage 7 - FG.png<>uid://cqsflqdrqdmqb::::res://Sounds/2 - Jungle  Hangar (Stages 1  7).mp3<>uid://c54ysp7yey4rv::::res://Scenes/wall_capsule.tscn<>uid://cxpyehovc1wl4::::res://Scenes/bill.tscn<>uid://duur5j076q5mh::::res://Scenes/gunner.tscn<>uid://bllvxwb06ya5l::::res://Scripts/claw_set.gd<>uid://b4v4mt8o118fo::::res://Scenes/claw.tscn<>uid://b4qpa14uumv3i::::res://Scenes/sniper.tscn<>uid://bjiodteb1t47i::::res://Scenes/cart.tscn<>uid://b2go7wncpvjfd::::res://Scenes/backpack_soldier.tscn<>uid://dyej2ochjkyl0::::res://Scenes/spike_wall_2.tscn<>uid://bfspetsb1atik::::res://Scenes/spike_wall.tscn<>uid://dxqnxoni5xdga::::res://Scenes/spike_wall_3.tscn<>uid://c5jc5mob3krtr::::res://Scripts/final_gate.gd<>uid://digasuetsspdi::::res://Images/223817.png<>uid://vd6suarlhban::::res://Scripts/destroi.gd<>uid://dtpk38ehjkogl::::res://Sounds/enemy-hit.mp3
+stage_8.tscn::PackedScene::5942184495051125201::1792510262::0::1::::<><><>0<>0<><>::uid://dnkatmy6dyldx::::res://Scripts/stage_8.gd<>uid://bnhd3ob32v5qg::::res://Images/NES - Contra - Stages - Stage 8.png<>uid://v4kxspmcyrsr::::res://Images/NES - Contra - Tilesets - Stage 8.png<>uid://c0gsbwi1vhu5::::res://Sounds/8 - Alien's Lair (Stage 8).mp3<>uid://bcp4lpktd1br0::::res://Images/alien_block.png<>uid://bk8tpmy75oy11::::res://Scenes/mouth.tscn<>uid://cxpyehovc1wl4::::res://Scenes/bill.tscn<>uid://di3p34i8832py::::res://Scripts/baby_alien.gd<>uid://bewxgpv82afph::::res://Images/223818.png<>uid://dtpk38ehjkogl::::res://Sounds/enemy-hit.mp3<>uid://c171p8lbkwlwp::::res://Scripts/heart.gd<>uid://s8phcn8gnr48::::res://Images/223821.png<>uid://d08gy7swho6fg::::res://Scripts/spider_pod.gd
+stage_transition.tscn::PackedScene::5086135537488991904::1782916123::0::1::::<><><>0<>0<><>::uid://dfjqrrydef52u::::res://Scripts/stage_transition.gd<>uid://8km75gk3x115::::res://content_label.tres
+title_screen.tscn::PackedScene::4238169087886002777::1787678217::0::1::::<><><>0<>0<><>::uid://c32w10yhvke::::res://Scripts/title_screen.gd<>uid://by6dtfwqmy86m::::res://Images/title_screen.png<>uid://dsbpnw1b1xb15::::res://PressStart2P.ttf<>uid://bv0cc7vjciugc::::res://Sounds/1 - Title Screen.mp3<>uid://nl3accjwgwql::::res://Images/cursor.png
+ufo.tscn::PackedScene::2464034220259595698::1788718659::0::1::::<><><>0<>0<><>::uid://lq7sh4j0h01s::::res://Scripts/ufo.gd<>uid://dgv7lwm2qijvs::::res://Images/192883.png
+ui.tscn::PackedScene::3228513325058886554::1783759097::0::1::::<><><>0<>0<><>::uid://t7f7copm1cc8::::res://Scenes/joy_stick.tscn<>uid://bhirfoipdxtow::::res://Scripts/ui.gd<>uid://bwuf2o33d63p5::::res://Images/UI/ui_jump.png<>uid://c3tnt4l6qjcux::::res://Images/UI/ShootButton.png<>uid://djqjphit0xkwg::::res://Images/UI/PauseButton.png
+wall_bullet.tscn::PackedScene::4682515507351132165::1782915869::0::1::::<><><>0<>0<><>::uid://cahtuyygc735g::::res://Scripts/wall_bullet.gd<>uid://ch5t7y8fjm0uv::::res://Images/blast_11.png<>uid://dd4j0x4wfl74b::::res://Images/wall_bullet.png
+wall_capsule.tscn::PackedScene::6939863821892356811::1787239053::0::1::::<><><>0<>0<><>::uid://7yuqt34k2pt0::::res://Scripts/wall_capsule.gd<>uid://b1h7isd3b3lqs::::res://Images/blast_12.png<>uid://bwxi1i6uuf43i::::res://Images/NES - Contra - Enemies & Bosses - Turrets.png<>uid://cide4qwt1qblf::::res://Images/wall_capsule.png
+wall_turret.tscn::PackedScene::8073253710618778531::1782915977::0::1::::<><><>0<>0<><>::uid://bbwyhgvq6jg61::::res://Scripts/wall_turret.gd<>uid://bmbtenmxglk7h::::res://Images/wall_turret_closed.png<>uid://ch5t7y8fjm0uv::::res://Images/blast_11.png<>uid://dtpk38ehjkogl::::res://Sounds/enemy-hit.mp3
+weapon.tscn::PackedScene::6719272956589256292::1790344794::0::1::::<><><>0<>0<><>::uid://txt06q06c235::::res://Images/NES - Contra - Miscellaneous - Weapon Pickups.png<>uid://di7hnrntnbxx6::::res://Scripts/weapon.gd<>uid://8byrwo3oelkw::::res://Sounds/1-up.mp3
+weapon_capsule.tscn::PackedScene::7721008959476972234::1787237835::0::1::::<><><>0<>0<><>::uid://dlis435rcl3ex::::res://Scripts/weapon_capsule.gd<>uid://txt06q06c235::::res://Images/NES - Contra - Miscellaneous - Weapon Pickups.png<>uid://ch5t7y8fjm0uv::::res://Images/blast_11.png
+::res://Scripts/::1793531330
+3dlevel.gd::GDScript::176818921555456303::1793284649::0::1::::Pseudo3d<>Level<><>0<>0<><>::
+acuba.gd::GDScript::8877828163769192203::1793284649::0::1::::<>AreaEnemy<><>0<>0<><>::
+acuba_big_bullet.gd::GDScript::5710488867468320300::1793284649::0::1::::<>Area2D<><>0<>0<><>::
+acuba_smol_bullet.gd::GDScript::5514367378150912736::1793284649::0::1::::<>Area2D<><>0<>0<><>::
+area_enemy.gd::GDScript::5901398680568903165::1793284650::0::1::::AreaEnemy<>Area2D<><>0<>0<><>::
+arm_1.gd::GDScript::1046290457505951311::1793284650::0::1::::<>AreaEnemy<><>0<>0<><>::
+baby_alien.gd::GDScript::7779537671498259858::1793284650::0::1::::<>AreaEnemy<><>0<>0<><>::
+backpack_soldier.gd::GDScript::8767505298185451928::1793284650::0::1::::<>SolidEnemy<><>0<>0<><>::
+baseplayer.gd::GDScript::7859380794432174099::1793531330::0::1::::<>CharacterBody2D<><>0<>0<><>::
+bill.gd::GDScript::1330198897741659947::1793531330::0::1::::<>CharacterBody2D<><>0<>0<><>::
+bill_3d.gd::GDScript::2127539726342012325::1793288695::0::1::::<>BasePlayer<><>0<>0<><>::
+blasts.gd::GDScript::2846660731363817990::1793284650::0::1::::<>AnimatedSprite2D<><>0<>0<><>::
+blasts_2.gd::GDScript::3668656916261599754::1793284651::0::1::::<>Area2D<><>0<>0<><>::
+blur_shader.gdshader::Shader::2244324620271531315::1793531330::0::1::::<><><>0<>0<><>::
+bomb.gd::GDScript::6148735723268760521::1793284651::0::1::::<>Area2D<><>0<>0<><>::
+boulder.gd::GDScript::1556066506545261265::1793284651::0::1::::<>RigidBody2D<><>0<>0<><>::
 bullet_1.gd::GDScript::2291144316029048947::1770992624::0::1::::<>Area2D<><>0<>0<><>::
-bullet_4.gd::GDScript::5728182470858845804::1773247252::0::1::::<>Node2D<><>0<>0<><>::
-bullet_5.gd::GDScript::8329034841280356757::1770993420::0::1::::<>Area2D<><>0<>0<><>::
+bullet_3.gd::GDScript::7202480405611972586::1793284651::0::1::::<>PlayerBullet<><>0<>0<><>::
+bullet_4.gd::GDScript::5728182470858845804::1793284651::0::1::::<>Node2D<><>0<>0<><>::
+bullet_5.gd::GDScript::8329034841280356757::1793284651::0::1::::EnemyBullet<>Area2D<><>0<>0<><>::
+bullet_6.gd::GDScript::4920446327986196131::1793284651::0::1::::<>EnemyBullet<><>0<>0<><>::
 bullet_laser.gd::GDScript::2587475229241322401::1773247252::0::1::::<>Area2D<><>0<>0<><>::
-button.gd::GDScript::360124237198163309::1774239487::0::1::::<>Sprite2D<><>0<>0<><>::
-cannon.gd::GDScript::1994152347624904629::1774410603::0::1::::<>AreaEnemy<><>0<>0<><>::
-configfile.gd::GDScript::8818493985587346830::1774363566::0::1::::<>Node<><>0<>0<><>::
-credits.gd::GDScript::5787921696199398984::1774373170::0::1::::<>CanvasLayer<><>0<>0<><>::
-crouch.gd::GDScript::2091293122317230677::1773247252::0::1::::<>State<><>0<>0<><>::
-defence_wall.gd::GDScript::191526981559649918::1774410669::0::1::::<>AreaEnemy<><>0<>0<><>::
-enemy_jump.gd::GDScript::6234618676890173162::1773247252::0::1::::<>State<><>0<>0<><>::
+bundle.gd::GDScript::7436973113031535341::1793284651::0::1::::<>AreaEnemy<><>0<>0<><>::
+button.gd::GDScript::360124237198163309::1793284652::0::1::::<>Sprite2D<><>0<>0<><>::
+cannon.gd::GDScript::1994152347624904629::1793284652::0::1::::<>AreaEnemy<><>0<>0<><>::
+cart.gd::GDScript::6472033667179132460::1793284652::0::1::::<>SolidEnemy<><>0<>0<><>::
+claw.gd::GDScript::7528196803219997810::1793284652::0::1::::<>Area2D<><>0<>0<><>::
+claw_set.gd::GDScript::3182523407350787095::1793284652::0::1::::<>Node2D<><>0<>0<><>::
+configfile.gd::GDScript::8818493985587346830::1793284652::0::1::::<>Node<><>0<>0<><>::
+cotton_ball.gd::GDScript::4221009015613827115::1793284652::0::1::::<>AreaEnemy<><>0<>0<><>::
+credits.gd::GDScript::5787921696199398984::1793284653::0::1::::<>CanvasLayer<><>0<>0<><>::
+crouch.gd::GDScript::2091293122317230677::1793284653::0::1::::<>State<><>0<>0<><>::
+defence_wall.gd::GDScript::191526981559649918::1793284653::0::1::::<>AreaEnemy<><>0<>0<><>::
+destroi.gd::GDScript::1482074271981288985::1793284653::0::1::::<>AreaEnemy<><>0<>0<><>::
+dogra.gd::GDScript::735847968076030783::1793284653::0::1::::<>AreaEnemy<><>0<>0<><>::
+enemy_jump.gd::GDScript::6234618676890173162::1793284654::0::1::::<>State<><>0<>0<><>::
 enemy_run.gd::GDScript::1419119031075605200::1770477777::0::1::::<>State<><>0<>0<><>::
-game_over.gd::GDScript::218842599333078530::1774332505::0::1::::<>CanvasLayer<><>0<>0<><>::
-global.gd::GDScript::6892892531296675063::1774411656::0::1::::<>Node<><>0<>0<><>::
-gulcan.gd::GDScript::2043624184929996342::1774265176::0::1::::<>AreaEnemy<><>0<>0<><>::
-hidden.gd::GDScript::6548744274951103632::1770744532::0::1::::<>State<><>0<>0<><>::
-hidden_sniper.gd::GDScript::6338646109262519352::1773247252::0::1::::<>AreaEnemy<><>0<>0<><>::
-hlevel.gd::GDScript::4300596210449254994::1774360404::0::1::::HLevel<>Level<><>0<>0<><>::
-joy_stick.gd::GDScript::5682878815004834800::1774364256::0::1::::<>Node2D<><>0<>0<><>::
-layout.gd::GDScript::8168988006682411049::1774363125::0::1::::<>Node2D<><>0<>0<><>::
-level.gd::GDScript::8674477239022945288::1774411492::0::1::::Level<>Node2D<><>0<>0<><>::
-main_game.gd::GDScript::8145909459624662856::1774333384::0::1::::<>Control<><>0<>0<><>::
-pause_menu.gd::GDScript::837400821126075185::1774411583::0::1::::<>CanvasLayer<><>0<>0<><>::
-pc_controls.gd::GDScript::7442419287621600757::1774267332::0::1::::<>Node<><>0<>0<><>::
-player_bullet.gd::GDScript::6255857191521705368::1774115319::0::1::::PlayerBullet<>Area2D<><>0<>0<><>::
-run_left.gd::GDScript::3878261383618398396::1773247252::0::1::::<>State<><>0<>0<><>::
+enemy_shoot.gd::GDScript::267349494361762744::1793284654::0::1::::<>State<><>0<>0<><>::
+final_gate.gd::GDScript::6897261736107121163::1793284654::0::1::::<>AreaEnemy<><>0<>0<><>::
+game_over.gd::GDScript::218842599333078530::1793284654::0::1::::<>CanvasLayer<><>0<>0<><>::
+global.gd::GDScript::6892892531296675063::1793288366::0::1::::<>Node<><>0<>0<><>::
+gordea.gd::GDScript::3883979301456913375::1793284654::0::1::::<>SolidEnemy<><>0<>0<><>::
+gordea.gdshader::Shader::2325986757995607235::1793531330::0::1::::<><><>0<>0<><>::
+gromaides.gd::GDScript::4052597608387699331::1793284654::0::1::::<>AreaEnemy<><>0<>0<><>::
+gulcan.gd::GDScript::2043624184929996342::1793284655::0::1::::<>AreaEnemy<><>0<>0<><>::
+gunner.gd::GDScript::8179506273562310295::1793284655::0::1::::<>AreaEnemy<><>0<>0<><>::
+heart.gd::GDScript::6665418569148538711::1793284655::0::1::::<>AreaEnemy<><>0<>0<><>::
+hidden.gd::GDScript::6548744274951103632::1793284655::0::1::::<>State<><>0<>0<><>::
+hidden_sniper.gd::GDScript::6338646109262519352::1793284655::0::1::::<>AreaEnemy<><>0<>0<><>::
+hlevel.gd::GDScript::4300596210449254994::1793284655::0::1::::HLevel<>Level<><>0<>0<><>::
+joy_stick.gd::GDScript::5682878815004834800::1793284656::0::1::::<>Node2D<><>0<>0<><>::
+layout.gd::GDScript::8168988006682411049::1793284657::0::1::::<>Node2D<><>0<>0<><>::
+level.gd::GDScript::8674477239022945288::1793289406::0::1::::Level<>Node2D<><>0<>0<><>::
+main_game.gd::GDScript::8145909459624662856::1793289231::0::1::::<>Control<><>0<>0<><>::
+main_game.gdshader::Shader::8404269621134848786::1793531330::0::1::::<><><>0<>0<><>::
+mouth.gd::GDScript::2755786161740097490::1793284657::0::1::::<>AreaEnemy<><>0<>0<><>::
+pause_menu.gd::GDScript::837400821126075185::1793284658::0::1::::<>CanvasLayer<><>0<>0<><>::
+pc_controls.gd::GDScript::7442419287621600757::1793284658::0::1::::<>Node<><>0<>0<><>::
+player_bullet.gd::GDScript::6255857191521705368::1793284658::0::1::::PlayerBullet<>Area2D<><>0<>0<><>::
+purifire.gd::GDScript::2525323884192405647::1793284658::0::1::::<>Area2D<><>0<>0<><>::
+run_left.gd::GDScript::3878261383618398396::1793284659::0::1::::<>State<><>0<>0<><>::
 run_right.gd::GDScript::8342623597870130752::1770484330::0::1::::<>State<><>0<>0<><>::
-settings.gd::GDScript::4017851404113500533::1774362956::0::1::::<>Control<><>0<>0<><>::
-setting_sliders.gd::GDScript::1903080224059044359::1774180676::0::1::::<>HSlider<><>0<>0<><>::
-sniper.gd::GDScript::7557409678195450780::1774265176::0::1::::<>AreaEnemy<><>0<>0<><>::
-solid_enemy.gd::GDScript::7724911927132124147::1774265176::0::1::::SolidEnemy<>CharacterBody2D<><>0<>0<><>::
-sprite_2d1.gd::GDScript::9212592511166242907::1769696045::0::1::::<>Sprite2D<><>0<>0<><>::
-sprite_2d2.gd::GDScript::3805277459678368875::1769699630::0::1::::<>Sprite2D<><>0<>0<><>::
-stage_1.gd::GDScript::4725402276527726137::1774373405::0::1::::<>HLevel<><>0<>0<><>::
+settings.gd::GDScript::4017851404113500533::1793284659::0::1::::<>Control<><>0<>0<><>::
+setting_sliders.gd::GDScript::1903080224059044359::1793284659::0::1::::<>HSlider<><>0<>0<><>::
+sniper.gd::GDScript::7557409678195450780::1793284660::0::1::::<>AreaEnemy<><>0<>0<><>::
+solid_enemy.gd::GDScript::7724911927132124147::1793284660::0::1::::SolidEnemy<>CharacterBody2D<><>0<>0<><>::
+spider.gd::GDScript::5309252415238752492::1793284660::0::1::::<>SolidEnemy<><>0<>0<><>::
+spider_pod.gd::GDScript::8982516478487605708::1793284660::0::1::::<>AreaEnemy<><>0<>0<><>::
+spike_wall_2.gd::GDScript::8577612552616341210::1793284661::0::1::::<>AreaEnemy<><>0<>0<><>::
+sprite_2d1.gd::GDScript::9212592511166242907::1793284661::0::1::::<>Sprite2D<><>0<>0<><>::
+sprite_2d2.gd::GDScript::3805277459678368875::1793284661::0::1::::<>Sprite2D<><>0<>0<><>::
+stage_1.gd::GDScript::4725402276527726137::1793284661::0::1::::<>HLevel<><>0<>0<><>::
 stage_1.gdshader::Shader::1284322020427600087::1773246030::0::1::::<><><>0<>0<><>::
-stage_transition.gd::GDScript::7529788429550791914::1774332232::0::1::::<>Control<><>0<>0<><>::
-stand.gd::GDScript::3671019060496922644::1773247252::0::1::::<>State<><>0<>0<><>::
-state_machine.gd::GDScript::3197331001377140212::1773913440::0::1::::State<>Node<><>0<>0<><>::
-title_screen.gd::GDScript::5878244587888132::1774267102::0::1::::<>Node2D<><>0<>0<><>::
-touch_controls.gd::GDScript::5427695038097549934::1774241171::0::1::::<>Node2D<><>0<>0<><>::
-ui.gd::GDScript::2895299477410164486::1774186946::0::1::::<>CanvasLayer<><>0<>0<><>::
-wall_bullet.gd::GDScript::4788482648317567058::1773247252::0::1::::<>RigidBody2D<><>0<>0<><>::
-wall_capsule.gd::GDScript::2296832017602524787::1773247252::0::1::::<>Area2D<><>0<>0<><>::
-wall_turret.gd::GDScript::2503495894653926472::1774269337::0::1::::<>AreaEnemy<><>0<>0<><>::
-weapon.gd::GDScript::7787282036443725953::1774265274::0::1::::<>RigidBody2D<><>0<>0<><>::
-weapon_capsule.gd::GDScript::7949000564796652199::1774265274::0::1::::<>Area2D<><>0<>0<><>::
-::res://Scripts/bill_states/::1774373908
-death.gd::GDScript::785916763475575838::1774361647::0::1::::<>State<><>0<>0<><>::
-drowned.gd::GDScript::400413555129844590::1773906471::0::1::::<>State<><>0<>0<><>::
-idle.gd::GDScript::4836643760857435838::1774241217::0::1::::<>State<><>0<>0<><>::
-jump.gd::GDScript::6462631943680060890::1774373908::0::1::::<>State<><>0<>0<><>::
-prone.gd::GDScript::961758165604646839::1774372931::0::1::::<>State<><>0<>0<><>::
-run.gd::GDScript::923229078744283520::1774161125::0::1::::<>State<><>0<>0<><>::
-swim_idle.gd::GDScript::6101056152860776499::1774076284::0::1::::<>State<><>0<>0<><>::
-swim_move.gd::GDScript::5594019243542883274::1774081176::0::1::::<>State<><>0<>0<><>::
-::res://Sounds/::1773926455
+stage_2.gd::GDScript::7771746386293491165::1793288839::0::1::::<>Pseudo3d<><>0<>0<><>::
+stage_3.gd::GDScript::4756085076725275545::1793284662::0::1::::<>Level<><>0<>0<><>::
+stage_5.gd::GDScript::5786306270099053402::1793284662::0::1::::<>HLevel<><>0<>0<><>::
+stage_6.gdshader::Shader::2564437365727260863::1793531330::0::1::::<><><>0<>0<><>::
+stage_6.tres::VisualShader::95803270896433285::1789582410::0::1::::<><><>0<>0<><>::
+stage_7.gd::GDScript::2994689819213349585::1793284662::0::1::::<>HLevel<><>0<>0<><>::
+stage_8.gd::GDScript::8092395394767485945::1793284663::0::1::::<>HLevel<><>0<>0<><>::
+stage_transition.gd::GDScript::7529788429550791914::1793284663::0::1::::<>Control<><>0<>0<><>::
+stand.gd::GDScript::3671019060496922644::1793284663::0::1::::<>State<><>0<>0<><>::
+state_machine.gd::GDScript::3197331001377140212::1793284663::0::1::::State<>Node<><>0<>0<><>::
+title_screen.gd::GDScript::5878244587888132::1793284664::0::1::::<>Node2D<><>0<>0<><>::
+touch_controls.gd::GDScript::5427695038097549934::1793284665::0::1::::<>Node2D<><>0<>0<><>::
+ufo.gd::GDScript::807082825047538834::1793284665::0::1::::<>SolidEnemy<><>0<>0<><>::
+ui.gd::GDScript::2895299477410164486::1793284665::0::1::::<>CanvasLayer<><>0<>0<><>::
+wall_bullet.gd::GDScript::4788482648317567058::1793284665::0::1::::<>RigidBody2D<><>0<>0<><>::
+wall_capsule.gd::GDScript::2296832017602524787::1793284665::0::1::::<>Area2D<><>0<>0<><>::
+wall_turret.gd::GDScript::2503495894653926472::1793284666::0::1::::<>AreaEnemy<><>0<>0<><>::
+weapon.gd::GDScript::7787282036443725953::1793284666::0::1::::<>CharacterBody2D<><>0<>0<><>::
+weapon_capsule.gd::GDScript::7949000564796652199::1793284666::0::1::::<>Area2D<><>0<>0<><>::
+::res://Scripts/bill3d_states/::1793365361
+idle.gd::GDScript::3535420744556081732::1793365361::0::1::::<>State<><>0<>0<><>::
+prone.gd::GDScript::3466627021299625228::1793286030::0::1::::<>State<><>0<>0<><>::
+::res://Scripts/bill_states/::1793290383
+death.gd::GDScript::785916763475575838::1793286272::0::1::::<>State<><>0<>0<><>::
+drowned.gd::GDScript::400413555129844590::1793284653::0::1::::<>State<><>0<>0<><>::
+idle.gd::GDScript::4836643760857435838::1793286030::0::1::::<>State<><>0<>0<><>::
+jump.gd::GDScript::6462631943680060890::1793290383::0::1::::<>State<><>0<>0<><>::
+prone.gd::GDScript::961758165604646839::1793289121::0::1::::<>State<><>0<>0<><>::
+run.gd::GDScript::923229078744283520::1793289844::0::1::::<>State<><>0<>0<><>::
+swim_idle.gd::GDScript::6101056152860776499::1793284664::0::1::::<>State<><>0<>0<><>::
+swim_move.gd::GDScript::5594019243542883274::1793284664::0::1::::<>State<><>0<>0<><>::
+::res://Sounds/::1792503783
 1 - Title Screen.mp3::AudioStreamMP3/AudioStreamMP3::3912122563116644830::1469544686::1763888083::1::::<><><>0<>0<>bd84592b2504f4b7196301147edfc61e<>res://.godot/imported/1 - Title Screen.mp3-5b56c52ef2e380cf662f4e01c6718a2b.mp3str::
 1-up.mp3::AudioStreamMP3/AudioStreamMP3::2319784962563942678::1763888446::1763888622::1::::<><><>0<>0<>d090e27570fe87ca0702376eac821900<>res://.godot/imported/1-up.mp3-b6e44f2d12f1f0af955b4c75074ea451.mp3str::
 2 - Jungle  Hangar (Stages 1  7).mp3::AudioStreamMP3/AudioStreamMP3::5933345739666513865::1469544688::1763888083::1::::<><><>0<>0<>e9e5341a9c54405fa78ad95c9fc7746b<>res://.godot/imported/2 - Jungle  Hangar (Stages 1  7).mp3-2ff06987689603a82a3f1443b5d00b6d.mp3str::
@@ -159,18 +259,18 @@ swim_move.gd::GDScript::5594019243542883274::1774081176::0::1::::<>State<><>0<>0
 6 - Snowfield (Stage 5).mp3::AudioStreamMP3/AudioStreamMP3::3798785834677956678::1469544688::1763888083::1::::<><><>0<>0<>8596db58c6416c6b37dc2e3ed0d1cf18<>res://.godot/imported/6 - Snowfield (Stage 5).mp3-ebc599d663f11cb4e38452835c9ac869.mp3str::
 7 - Energy Zone (Stage 6).mp3::AudioStreamMP3/AudioStreamMP3::1276151491266679401::1469544688::1763888083::1::::<><><>0<>0<>21bc28a4525ec6b8880d21eb0632961f<>res://.godot/imported/7 - Energy Zone (Stage 6).mp3-012520970eba112a1b2c327a4932221b.mp3str::
 8 - Alien's Lair (Stage 8).mp3::AudioStreamMP3/AudioStreamMP3::192383664282555690::1469544690::1763888083::1::::<><><>0<>0<>5e3565ef256ed9ac6237dd0f2e5f5277<>res://.godot/imported/8 - Alien's Lair (Stage 8).mp3-742093dc4a0f4f556f1e5a4d93656b27.mp3str::
-9 - Victory.mp3::AudioStreamMP3/AudioStreamMP3::5179053944950213003::1469544688::1763888083::1::::<><><>0<>0<>dc6d1838918627a77b8653b498b6dc3e<>res://.godot/imported/9 - Victory.mp3-5336b3bfc74afdacdb5cc7307a5ddd22.mp3str::
 10 - Ending.mp3::AudioStreamMP3/AudioStreamMP3::6985509570633532324::1469544690::1763888083::1::::<><><>0<>0<>0f991448cbba6b8ab42a9db0cd84c863<>res://.godot/imported/10 - Ending.mp3-19a15fcbf54b1096c9e4dc588d2f3100.mp3str::
 11 - Game Over.mp3::AudioStreamMP3/AudioStreamMP3::3014900927015147482::1469544690::1763888083::1::::<><><>0<>0<>41b616c34b4558c286cc912adf851619<>res://.godot/imported/11 - Game Over.mp3-a78e6018449a67e4cb4b44d9d0550def.mp3str::
+11. Triumphal Return 2 (All Stage Clear).mp3::AudioStreamMP3::317535984374439979::1792502800::1792503783::1::::<><><>0<>0<>b6f82ec1ced0e81c7c0cdc313cee6bc0<>res://.godot/imported/11. Triumphal Return 2 (All Stage Clear).mp3-b60a1f007a979cae1f25051e374ba5ac.mp3str::
 area-clear.mp3::AudioStreamMP3/AudioStreamMP3::4874736329380771789::1760954695::1761223233::1::::<><><>0<>0<>0c2d328b702a5cda6419fa8466cc2fe2<>res://.godot/imported/area-clear.mp3-4b54e5f3af3c32c012c30426e1f6e8aa.mp3str::
-base-explosion.mp3::AudioStreamMP3/AudioStreamMP3::2530068029136160725::1760955318::1761223233::1::::<><><>0<>0<>da16b98fc13f9c822fa24e6c45f3241b<>res://.godot/imported/base-explosion.mp3-4ccba3cf6f74e8fa31e10d8286b17d4a.mp3str::
+base-explosion.mp3::AudioStreamMP3::2530068029136160725::1760955318::1789410408::1::::<><><>0<>0<>dd3bccfbbde420d99a8d722fa07d2cee<>res://.godot/imported/base-explosion.mp3-4ccba3cf6f74e8fa31e10d8286b17d4a.mp3str::
 death.mp3::AudioStreamMP3/AudioStreamMP3::7535476182274086178::1760955326::1761223233::1::::<><><>0<>0<>10fef553c21bb5bf5e27cd8cb460f720<>res://.godot/imported/death.mp3-16bf0150de0796b4693cf1fb8e88352c.mp3str::
 default_gun.wav::AudioStreamWAV::9007290050067775955::1773926425::1773926455::1::::<><><>0<>0<>9d496ffc38d5bcfba87aaa098233d156<>res://.godot/imported/default_gun.wav-71ac78f011b050cdfd17886afdba2db7.sample::
 electro.mp3::AudioStreamMP3/AudioStreamMP3::6212854741726455869::1760955333::1761223233::1::::<><><>0<>0<>5a19e0ad052a571a0873ebc8d5ffb685<>res://.godot/imported/electro.mp3-b16e4f252c5b42241e0b6af342a45411.mp3str::
 enemy-gun-2.mp3::AudioStreamMP3/AudioStreamMP3::8553478794690333951::1763888344::1763888622::1::::<><><>0<>0<>9205da588b4c22b1b0d9c10eaefc6c27<>res://.godot/imported/enemy-gun-2.mp3-7a012fcaaa8651f1912d017696cecd7d.mp3str::
 enemy-gun.mp3::AudioStreamMP3/AudioStreamMP3::4343213665132843426::1763888337::1763888622::1::::<><><>0<>0<>9137a661ba36478770858834bcdce925<>res://.godot/imported/enemy-gun.mp3-039a81be658e78fe16e1d9f7bee8e541.mp3str::
 enemy-hit2.wav::AudioStreamWAV::8450307131075589881::1770475743::1770475793::1::::<><><>0<>0<>1457e57263b6b207bb5aa6bdc399900a<>res://.godot/imported/enemy-hit2.wav-786d2ed6ac2778fc1dc1a11b09d3641b.sample::
-enemy-hit.mp3::AudioStreamMP3/AudioStreamMP3::8524474658450073679::1763888351::1770475653::1::::<><><>0<>0<>1467fb11b2c92ac0f0d5e8952b562516<>res://.godot/imported/enemy-hit.mp3-1bbf74367c95dbe905d58a92926f1dd5.mp3str::
+enemy-hit.mp3::AudioStreamMP3/AudioStreamMP3::8524474658450073679::1763888351::1792074389::1::::<><><>0<>0<>1467fb11b2c92ac0f0d5e8952b562516<>res://.godot/imported/enemy-hit.mp3-1bbf74367c95dbe905d58a92926f1dd5.mp3str::
 enemy_death.wav::AudioStreamWAV::1383531249509723099::1769871997::1769872029::1::::<><><>0<>0<>e17a77d82b3a121e72a44cee63853f63<>res://.godot/imported/enemy_death.wav-8b2fc5f6438242e7b0da0dc1906381e7.sample::
 explode-2.mp3::AudioStreamMP3/AudioStreamMP3::5483912843167116599::1763888373::1769352627::1::::<><><>0<>0<>24b59002dacf6f9115579cfb8f876c8e<>res://.godot/imported/explode-2.mp3-0d46f2835e98e6c6371abeef97ee7728.mp3str::
 explode.mp3::AudioStreamMP3/AudioStreamMP3::4500454052043386933::1763888368::1763888622::1::::<><><>0<>0<>2ff7368374a0916f3e8283738a2080d1<>res://.godot/imported/explode.mp3-d963badc7396203630733f47d2c5554e.mp3str::

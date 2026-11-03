@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://bbdujv36jkmys"]
+
+[ext_resource type="Script" uid="uid://lq7sh4j0h01s" path="res://Scripts/ufo.gd" id="1_3ue4y"]
+[ext_resource type="Texture2D" uid="uid://dgv7lwm2qijvs" path="res://Images/192883.png" id="2_ppr3x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l1ch6"]
+atlas = ExtResource("2_ppr3x")
+region = Rect2(295, 101, 24, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l0lff"]
+atlas = ExtResource("2_ppr3x")
+region = Rect2(319, 101, 24, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c4byl"]
+atlas = ExtResource("2_ppr3x")
+region = Rect2(343, 101, 24, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wq0kw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l1ch6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l0lff")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c4byl")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wq0kw"]
+size = Vector2(14, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j3oe0"]
+size = Vector2(24, 16)
+
+[node name="UFO" type="CharacterBody2D" unique_id=1813590619]
+collision_layer = 36
+collision_mask = 9
+script = ExtResource("1_3ue4y")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1647307592]
+sprite_frames = SubResource("SpriteFrames_wq0kw")
+frame = 2
+frame_progress = 0.7576381
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=248062475]
+shape = SubResource("RectangleShape2D_wq0kw")
+
+[node name="HitBox" type="Area2D" parent="." unique_id=1316064190]
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=318657070]
+shape = SubResource("RectangleShape2D_j3oe0")

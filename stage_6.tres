@@ -1,0 +1,30 @@
+[gd_resource type="VisualShader" format=3 uid="uid://c6igghaltlrha"]
+
+[sub_resource type="VisualShaderNodeIf" id="VisualShaderNodeIf_yp0td"]
+default_input_values = [0, 0.392, 1, 0.392, 2, 0.1, 3, Vector3(0.565, 0.251, 0.941), 4, Vector3(0, 0, 0), 5, Vector3(0, 0, 0)]
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_0cw6r"]
+expanded_output_ports = [0]
+input_name = "color"
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_xn7ds"]
+input_name = "color"
+
+[sub_resource type="VisualShaderNodeIf" id="VisualShaderNodeIf_opnob"]
+default_input_values = [0, 0.0, 1, 0.0, 2, 1e-05, 3, Vector3(0.565, 0.251, 0.941), 4, Vector3(0, 0, 0), 5, Vector3(0, 0, 0)]
+
+[resource]
+mode = 1
+flags/light_only = false
+nodes/vertex/0/position = Vector2(660, 220)
+nodes/vertex/2/node = SubResource("VisualShaderNodeInput_xn7ds")
+nodes/vertex/2/position = Vector2(-40, 240)
+nodes/vertex/3/node = SubResource("VisualShaderNodeIf_opnob")
+nodes/vertex/3/position = Vector2(340, 220)
+nodes/vertex/connections = PackedInt32Array(2, 0, 3, 0)
+nodes/fragment/0/position = Vector2(620, -60)
+nodes/fragment/2/node = SubResource("VisualShaderNodeIf_yp0td")
+nodes/fragment/2/position = Vector2(320, -20)
+nodes/fragment/3/node = SubResource("VisualShaderNodeInput_0cw6r")
+nodes/fragment/3/position = Vector2(-160, -40)
+nodes/fragment/connections = PackedInt32Array(3, 0, 2, 4, 3, 0, 2, 5, 3, 2, 2, 1, 2, 0, 0, 0)

@@ -1,7 +1,6 @@
 extends AreaEnemy
 
 @onready var sprite=$Sprite2D
-@onready var level=get_tree().current_scene.stage
 var base_hp=16
 var points=500
 var angles=[0,PI/6,PI/3]
@@ -15,9 +14,10 @@ var dir
 func _ready() -> void:
 	base_hp=16
 	await get_tree().process_frame
-	sprite.region_enabled=true
+	print("gulcan")
+	$Sprite2D.visible=true
 	var height=[8,16,24,32]
-	var offsety=[24,16,8,0]
+	var offsety=[12,8,4,0]
 	for i in 4:
 		sprite.region_rect=Rect2(32,32,32,height[i])
 		sprite.offset.y=offsety[i]

@@ -2,15 +2,15 @@ class_name SolidEnemy
 extends CharacterBody2D
 
 var direction:int
-var base_hp:int
-var hp:=base_hp*Global.difficulty
+@onready var hp:int=self.base_hp*Global.difficulty
+@onready var level=get_tree().current_scene.stage
 
-const SPEED = 100.0
+const SPEED = 75.0
 const JUMP_VELOCITY = -300.0
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
-		velocity += get_gravity() * delta
+		velocity += get_gravity() * delta * cos(self.global_rotation)
 		
 	if direction:
 		velocity.x = direction * SPEED

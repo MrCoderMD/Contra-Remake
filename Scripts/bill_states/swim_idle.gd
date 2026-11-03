@@ -3,7 +3,6 @@ extends State
 func enter():
 	parent.lower.visible=false
 	parent.marker.position=19*Vector2(1,-1)
-	parent.collision.shape.height=16
 	if parent.state==$"../Jump":
 		parent.upper.play("dip")
 		await get_tree().create_timer(0.25).timeout
@@ -12,7 +11,6 @@ func enter():
 	parent.timer_stop.emit()
 	parent.velocity.y=0
 	parent.state=self
-	parent.collision.position.y=-3
 
 func process_physics(_delta:float):
 	if parent.direction.y<0.0:

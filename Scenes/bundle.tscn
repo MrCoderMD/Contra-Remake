@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://br5k84etyj8b1"]
+
+[ext_resource type="Script" uid="uid://dd7r4i4wqv5j2" path="res://Scripts/bundle.gd" id="1_ir50b"]
+[ext_resource type="Texture2D" uid="uid://vudavdy0u4ms" path="res://Images/bundle.png" id="2_b1kdx"]
+[ext_resource type="Texture2D" uid="uid://d38tvgqbo6fq5" path="res://Images/blast_22.png" id="2_ich53"]
+[ext_resource type="AudioStream" uid="uid://dt4mstiyspmqx" path="res://Sounds/enemy-gun-2.mp3" id="4_ich53"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_smlwl"]
+atlas = ExtResource("2_ich53")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ifqbe"]
+atlas = ExtResource("2_ich53")
+region = Rect2(33, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sx6a5"]
+atlas = ExtResource("2_ich53")
+region = Rect2(66, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ich53"]
+atlas = ExtResource("2_b1kdx")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2iyms"]
+atlas = ExtResource("2_b1kdx")
+region = Rect2(25, 0, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_j3oe0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_smlwl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ifqbe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sx6a5")
+}],
+"loop": 0,
+"name": &"blast",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ich53")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2iyms")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_j3oe0"]
+radius = 11.0
+
+[node name="Bundle" type="Area2D" unique_id=339652367]
+collision_layer = 52
+collision_mask = 0
+script = ExtResource("1_ir50b")
+metadata/_custom_type_script = "uid://cqcxf6hn1aq66"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=483535236]
+sprite_frames = SubResource("SpriteFrames_j3oe0")
+animation = &"blast"
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=889512400]
+shape = SubResource("CircleShape2D_j3oe0")
+
+[node name="ReAim" type="Timer" parent="." unique_id=557719983]
+wait_time = 0.5
+autostart = true
+
+[node name="DmgSnd" type="AudioStreamPlayer2D" parent="." unique_id=1675520872]
+stream = ExtResource("4_ich53")
+
+[connection signal="timeout" from="ReAim" to="." method="_on_re_aim_timeout"]

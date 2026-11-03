@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://bqh6b7exuf2tg"]
+
+[ext_resource type="Texture2D" uid="uid://dgv7lwm2qijvs" path="res://Images/192883.png" id="1_5wk2y"]
+[ext_resource type="Script" uid="uid://dyqqsd516reu2" path="res://Scripts/acuba.gd" id="1_ap5qt"]
+[ext_resource type="AudioStream" uid="uid://dtpk38ehjkogl" path="res://Sounds/enemy-hit.mp3" id="3_1wkgv"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wq0kw"]
+radius = 8.0
+height = 32.0
+
+[node name="Acuba" type="Area2D" unique_id=327391238]
+collision_layer = 36
+collision_mask = 0
+script = ExtResource("1_ap5qt")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=791957614]
+texture = ExtResource("1_5wk2y")
+centered = false
+offset = Vector2(-8, -16)
+region_enabled = true
+region_rect = Rect2(157, 117, 17, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1025765920]
+position = Vector2(0, -16)
+shape = SubResource("CapsuleShape2D_wq0kw")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=709390095]
+position = Vector2(4, -32)
+gizmo_extents = 16.0
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="." unique_id=642204297]
+rect = Rect2(-10, 0, 20, 1)
+
+[node name="HideTimer" type="Timer" parent="." unique_id=1344123593]
+wait_time = 2.5
+one_shot = true
+autostart = true
+
+[node name="DmgSnd" type="AudioStreamPlayer2D" parent="." unique_id=1693018472]
+stream = ExtResource("3_1wkgv")
+
+[connection signal="timeout" from="HideTimer" to="." method="_on_timer_timeout"]

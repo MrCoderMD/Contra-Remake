@@ -1,7 +1,9 @@
-[gd_scene load_steps=12 format=3 uid="uid://bglia8siyng34"]
+[gd_scene format=3 uid="uid://bglia8siyng34"]
 
 [ext_resource type="Texture2D" uid="uid://ch5t7y8fjm0uv" path="res://Images/blast_11.png" id="1_gjb6i"]
 [ext_resource type="Texture2D" uid="uid://b1h7isd3b3lqs" path="res://Images/blast_12.png" id="2_sc6oa"]
+[ext_resource type="Script" uid="uid://bgs7c62vtab07" path="res://Scripts/blasts.gd" id="3_sc6oa"]
+[ext_resource type="AudioStream" uid="uid://tygs7rw0xm4j" path="res://Sounds/enemy_death.wav" id="4_aylda"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_aylda"]
 atlas = ExtResource("1_gjb6i")
@@ -50,7 +52,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_blldn")
 }],
-"loop": false,
+"loop": 0,
 "name": &"red",
 "speed": 6.0
 }, {
@@ -67,11 +69,19 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_fd06e")
 }],
-"loop": false,
+"loop": 0,
 "name": &"yellow",
 "speed": 6.0
 }]
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D"]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" unique_id=1952659781]
 sprite_frames = SubResource("SpriteFrames_ftjmh")
 animation = &"red"
+autoplay = "red"
+script = ExtResource("3_sc6oa")
+
+[node name="Explode" type="AudioStreamPlayer" parent="." unique_id=477157945]
+stream = ExtResource("4_aylda")
+autoplay = true
+
+[connection signal="animation_finished" from="." to="." method="_on_animation_finished"]

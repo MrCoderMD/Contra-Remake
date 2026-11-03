@@ -8,7 +8,7 @@ size = Vector2(5, 5)
 
 [node name="Bullet2" type="Area2D" unique_id=155676978]
 collision_layer = 12
-collision_mask = 2
+collision_mask = 32
 script = ExtResource("1_xs6d3")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1336675081]

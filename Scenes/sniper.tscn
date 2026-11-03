@@ -1,9 +1,10 @@
-[gd_scene load_steps=13 format=3 uid="uid://b4qpa14uumv3i"]
+[gd_scene format=3 uid="uid://b4qpa14uumv3i"]
 
 [ext_resource type="Script" uid="uid://dfw4oy3ntujea" path="res://Scripts/sniper.gd" id="1_dqx8g"]
 [ext_resource type="Texture2D" uid="uid://6eracvgi10y0" path="res://Images/blast_21.png" id="2_tpohu"]
 [ext_resource type="Texture2D" uid="uid://dgv7lwm2qijvs" path="res://Images/192883.png" id="3_tyci1"]
 [ext_resource type="AudioStream" uid="uid://dsnnlamlymtor" path="res://Sounds/enemy-hit2.wav" id="4_tpohu"]
+[ext_resource type="AudioStream" uid="uid://b245dhi0q7m31" path="res://Sounds/enemy-gun.mp3" id="5_tyci1"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nj4t3"]
 atlas = ExtResource("2_tpohu")
@@ -41,7 +42,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_0efve")
 }],
-"loop": false,
+"loop": 0,
 "name": &"death",
 "speed": 6.0
 }, {
@@ -49,7 +50,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_rk6q2")
 }],
-"loop": false,
+"loop": 0,
 "name": &"down",
 "speed": 0.0
 }, {
@@ -57,7 +58,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_8a4w6")
 }],
-"loop": false,
+"loop": 0,
 "name": &"front",
 "speed": 0.0
 }, {
@@ -65,7 +66,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_wedyk")
 }],
-"loop": false,
+"loop": 0,
 "name": &"up",
 "speed": 0.0
 }]
@@ -73,34 +74,33 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8ngvg"]
 size = Vector2(16, 39)
 
-[node name="Sniper" type="Area2D"]
-collision_layer = 6
-collision_mask = 8
+[node name="Sniper" type="Area2D" unique_id=1623619760]
+collision_layer = 36
+collision_mask = 16
 script = ExtResource("1_dqx8g")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2146564701]
 sprite_frames = SubResource("SpriteFrames_pol2c")
 animation = &"front"
 autoplay = "front"
-offset = Vector2(0, -19.5)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(-4, -19.5)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=165984738]
 shape = SubResource("RectangleShape2D_8ngvg")
 
-[node name="Marker2D" type="Marker2D" parent="."]
-position = Vector2(13, -28)
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1810574266]
+position = Vector2(12, -8)
 
-[node name="Activate" type="Timer" parent="."]
+[node name="Activate" type="Timer" parent="." unique_id=1171457227]
 wait_time = 2.0
-autostart = true
 
-[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenEnabler2D" parent="."]
-position = Vector2(13, -19)
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenEnabler2D" parent="." unique_id=714748427]
 rect = Rect2(-10, -10, 2, 20)
 
-[node name="DmgSnd" type="AudioStreamPlayer2D" parent="."]
+[node name="DmgSnd" type="AudioStreamPlayer2D" parent="." unique_id=1702259580]
 stream = ExtResource("4_tpohu")
+
+[node name="Shoot" type="AudioStreamPlayer2D" parent="." unique_id=2016128599]
+stream = ExtResource("5_tyci1")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="timeout" from="Activate" to="." method="_on_activate_timeout"]

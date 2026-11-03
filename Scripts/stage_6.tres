@@ -1,0 +1,17 @@
+[gd_resource type="VisualShader" format=3 uid="uid://bmn4o7lo88ur"]
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_pw0ru"]
+expanded_output_ports = [0]
+input_name = "color"
+
+[sub_resource type="VisualShaderNodeIf" id="VisualShaderNodeIf_63l4u"]
+
+[resource]
+mode = 1
+flags/light_only = false
+nodes/vertex/0/position = Vector2(520, 80)
+nodes/fragment/0/position = Vector2(820, 60)
+nodes/fragment/2/node = SubResource("VisualShaderNodeInput_pw0ru")
+nodes/fragment/2/position = Vector2(20, 80)
+nodes/fragment/3/node = SubResource("VisualShaderNodeIf_63l4u")
+nodes/fragment/3/position = Vector2(500, 60)

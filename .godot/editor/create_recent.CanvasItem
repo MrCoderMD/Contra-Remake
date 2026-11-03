@@ -1,2 +1,10 @@
+StaticBody2D
+AreaEnemy
+Marker2D
 Area2D
+AnimatedSprite2D
+CollisionShape2D
+ColorRect
 Sprite2D
+SolidEnemy
+RigidBody2D

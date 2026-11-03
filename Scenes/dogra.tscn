@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://cn62r1u0khavl"]
+
+[ext_resource type="Script" uid="uid://kqpkqwjx623t" path="res://Scripts/dogra.gd" id="1_tkgop"]
+[ext_resource type="Texture2D" uid="uid://5aoxcmjmf8o6" path="res://Images/223819.png" id="2_id4u0"]
+[ext_resource type="AudioStream" uid="uid://dtpk38ehjkogl" path="res://Sounds/enemy-hit.mp3" id="3_id4u0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0r0rs"]
+atlas = ExtResource("2_id4u0")
+region = Rect2(24, 48, 72, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2gw80"]
+atlas = ExtResource("2_id4u0")
+region = Rect2(97, 48, 72, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wq0kw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0r0rs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2gw80")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wq0kw"]
+size = Vector2(96, 64)
+
+[node name="Dogra" type="Area2D" unique_id=2124556265]
+collision_layer = 20
+collision_mask = 0
+script = ExtResource("1_tkgop")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2002291084]
+offset_left = -48.0
+offset_top = -25.0
+offset_right = -21.0
+offset_bottom = -10.0
+color = Color(0, 0, 0, 1)
+
+[node name="Body" type="Node2D" parent="." unique_id=644486091]
+
+[node name="Upper" type="Sprite2D" parent="Body" unique_id=2008553562]
+position = Vector2(0, -8)
+texture = ExtResource("2_id4u0")
+region_enabled = true
+region_rect = Rect2(0, 0, 96, 48)
+
+[node name="Bottom" type="Sprite2D" parent="Body" unique_id=421530146]
+position = Vector2(-36, 24)
+texture = ExtResource("2_id4u0")
+region_enabled = true
+region_rect = Rect2(0, 48, 24, 16)
+
+[node name="Wheels" type="AnimatedSprite2D" parent="Body" unique_id=294330692]
+texture_filter = 2
+texture_repeat = 1
+position = Vector2(12, 24)
+sprite_frames = SubResource("SpriteFrames_wq0kw")
+autoplay = "default"
+frame = 1
+frame_progress = 0.81749874
+
+[node name="Gun" type="Sprite2D" parent="Body" unique_id=722327247]
+position = Vector2(-34, -16)
+texture = ExtResource("2_id4u0")
+region_enabled = true
+region_rect = Rect2(1, 8, 26, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=183865269]
+shape = SubResource("RectangleShape2D_wq0kw")
+
+[node name="Pivot" type="Marker2D" parent="." unique_id=1672653316]
+position = Vector2(-20, -18)
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=856997734]
+position = Vector2(-48, -20)
+
+[node name="AimInterval" type="Timer" parent="." unique_id=1814974486]
+one_shot = true
+
+[node name="MoveOn" type="Timer" parent="." unique_id=1826503929]
+wait_time = 7.5
+
+[node name="DmgSnd" type="AudioStreamPlayer2D" parent="." unique_id=891966243]
+stream = ExtResource("3_id4u0")
+
+[connection signal="timeout" from="AimInterval" to="." method="_on_aim_interval_timeout"]
+[connection signal="timeout" from="MoveOn" to="." method="_on_move_on_timeout"]

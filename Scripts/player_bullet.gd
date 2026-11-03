@@ -16,6 +16,6 @@ func _on_area_entered(area) -> void:
 
 
 func _on_body_entered(body) -> void:
-	if body is SolidEnemy:
+	if body is SolidEnemy or body is RigidBody2D:
 		body.damage() # Replace with function body.
 		self.call_deferred("queue_free")

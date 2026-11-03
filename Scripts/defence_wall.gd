@@ -5,12 +5,20 @@ extends AreaEnemy
 var base_hp=32
 var points=10000
 
+func activate():
+	$Cannon1/CanonTimer.start(1.0)
+	$Cannon2/CanonTimer.start(2.0)
+	
+
 func _on_canon2_timer_timeout() -> void:
-	spawn_bullet($Cannon2/Marker2D.global_position) # Replace with function body.
+	if $Cannon1:
+		spawn_bullet($Cannon2/Marker2D.global_position) # Replace with function body.
+		$Cannon1/CanonTimer.start(2.0)
 
 
 func _on_canon1_timer_timeout() -> void:
-	spawn_bullet($Cannon1/Marker2D.global_position) # Replace with function body.
+	if $Cannon2:
+		spawn_bullet($Cannon1/Marker2D.global_position) # Replace with function body.
 
 func spawn_bullet(pos):
 	var bullet=load("res://Scenes/wall_bullet.tscn").instantiate()
@@ -79,13 +87,9 @@ func _on_jump_point_body_entered(_body: Node2D) -> void:
 func _on_ground_point_body_entered(_body: Node2D) -> void:
 	bill.get_node("StateMachine/Run").enter()
 
-
 func _on_end_point_body_entered(_body: Node2D) -> void:
 	bill.direction.x=0
 	bill.get_node("StateMachine/Idle").enter()
-	await get_tree().create_timer(1.0).timeout
-	get_tree().change_scene_to_file("res://Scenes/credits.tscn")
-
 
 func _on_visible_on_screen_notifier_2d_screen_entered() -> void:
 	$Cannon1/CanonTimer.start(2.0)

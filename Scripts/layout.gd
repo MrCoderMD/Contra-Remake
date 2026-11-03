@@ -3,6 +3,7 @@ extends Node2D
 @onready var button=$jump
 
 var is_child:=false
+var dir:=Vector2.ZERO
 
 func _ready() -> void:
 	var controls=Config.load_control_settings()
@@ -11,9 +12,12 @@ func _ready() -> void:
 			buttons.position=controls[buttons.name][0]
 			buttons.scale=Global.default_config[buttons.name][1]*controls[buttons.name][1]*Vector2.ONE
 			buttons.modulate.a=controls[buttons.name][2]
+			
+func _process(_delta: float) -> void:
+	button.position+=dir
 
 func _on_expand_collapse_toggled(toggled_on: bool) -> void:
-	$Control.position.y=-int(toggled_on)*150
+	$Control.position.y=-int(toggled_on)*102
 	$Control/SoundOptions/Expand_Collapse.text="EXPAND" if toggled_on else "COLLAPSE"
 
 
@@ -45,3 +49,20 @@ func _on_save_pressed() -> void:
 		self.queue_free()
 	else:
 		get_tree().change_scene_to_file("res://Scenes/settings.tscn")
+
+
+func _on_up_pressed() -> void:
+	dir=Vector2.UP
+	print(dir)
+
+func _on_down_pressed() -> void:
+	dir=Vector2.DOWN
+	
+func _on_left_pressed() -> void:
+	dir=Vector2.LEFT
+
+func _on_right_pressed() -> void:
+	dir=Vector2.RIGHT
+	
+func _on_not_pressed() -> void:
+	dir=Vector2.ZERO

@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://c2y4pde6qujfw"]
+[gd_scene format=3 uid="uid://c2y4pde6qujfw"]
 
 [ext_resource type="Texture2D" uid="uid://txt06q06c235" path="res://Images/NES - Contra - Miscellaneous - Weapon Pickups.png" id="1_er6cq"]
 [ext_resource type="Script" uid="uid://di7hnrntnbxx6" path="res://Scripts/weapon.gd" id="1_qv81b"]
@@ -46,7 +46,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_qv81b")
 }],
-"loop": false,
+"loop": 0,
 "name": &"b",
 "speed": 0.0
 }, {
@@ -60,7 +60,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_7imee")
 }],
-"loop": true,
+"loop": 1,
 "name": &"bomb",
 "speed": 6.0
 }, {
@@ -68,7 +68,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_5ufyc")
 }],
-"loop": false,
+"loop": 0,
 "name": &"f",
 "speed": 0.0
 }, {
@@ -76,7 +76,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_mql6x")
 }],
-"loop": true,
+"loop": 0,
 "name": &"l",
 "speed": 5.0
 }, {
@@ -84,7 +84,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_hq8hb")
 }],
-"loop": false,
+"loop": 0,
 "name": &"m",
 "speed": 0.0
 }, {
@@ -92,7 +92,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_sdh2e")
 }],
-"loop": false,
+"loop": 0,
 "name": &"r",
 "speed": 0.0
 }, {
@@ -100,7 +100,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_mxn8f")
 }],
-"loop": false,
+"loop": 0,
 "name": &"s",
 "speed": 0.0
 }]
@@ -111,36 +111,28 @@ size = Vector2(19, 12)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mfbv8"]
 size = Vector2(24, 17.666668)
 
-[node name="Weapon" type="RigidBody2D"]
-mass = 2.0
-gravity_scale = 0.5
-center_of_mass_mode = 1
-center_of_mass = Vector2(0, 5)
-linear_velocity = Vector2(112, -300)
+[node name="Weapon" type="CharacterBody2D" unique_id=113567823]
+collision_layer = 0
 script = ExtResource("1_qv81b")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-scale = Vector2(1.5, 1.5)
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1369010023]
 sprite_frames = SubResource("SpriteFrames_1ho11")
-animation = &"r"
+animation = &"b"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, 2)
-scale = Vector2(1.5, 1.5)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=216945672]
 shape = SubResource("RectangleShape2D_1bhi5")
 
-[node name="Hitbox" type="Area2D" parent="."]
-position = Vector2(-0.5, 2)
-scale = Vector2(1.5, 1.5)
+[node name="Hitbox" type="Area2D" parent="." unique_id=1015335778]
+position = Vector2(-0.5, 0)
 collision_layer = 0
 collision_mask = 8
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=661955347]
 position = Vector2(0.5, -0.16666651)
 shape = SubResource("RectangleShape2D_mfbv8")
 debug_color = Color(0.35694164, 0.598347, 0.448519, 0.41960785)
 
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1061725376]
 stream = ExtResource("3_e1ly8")
 
 [connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
