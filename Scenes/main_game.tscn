@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://bl86e4brni0f3" path="res://Scenes/ui.tscn" id="1_l756w"]
 [ext_resource type="PackedScene" uid="uid://550tqxf636es" path="res://Scenes/stage_2.tscn" id="3_0e3vx"]
 
-[node name="MainGame" type="Control" unique_id=1051284606]
+[node name="MainGame" type="Control" unique_id=1051284606 node_paths=PackedStringArray("stage")]
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -14,6 +14,7 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_0e3vx")
+stage = NodePath("SubViewportContainer/SubViewport/Stage2")
 
 [node name="UI" parent="." unique_id=1787892788 instance=ExtResource("1_l756w")]
 

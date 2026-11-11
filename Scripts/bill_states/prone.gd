@@ -9,6 +9,9 @@ func enter():
 	parent.velocity.x=0
 	parent.collisionStand.disabled=true
 	parent.collisionProne.disabled=false
+	if parent.player_type==1:
+		parent.base_y=118
+		parent.level.get_node("CameraFollower/BulletKillZone/CollisionShapeProne").disabled=false
 	parent.state=self
 
 func process_physics(_delta:float):
@@ -16,17 +19,23 @@ func process_physics(_delta:float):
 		parent.collisionStand.disabled=false
 		parent.collisionProne.disabled=true
 		parent.upper.visible=true
+		if parent.player_type==1:
+			parent.level.get_node("CameraFollower/BulletKillZone/CollisionShapeProne").disabled=true
 		$"../Idle".enter()
 	
 	elif parent.direction.x!=0:
 		parent.collisionStand.disabled=false
 		parent.collisionProne.disabled=true
 		parent.upper.visible=true
+		if parent.player_type==1:
+			parent.level.get_node("CameraFollower/BulletKillZone/CollisionShapeProne").disabled=true
 		$"../Run".enter()
 		
 	if Input.is_action_just_pressed("ui_accept") and parent.player_type==parent.PlayerType.NORMAL:
 		parent.upper.visible=true
 		parent.collisionProne.disabled=true
 		parent.jump=parent.global_position
+		if parent.player_type==1:
+			parent.level.get_node("CameraFollower/BulletKillZone/CollisionShapeProne").disabled=true
 		$"../Jump".enter()
 	

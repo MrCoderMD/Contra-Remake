@@ -1,6 +1,6 @@
 extends Control
 
-@onready var stage:Node2D=$SubViewportContainer/SubViewport.get_child(0)
+@export var stage:Level
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("ui_cancel"):

@@ -5,6 +5,9 @@ func enter():
 		parent.velocity.y = parent.JUMP_VELOCITY
 	parent.lower.visible=false
 	parent.upper.play("jump")
+	if parent.player_type==1:
+		parent.base_y=90
+		parent.level.get_node("CameraFollower/BulletKillZone/CollisionShapeJump").disabled=false
 	parent.state=self
 	if parent.get_node("ReCollide"):
 		parent.set_collision_mask_value(1,false)
@@ -21,4 +24,6 @@ func process_physics(delta:float):
 		parent.lower.visible=true
 		parent.collisionJump.disabled=true
 		parent.collisionStand.disabled=false
+		if parent.player_type==1:
+			parent.level.get_node("CameraFollower/BulletKillZone/CollisionShapeJump").disabled=true
 		$"../Idle".enter()

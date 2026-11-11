@@ -40,40 +40,52 @@ var has_control:=true
 var timer:=0
 var fell:=false
 var jump:=Vector2.ZERO
+var base_y:int
+var base_cleared:=false
 
 func _ready() -> void:
 	await get_tree().process_frame
+	print(level)
 	set_sfx()
 
 func _physics_process(delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
 	if has_control:
 		direction = $Controls.direction
-		if direction.y==0:
-			marker.position=Vector2(-22 if upper.flip_h else 22,-4)
-		elif direction.y<0:
-			if direction.x==0:
-				if state==$StateMachine/Jump:
-					marker.position=Vector2(0,-22)
+		if player_type!=PlayerType.PSEUDO3D:
+			if direction.y==0:
+				marker.position=Vector2(-22 if upper.flip_h else 22,-4)
+			elif direction.y<0:
+				if direction.x==0:
+					if state==$StateMachine/Jump:
+						marker.position=Vector2(0,-22)
+					else:
+						marker.position=Vector2(-4 if upper.flip_h else 4,-22)
 				else:
-					marker.position=Vector2(-4 if upper.flip_h else 4,-22)
+					marker.position=Vector2(-13 if upper.flip_h else 13,-18)
 			else:
-				marker.position=Vector2(-13 if upper.flip_h else 13,-18)
+				if direction.x==0:
+					if state==$StateMachine/Jump:
+						marker.position=Vector2.ZERO
+					elif state==$StateMachine/Prone:
+						marker.position=Vector2(18,9)
+				else:
+					marker.position=Vector2(-13 if upper.flip_h else 13,4)
 		else:
-			if direction.x==0:
-				if state==$StateMachine/Jump:
-					marker.position=Vector2.ZERO
-				elif state==$StateMachine/Prone:
-					marker.position=Vector2(18,9)
+			if state==$StateMachine/Jump:
+				marker.position=Vector2(0,-15)
+			elif state==$StateMachine/Prone:
+				marker.position=Vector2.ZERO
 			else:
-				marker.position=Vector2(-13 if upper.flip_h else 13,4)
+				marker.position=Vector2(0,-25)
 				
 		bull_vel=$Controls.bull_vel #Defining direction vector of the bullet
-		if bull_vel==Vector2.ZERO or state==$StateMachine/Prone:
-			bull_vel=Vector2(bullx[int($Upper.flip_h)],0) #Defining direction vector of bullet when PRONE
+		if player_type!=PlayerType.PSEUDO3D:
+			if bull_vel==Vector2.ZERO or state==$StateMachine/Prone:
+				bull_vel=Vector2(bullx[int($Upper.flip_h)],0) #Defining direction vector of bullet when PRONE
 		
 	#When the button will be pressed it will check for the weapon except Machine and Laser
-		if state not in [$StateMachine/Drowned,$StateMachine/Death] and has_control:
+		if state not in [$StateMachine/Drowned,$StateMachine/Death,$StateMachine/Shocked] and has_control:
 			if Input.is_action_just_pressed("ui_shoot") and Global.weapon!=Global.Weapons.M and Global.weapon!=Global.Weapons.L:
 				if !is_shooting: #Checking if the player can shoot to prevent bullet spam
 					is_shooting=true
@@ -83,30 +95,40 @@ func _physics_process(delta: float) -> void:
 					if direction.y==0:
 						if state in [$StateMachine/Run,$StateMachine/SwimIdle,$StateMachine/SwimMove]:
 							shoot_anim=true
-							upper.offset.y=-16
-							upper.play("shoot" if state not in [$StateMachine/SwimIdle,$StateMachine/SwimMove] else "swim_shoot")
+							if player_type==PlayerType.PSEUDO3D:
+								upper.play("shoot3d")
+							else:
+								upper.play("shoot" if state not in [$StateMachine/SwimIdle,$StateMachine/SwimMove] else "swim_shoot")
 					match Global.weapon:
 						Global.Weapons.D: #Condition for Default gun
 							launch_bullet("res://Scenes/bullet_1.tscn","res://Sounds/default_gun.wav")
-						Global.Weapons.S: #Condition for Spread gun
-							var bull_dir=atan2(bull_vel.y,bull_vel.x)
-							var angle=PI/12 #Limiting spread to 30 deg
-							var dirs=[Vector2(cos(bull_dir-angle),sin(bull_dir-angle)),Vector2(cos(bull_dir-angle/2),sin(bull_dir-angle/2)),bull_vel,Vector2(cos(bull_dir+angle/2),sin(bull_dir+angle/2)),Vector2(cos(bull_dir+angle),sin(bull_dir+angle))]
-							for n in 5:
-								launch_bullet("res://Scenes/bullet_3.tscn","res://Sounds/spread.mp3",350,dirs[n])
+						Global.Weapons.S: #Condition for Spread gun	
+							if player_type!=1:
+								var bull_dir=atan2(bull_vel.y,bull_vel.x)
+								var angle=PI/12 #Limiting spread to 30 deg
+								var dirs=[Vector2(cos(bull_dir-angle),sin(bull_dir-angle)),Vector2(cos(bull_dir-angle/2),sin(bull_dir-angle/2)),bull_vel,Vector2(cos(bull_dir+angle/2),sin(bull_dir+angle/2)),Vector2(cos(bull_dir+angle),sin(bull_dir+angle))]
+								for n in 5:
+									launch_bullet("res://Scenes/bullet_3.tscn","res://Sounds/spread.mp3",350,dirs[n])
+							else:
+								var deviation=Vector2.RIGHT*0.1
+								var dirs=[bull_vel-2*deviation,bull_vel-deviation,bull_vel,bull_vel+deviation,bull_vel+2*deviation]
+								for n in 5:
+									launch_bullet("res://Scenes/bullet_3.tscn","res://Sounds/spread.mp3",150,dirs[n])
+									
 						Global.Weapons.F: #Condition for Flamer gun
-							launch_bullet("res://Scenes/bullet_4.tscn","res://Sounds/flame-gun.mp3")
+							launch_bullet("res://Scenes/bullet_4.tscn","res://Sounds/flame-gun.mp3",150)
 					$BulletSound.play()
 			#Condition when button is pressed and Machine gun is active
 			elif Input.is_action_pressed("ui_shoot") and Global.weapon in [Global.Weapons.M,Global.Weapons.L]:
-				if state in [$StateMachine/Run,$StateMachine/SwimIdle,$StateMachine/SwimMove]:
-						if direction.y==0:
-							shoot_anim=true
-							if state == $StateMachine/Run:
-								upper.play("shoot")
-								upper.offset.y=-16
-							else:
-								upper.play("swim_shoot")
+				shoot_anim=true
+				if state==$StateMachine/Run:
+					if player_type==PlayerType.PSEUDO3D:
+						upper.play("shoot3d")
+					else:
+						upper.play("shoot")
+				elif state in [$StateMachine/SwimIdle,$StateMachine/SwimMove]:
+					upper.play("swim_shoot")
+						
 				match Global.weapon:
 					Global.Weapons.M:
 						if !is_shooting:
@@ -138,15 +160,14 @@ func _physics_process(delta: float) -> void:
 				if Global.weapon in [Global.Weapons.M,Global.Weapons.L]:
 					_on_anim_timer_timeout()
 	#Checking direction to move except PRONE state as there will be no movement in PRONE state
-	if direction and state not in [$StateMachine/Prone,$StateMachine/Death,$StateMachine/Drowned]:
+	if direction and state not in [$StateMachine/Prone,$StateMachine/Death,$StateMachine/Shocked,$StateMachine/Run3D,$StateMachine/Drowned]:
 		velocity.x = sign(direction.x) * SPEED
 	else: #To stop movement
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 	if direction.x!=0:
-		if state!=$StateMachine/Prone and state!=$StateMachine/Death:
+		if state not in [$StateMachine/Prone,$StateMachine/Death,$StateMachine/Shocked,$StateMachine/Run3D,$StateMachine/Drowned]:
 			upper.flip_h=(direction.x<0)
 			lower.flip_h=(direction.x<0)
-			marker.position.x=direction.x*18
 			
 	state.process_physics(delta)
 	move_and_slide()
@@ -182,7 +203,7 @@ func set_sfx():
 	var sound=Config.load_game_settings()
 	$BulletSound.volume_linear=sound["sfx_volume"]*0.01
 	
-func launch_bullet(bullet_source:String, sound:String, speed:=400, dir=bull_vel):
+func launch_bullet(bullet_source:String, sound:String, speed:=400.0, dir=bull_vel):
 	bullet=load(bullet_source).instantiate()
 	bullet.dir=dir
 	bullet.SPEED=speed

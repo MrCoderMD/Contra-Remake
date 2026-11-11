@@ -13,6 +13,8 @@
 [ext_resource type="Script" uid="uid://fx70ugfm3no5" path="res://Scripts/bill_states/drowned.gd" id="11_34ugo"]
 [ext_resource type="Script" uid="uid://lgx61atnk8es" path="res://Scripts/bill_states/death.gd" id="12_eq724"]
 [ext_resource type="Script" uid="uid://debfs8ob38srd" path="res://Scripts/pc_controls.gd" id="13_eq724"]
+[ext_resource type="Script" uid="uid://boj5r1cj6ijl1" path="res://Scripts/bill_states/shocked.gd" id="13_v5ma1"]
+[ext_resource type="Script" uid="uid://2j5dn3xw5li4" path="res://Scripts/bill_states/run_3d.gd" id="14_5yroq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ipbxj"]
 atlas = ExtResource("1_338ui")
@@ -89,6 +91,18 @@ region = Rect2(261, 9, 64, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_nt1e0"]
 atlas = ExtResource("1_338ui")
 region = Rect2(326, 9, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cddt3"]
+atlas = ExtResource("1_338ui")
+region = Rect2(651, 204, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mtcrr"]
+atlas = ExtResource("1_338ui")
+region = Rect2(716, 204, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_21lh6"]
+atlas = ExtResource("1_338ui")
+region = Rect2(781, 204, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qucst"]
 atlas = ExtResource("1_338ui")
@@ -237,6 +251,25 @@ animations = [{
 "loop": 1,
 "name": &"run",
 "speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cddt3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mtcrr")
+}],
+"loop": 1,
+"name": &"run_3d",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_21lh6")
+}],
+"loop": 1,
+"name": &"shocked",
+"speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -421,7 +454,7 @@ metadata/_custom_type_script = "uid://dj8e4asum2l7p"
 
 [node name="Upper" type="AnimatedSprite2D" parent="." unique_id=902894417]
 sprite_frames = SubResource("SpriteFrames_v5ma1")
-animation = &"jump"
+animation = &"shocked"
 autoplay = "jump"
 centered = false
 offset = Vector2(-32, -32)
@@ -429,7 +462,7 @@ offset = Vector2(-32, -32)
 [node name="Lower" type="AnimatedSprite2D" parent="." unique_id=539149993]
 visible = false
 sprite_frames = SubResource("SpriteFrames_nt1e0")
-animation = &"idle3d"
+animation = &"prone3d"
 autoplay = "idle3d"
 centered = false
 offset = Vector2(-32, 0)
@@ -492,6 +525,14 @@ metadata/_custom_type_script = "uid://bls2tscpjgl6k"
 
 [node name="Death" type="Node" parent="StateMachine" unique_id=1891300163]
 script = ExtResource("12_eq724")
+metadata/_custom_type_script = "uid://bls2tscpjgl6k"
+
+[node name="Shocked" type="Node" parent="StateMachine" unique_id=2025666017]
+script = ExtResource("13_v5ma1")
+metadata/_custom_type_script = "uid://bls2tscpjgl6k"
+
+[node name="Run3D" type="Node" parent="StateMachine" unique_id=1780797134]
+script = ExtResource("14_5yroq")
 metadata/_custom_type_script = "uid://bls2tscpjgl6k"
 
 [node name="Controls" type="Node2D" parent="." unique_id=634117876]

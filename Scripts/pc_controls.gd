@@ -6,4 +6,11 @@ var bull_vel:Vector2
 func _process(_delta: float) -> void:
 	direction=Input.get_vector("ui_left","ui_right","ui_up","ui_down")
 	direction=Vector2(Vector2i(direction*1000.0)/1000.0)
-	bull_vel=Input.get_vector("ui_left","ui_right","ui_up","ui_down")
+	match get_parent().player_type:
+		0:
+			bull_vel=Input.get_vector("ui_left","ui_right","ui_up","ui_down")
+		1:
+			bull_vel=Vector2(96-0.6*get_parent().marker.global_position.x,get_parent().base_y-get_parent().marker.global_position.y).normalized()
+		2:
+			bull_vel=Input.get_vector("ui_left","ui_right","ui_up","ui_down")
+			bull_vel.y=max(bull_vel.y,0)

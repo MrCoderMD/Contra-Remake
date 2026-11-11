@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://bmfnd1ipfjbhk"]
+
+[ext_resource type="Script" uid="uid://diaana2gkiavb" path="res://Scripts/wall_core.gd" id="1_yjly5"]
+[ext_resource type="Shader" uid="uid://bxl8ec1yqbiy0" path="res://wall_core_shader.gdshader" id="2_5d6fb"]
+[ext_resource type="Texture2D" uid="uid://3cjsoi05tes7" path="res://Images/wall_core_color_pallete.png" id="3_qdrau"]
+[ext_resource type="Texture2D" uid="uid://dhmb5u53mwmc4" path="res://Images/base_core_turrets.png" id="4_1wkwf"]
+[ext_resource type="AudioStream" uid="uid://dtpk38ehjkogl" path="res://Sounds/enemy-hit.mp3" id="5_uix6i"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y8x5s"]
+shader = ExtResource("2_5d6fb")
+shader_parameter/pallete = ExtResource("3_qdrau")
+shader_parameter/target_color = Color(0, 0, 0.65882355, 1)
+shader_parameter/swap_speed = 10.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wq0kw"]
+radius = 4.0
+
+[node name="WallCore" type="Area2D" unique_id=1675565688]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("1_yjly5")
+metadata/_custom_type_script = "uid://cqcxf6hn1aq66"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=557349477]
+material = SubResource("ShaderMaterial_y8x5s")
+texture = ExtResource("4_1wkwf")
+region_enabled = true
+region_rect = Rect2(32, 0, 16, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1337667191]
+shape = SubResource("CircleShape2D_wq0kw")
+
+[node name="DmgSnd" type="AudioStreamPlayer2D" parent="." unique_id=1722653712]
+stream = ExtResource("5_uix6i")

@@ -13,7 +13,7 @@ var level_name=["JUNGLE","BASE 1","WATERFALL","BASE 2","SNOW FIELD","ENERGY ZONE
 
 var score:=0
 var lives:=3
-var weapon:=Weapons.S #Decides current weopon
+var weapon:=Weapons.D #Decides current weopon
 var difficulty:=1.0
 var FireInterval=[0.2,0.2,0.15,0.5,0.2]
 var level:int
@@ -29,7 +29,7 @@ var cheats={
 	"god":["ui_left","ui_down","ui_right","ui_up","ui_left","ui_accept","ui_shoot"]
 }
 
-var cheats_index={ #A dict consists of an index checking correctness of a heat. If the zombo is incorrect, the 
+var cheats_index={ #A dict consists of an index checking correctness of a cheat. If the combo is incorrect, the 
 	"s":0, #2nd element will become false, preventing further combo checks
 	"l":0,
 	"m":0,
