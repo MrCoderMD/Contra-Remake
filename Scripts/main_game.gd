@@ -1,7 +1,5 @@
 extends Control
 
-@export var stage:Level
-
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("ui_cancel"):
 		var pause=load("res://Scenes/pause_menu.tscn").instantiate()

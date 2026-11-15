@@ -9,8 +9,7 @@ enum PlayerType{NORMAL,PSEUDO3D,BOSS3D}
 @onready var collisionStand=$HurtBox/CollisionStand
 @onready var collisionProne=$HurtBox/CollisionProne
 @onready var collisionJump=$HurtBox/CollisionJump
-
-@onready var level=get_tree().current_scene.stage
+@onready var hurtbox: Area2D = $HurtBox
 @onready var fire_interval:float=Global.FireInterval[Global.weapon]
 @onready var state:=$StateMachine/Jump
 
@@ -29,7 +28,7 @@ signal timer_stop
 
 const SPEED = 75.0
 const JUMP_VELOCITY = -192
-
+var level
 var direction:=Vector2.ZERO
 var bull_vel:=Vector2(1,0)
 var bullx=[1,-1]
@@ -45,44 +44,57 @@ var base_cleared:=false
 
 func _ready() -> void:
 	await get_tree().process_frame
-	print(level)
 	set_sfx()
+	level=get_parent()
 
 func _physics_process(delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
 	if has_control:
 		direction = $Controls.direction
-		if player_type!=PlayerType.PSEUDO3D:
-			if direction.y==0:
+		if direction.y==0:
+			if player_type==PlayerType.NORMAL or (player_type==PlayerType.BOSS3D and direction.x!=0):
 				marker.position=Vector2(-22 if upper.flip_h else 22,-4)
-			elif direction.y<0:
-				if direction.x==0:
-					if state==$StateMachine/Jump:
-						marker.position=Vector2(0,-22)
-					else:
-						marker.position=Vector2(-4 if upper.flip_h else 4,-22)
-				else:
-					marker.position=Vector2(-13 if upper.flip_h else 13,-18)
-			else:
-				if direction.x==0:
-					if state==$StateMachine/Jump:
-						marker.position=Vector2.ZERO
-					elif state==$StateMachine/Prone:
-						marker.position=Vector2(18,9)
-				else:
-					marker.position=Vector2(-13 if upper.flip_h else 13,4)
-		else:
-			if state==$StateMachine/Jump:
-				marker.position=Vector2(0,-15)
-			elif state==$StateMachine/Prone:
-				marker.position=Vector2.ZERO
 			else:
 				marker.position=Vector2(0,-25)
+		elif direction.y<0:
+			if direction.x==0:
+				if state==$StateMachine/Jump:
+					if player_type!=PlayerType.PSEUDO3D:
+						marker.position=Vector2(0,-22)
+					else:
+						marker.position=Vector2(0,-15)
+				else:
+					if player_type==PlayerType.NORMAL:
+						marker.position=Vector2(-4 if upper.flip_h else 4,-22)
+					elif player_type==PlayerType.BOSS3D:
+						marker.position=Vector2(0,-25)
+			else:
+				if player_type!=PlayerType.PSEUDO3D:
+					marker.position=Vector2(-13 if upper.flip_h else 13,-18)
+		else:
+			if direction.x==0:
+				if state==$StateMachine/Jump:
+					if player_type==PlayerType.NORMAL:
+						marker.position=Vector2.ZERO
+					elif player_type==PlayerType.BOSS3D:
+						marker.position=Vector2(0,-25)
+				elif state==$StateMachine/Prone:
+					if player_type==PlayerType.NORMAL:
+						marker.position=Vector2(18,9)
+					else:
+						marker.position=Vector2.ZERO
+			else:
+				if player_type==PlayerType.NORMAL:
+					marker.position=Vector2(-13 if upper.flip_h else 13,4)
+				elif player_type==PlayerType.BOSS3D:
+					marker.position=Vector2(-22 if upper.flip_h else 22,-4)
 				
 		bull_vel=$Controls.bull_vel #Defining direction vector of the bullet
-		if player_type!=PlayerType.PSEUDO3D:
-			if bull_vel==Vector2.ZERO or state==$StateMachine/Prone:
+		if bull_vel==Vector2.ZERO or state==$StateMachine/Prone:
+			if player_type==PlayerType.NORMAL:
 				bull_vel=Vector2(bullx[int($Upper.flip_h)],0) #Defining direction vector of bullet when PRONE
+			elif player_type==PlayerType.BOSS3D:
+				bull_vel=Vector2.UP
 		
 	#When the button will be pressed it will check for the weapon except Machine and Laser
 		if state not in [$StateMachine/Drowned,$StateMachine/Death,$StateMachine/Shocked] and has_control:
@@ -92,7 +104,7 @@ func _physics_process(delta: float) -> void:
 					$ShootTimer.start(fire_interval)
 					$AnimTimer.stop()
 					 #Running shoot animation in upper part when button is pressed
-					if direction.y==0:
+					if direction.y==0 or (player_type==PlayerType.BOSS3D and direction.y>0):
 						if state in [$StateMachine/Run,$StateMachine/SwimIdle,$StateMachine/SwimMove]:
 							shoot_anim=true
 							if player_type==PlayerType.PSEUDO3D:
@@ -110,10 +122,10 @@ func _physics_process(delta: float) -> void:
 								for n in 5:
 									launch_bullet("res://Scenes/bullet_3.tscn","res://Sounds/spread.mp3",350,dirs[n])
 							else:
-								var deviation=Vector2.RIGHT*0.1
+								var deviation=Vector2.RIGHT*0.2
 								var dirs=[bull_vel-2*deviation,bull_vel-deviation,bull_vel,bull_vel+deviation,bull_vel+2*deviation]
 								for n in 5:
-									launch_bullet("res://Scenes/bullet_3.tscn","res://Sounds/spread.mp3",150,dirs[n])
+									launch_bullet("res://Scenes/bullet_3.tscn","res://Sounds/spread.mp3",100,dirs[n])
 									
 						Global.Weapons.F: #Condition for Flamer gun
 							launch_bullet("res://Scenes/bullet_4.tscn","res://Sounds/flame-gun.mp3",150)
@@ -152,6 +164,7 @@ func _physics_process(delta: float) -> void:
 								var dis=9 #adjusting distance b/w lasers so that the lasers look as a long beam
 								bullet=load("res://Scenes/bullet_laser.tscn").instantiate()
 								level.get_node("Enemies").call_deferred("add_child",bullet)
+								bullet.z_index=1
 								bullet.dir=bull_vel
 								bullet.rotation_degrees=atan2(bull_vel.y,bull_vel.x)*180/PI
 								bullet.global_position=$Marker2D.global_position+(dis*3-i*dis)*bullet.dir
@@ -196,7 +209,6 @@ func invincibility():
 		self.visible=!self.visible
 		await get_tree().create_timer(0.125).timeout
 	self.visible=true
-	$HurtBox.set_collision_layer_value(5,true)
 	$HurtBox.set_collision_mask_value(5,true)
 
 func set_sfx():
@@ -208,22 +220,22 @@ func launch_bullet(bullet_source:String, sound:String, speed:=400.0, dir=bull_ve
 	bullet.dir=dir
 	bullet.SPEED=speed
 	level.get_node("Enemies").call_deferred("add_child",bullet)
+	bullet.z_index=1
 	$BulletSound.stream=load(sound)
 	bullet.global_position=$Marker2D.global_position
 
 
 func _on_hurt_box_body_entered(_body: Node2D) -> void:
-	$HurtBox.set_collision_layer_value(5,false)
 	$HurtBox.set_collision_mask_value(5,false)
 	death()
 
 
 func _on_hurt_box_area_entered(area: Area2D) -> void:
-	$HurtBox.set_collision_layer_value(5,false)
-	$HurtBox.set_collision_mask_value(5,false)
-	death()
-	if area is EnemyBullet:
-		area.queue_free()
+	if player_type in [PlayerType.NORMAL, PlayerType.BOSS3D] or (player_type == PlayerType.PSEUDO3D and (state == $StateMachine/Idle or area is not EnemyBullet)):
+		$HurtBox.set_collision_mask_value(5,false)
+		death()
+		if area is EnemyBullet:
+			area.queue_free()
 		
 func _unhandled_input(event):
 	if event.is_action_pressed("ui_up"):
@@ -261,7 +273,6 @@ func activate_cheat(cheat:String):
 		"f":
 			Global.weapon=Global.Weapons.F
 		"god":
-			$HurtBox.set_collision_layer_value(5,false)
 			$HurtBox.set_collision_mask_value(5,false)
 	fire_interval=Global.FireInterval[Global.weapon]
 	var cheat_sound=AudioStreamPlayer2D.new()

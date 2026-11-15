@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://5q6ngqdoui7l"]
+
+[ext_resource type="Script" uid="uid://b8ck0b10cn05r" path="res://Scripts/green_soldier.gd" id="1_vdsj0"]
+[ext_resource type="Texture2D" uid="uid://b21omh4uvqs85" path="res://Images/green_soldier.png" id="2_qbjbd"]
+[ext_resource type="Script" uid="uid://bls2tscpjgl6k" path="res://Scripts/state_machine.gd" id="3_45ten"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oalan"]
+atlas = ExtResource("2_qbjbd")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f8fln"]
+atlas = ExtResource("2_qbjbd")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j1tka"]
+atlas = ExtResource("2_qbjbd")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ptepy"]
+atlas = ExtResource("2_qbjbd")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7j2tp"]
+atlas = ExtResource("2_qbjbd")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wq0kw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oalan")
+}],
+"loop": 0,
+"name": &"crouch",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f8fln")
+}],
+"loop": 0,
+"name": &"jump",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j1tka")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ptepy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7j2tp")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 12.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wq0kw"]
+size = Vector2(10, 23)
+
+[node name="GreenSoldier" type="CharacterBody2D" unique_id=1663171644]
+collision_layer = 0
+collision_mask = 33
+script = ExtResource("1_vdsj0")
+metadata/_custom_type_script = "uid://dicaf2p0ylgxv"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1546063281]
+sprite_frames = SubResource("SpriteFrames_wq0kw")
+animation = &"run"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1130561377]
+position = Vector2(1, -1)
+shape = SubResource("RectangleShape2D_wq0kw")
+
+[node name="StateMachine" type="Node" parent="." unique_id=1242136875]
+script = ExtResource("3_45ten")
+metadata/_custom_type_script = "uid://bls2tscpjgl6k"
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=41098221]
+script = ExtResource("3_45ten")
+metadata/_custom_type_script = "uid://bls2tscpjgl6k"
+
+[node name="Run" type="Node" parent="StateMachine" unique_id=200360479]
+script = ExtResource("3_45ten")
+metadata/_custom_type_script = "uid://bls2tscpjgl6k"
+
+[node name="Jump" type="Node" parent="StateMachine" unique_id=217698230]
+script = ExtResource("3_45ten")
+metadata/_custom_type_script = "uid://bls2tscpjgl6k"
+
+[node name="Crouch" type="Node" parent="StateMachine" unique_id=50384823]
+script = ExtResource("3_45ten")
+metadata/_custom_type_script = "uid://bls2tscpjgl6k"
+
+[node name="ShootTimer" type="Timer" parent="." unique_id=1929489902]
+
+[node name="StateChange" type="Timer" parent="." unique_id=161159239]
+one_shot = true
+
+[connection signal="timeout" from="StateChange" to="." method="_on_state_change_timeout"]

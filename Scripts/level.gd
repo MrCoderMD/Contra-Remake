@@ -9,14 +9,6 @@ const blast2:=preload("res://Scenes/blasts_2.tscn")
 func _ready() -> void:
 	set_sound()
 	await get_tree().create_timer(0.5).timeout
-	
-func _process(_delta: float) -> void:
-	if self is not Pseudo3d:
-		if bill.global_position.y>self.get_node("CameraFollower/Camera2D").global_position.y+120:
-			if !bill.fell:
-				bill.fell=true
-				if bill.state!=bill.get_node("StateMachine/Death"):
-					bill.get_node("StateMachine/Death").enter()
 
 func resume_music():
 	self.get_node("CameraFollower/BgMusic").play()

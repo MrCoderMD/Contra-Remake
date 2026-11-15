@@ -2,9 +2,10 @@ class_name AreaEnemy
 extends Area2D
 
 @onready var hp:int=self.base_hp*Global.difficulty
-@onready var level=get_tree().current_scene.stage
+var level
 
 func _ready() -> void:
+	level=self.get_parent().get_parent()
 	var sound=Config.load_game_settings()
 	if self.has_node("DmgSnd"):
 		self.get_node("DmgSnd").volume_linear=sound["sfx_volume"]*0.01
@@ -14,7 +15,7 @@ func damage():
 		if self.has_node("DmgSnd"):
 			$DmgSnd.play()
 	self.hp-=1
-	if hp<=0:
+	if hp==0:
 		death()
 		
 func death():

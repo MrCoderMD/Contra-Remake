@@ -10,7 +10,7 @@ func _process(_delta: float) -> void:
 		0:
 			bull_vel=Input.get_vector("ui_left","ui_right","ui_up","ui_down")
 		1:
-			bull_vel=Vector2(96-0.6*get_parent().marker.global_position.x,get_parent().base_y-get_parent().marker.global_position.y).normalized()
+			bull_vel=Vector2(112-0.7*get_parent().marker.global_position.x,get_parent().base_y-get_parent().marker.global_position.y).normalized()
 		2:
 			bull_vel=Input.get_vector("ui_left","ui_right","ui_up","ui_down")
-			bull_vel.y=max(bull_vel.y,0)
+			bull_vel.y=min(bull_vel.y,0)

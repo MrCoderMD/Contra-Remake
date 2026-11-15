@@ -1,0 +1,249 @@
+[gd_scene format=3 uid="uid://c4jm5hemmlx0c"]
+
+[ext_resource type="Script" uid="uid://jcqym4wtynu6" path="res://Scripts/stage_2_boss.gd" id="1_wl0ol"]
+[ext_resource type="Texture2D" uid="uid://ddwmsl6n2koqn" path="res://Images/NES - Contra - Stages - Stage 2 & 4.png" id="2_kp31u"]
+[ext_resource type="Shader" uid="uid://bxl8ec1yqbiy0" path="res://wall_core_shader.gdshader" id="2_wl0ol"]
+[ext_resource type="PackedScene" uid="uid://dugf1p6b38e1t" path="res://Scenes/boss_core.tscn" id="3_danav"]
+[ext_resource type="Texture2D" uid="uid://dbl42xhsjoayn" path="res://Images/boss_flashing_palette.png" id="3_ksn2j"]
+[ext_resource type="PackedScene" uid="uid://c3je3xxocjq3p" path="res://Scenes/boss_turret.tscn" id="4_ad5la"]
+[ext_resource type="AudioStream" uid="uid://dq0sjij7genns" path="res://Sounds/4 - Base Boss.mp3" id="5_1mow8"]
+[ext_resource type="Texture2D" uid="uid://dgv7lwm2qijvs" path="res://Images/192883.png" id="6_wqx16"]
+[ext_resource type="Script" uid="uid://cw0t8dwng26wt" path="res://Scripts/garmakilma.gd" id="7_1mow8"]
+[ext_resource type="AudioStream" uid="uid://dtpk38ehjkogl" path="res://Sounds/enemy-hit.mp3" id="9_ksn2j"]
+[ext_resource type="Texture2D" uid="uid://myp67v4vltnx" path="res://Images/NES - Contra - Playable Characters - Bill & Lance.png" id="9_s6c45"]
+[ext_resource type="PackedScene" uid="uid://cxpyehovc1wl4" path="res://Scenes/bill.tscn" id="12_s6c45"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_e2aqw"]
+shader = ExtResource("2_wl0ol")
+shader_parameter/pallete = ExtResource("3_ksn2j")
+shader_parameter/target_color = Color(0.6431373, 0, 0, 1)
+shader_parameter/swap_speed = 5.0
+shader_parameter/palette_size = 3.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ksn2j"]
+size = Vector2(320, 4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1mow8"]
+size = Vector2(4, 288)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s6c45"]
+size = Vector2(4, 288)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e2aqw"]
+size = Vector2(320, 4)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_wq0kw"]
+a = Vector2(-113, -104)
+b = Vector2(-112, 104)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_ksn2j"]
+a = Vector2(113, -104)
+b = Vector2(113, 104)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wl0ol"]
+atlas = ExtResource("6_wqx16")
+region = Rect2(5, 141, 24, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ksn2j"]
+atlas = ExtResource("6_wqx16")
+region = Rect2(38, 141, 24, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1mow8"]
+atlas = ExtResource("6_wqx16")
+region = Rect2(71, 141, 24, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s6c45"]
+atlas = ExtResource("6_wqx16")
+region = Rect2(103, 141, 24, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e2aqw"]
+atlas = ExtResource("6_wqx16")
+region = Rect2(136, 141, 24, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eofc1"]
+atlas = ExtResource("6_wqx16")
+region = Rect2(169, 141, 24, 25)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wq0kw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wl0ol")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ksn2j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1mow8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s6c45")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e2aqw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eofc1")
+}],
+"loop": 2,
+"name": &"default",
+"speed": 6.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wq0kw"]
+radius = 12.0
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_j3oe0"]
+b = Vector2(0, 20)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_ujlcv"]
+a = Vector2(-112, 0)
+b = Vector2(112, 0)
+
+[node name="Stage2Boss" type="Node2D" unique_id=1215720703]
+script = ExtResource("1_wl0ol")
+metadata/_custom_type_script = "uid://bx44x3g5jsnai"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=217893935]
+material = SubResource("ShaderMaterial_e2aqw")
+position = Vector2(160, 120)
+texture = ExtResource("2_kp31u")
+region_enabled = true
+region_rect = Rect2(384, 0, 256, 224)
+
+[node name="CameraFollower" type="Node2D" parent="." unique_id=1765016913]
+
+[node name="BulletKillZone" type="Area2D" parent="CameraFollower" unique_id=2091010312]
+position = Vector2(160, 112)
+collision_layer = 0
+collision_mask = 12
+
+[node name="CollisionShape" type="CollisionShape2D" parent="CameraFollower/BulletKillZone" unique_id=1196383756]
+position = Vector2(0, 144)
+shape = SubResource("RectangleShape2D_ksn2j")
+
+[node name="CollisionShape2" type="CollisionShape2D" parent="CameraFollower/BulletKillZone" unique_id=1424465010]
+position = Vector2(-160, 0)
+shape = SubResource("RectangleShape2D_1mow8")
+
+[node name="CollisionShape3" type="CollisionShape2D" parent="CameraFollower/BulletKillZone" unique_id=1702921041]
+position = Vector2(160, 0)
+shape = SubResource("RectangleShape2D_s6c45")
+
+[node name="CollisionShape4" type="CollisionShape2D" parent="CameraFollower/BulletKillZone" unique_id=2064777986]
+position = Vector2(0, -144)
+shape = SubResource("RectangleShape2D_e2aqw")
+
+[node name="BgMusic" type="AudioStreamPlayer2D" parent="CameraFollower" unique_id=408763071]
+stream = ExtResource("5_1mow8")
+autoplay = true
+
+[node name="StaticBody2D" type="StaticBody2D" parent="CameraFollower" unique_id=1224075535]
+position = Vector2(160, 112)
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CameraFollower/StaticBody2D" unique_id=1018430156]
+shape = SubResource("SegmentShape2D_wq0kw")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="CameraFollower/StaticBody2D" unique_id=27543452]
+shape = SubResource("SegmentShape2D_ksn2j")
+
+[node name="Enemies" type="Node2D" parent="." unique_id=2024463700]
+
+[node name="BossCore" parent="Enemies" unique_id=589961887 instance=ExtResource("3_danav")]
+position = Vector2(160, 89)
+
+[node name="BossCore2" parent="Enemies" unique_id=627325397 instance=ExtResource("3_danav")]
+position = Vector2(111, 135)
+
+[node name="BossCore3" parent="Enemies" unique_id=74727444 instance=ExtResource("3_danav")]
+position = Vector2(208, 135)
+
+[node name="BossCore4" parent="Enemies" unique_id=1355182442 instance=ExtResource("3_danav")]
+position = Vector2(160, 135)
+
+[node name="BossTurret" parent="Enemies" unique_id=144164112 instance=ExtResource("4_ad5la")]
+position = Vector2(111, 88)
+spread = 45.0
+
+[node name="BossTurret2" parent="Enemies" unique_id=2055004852 instance=ExtResource("4_ad5la")]
+position = Vector2(208, 88)
+spread = 45.0
+
+[node name="Garmakilma" type="Area2D" parent="Enemies" unique_id=286078127]
+visible = false
+texture_filter = 1
+position = Vector2(160, 56)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("7_1mow8")
+metadata/_custom_type_script = "uid://cqcxf6hn1aq66"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Enemies/Garmakilma" unique_id=744491542]
+sprite_frames = SubResource("SpriteFrames_wq0kw")
+autoplay = "default"
+frame_progress = 0.033364546
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/Garmakilma" unique_id=1553303482]
+shape = SubResource("CircleShape2D_wq0kw")
+
+[node name="ShootTimer" type="Timer" parent="Enemies/Garmakilma" unique_id=663225326]
+
+[node name="DmgSnd" type="AudioStreamPlayer2D" parent="Enemies/Garmakilma" unique_id=1858730714]
+stream = ExtResource("9_ksn2j")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=171070110]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 32.0
+offset_top = 8.0
+offset_right = 288.0
+offset_bottom = 232.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Dummy" type="Node2D" parent="." unique_id=1008968432]
+visible = false
+position = Vector2(44, 214)
+
+[node name="Sprite2D" type="Sprite2D" parent="Dummy" unique_id=1528152826]
+texture = ExtResource("6_wqx16")
+region_enabled = true
+region_rect = Rect2(450, 137, 24, 4)
+
+[node name="Sprite2D2" type="Sprite2D" parent="Dummy" unique_id=2075744879]
+position = Vector2(0, -2)
+texture = ExtResource("9_s6c45")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(733, 26, 32, 32)
+
+[node name="Ascend" type="Area2D" parent="." unique_id=751943353]
+position = Vector2(43, 194)
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ascend" unique_id=375337357]
+position = Vector2(-0.059402466, 2.0803223)
+shape = SubResource("SegmentShape2D_j3oe0")
+
+[node name="Bill" parent="." unique_id=646882302 instance=ExtResource("12_s6c45")]
+position = Vector2(159.45537, 151.23119)
+player_type = 2
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1529644874]
+position = Vector2(160, 209)
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=2055120645]
+shape = SubResource("SegmentShape2D_ujlcv")
+
+[connection signal="area_entered" from="CameraFollower/BulletKillZone" to="." method="_on_bullet_kill_zone_area_entered"]
+[connection signal="timeout" from="Enemies/Garmakilma/ShootTimer" to="Enemies/Garmakilma" method="_on_shoot_timer_timeout"]
+[connection signal="body_entered" from="Ascend" to="." method="_on_ascend_body_entered"]

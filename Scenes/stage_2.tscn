@@ -5,7 +5,6 @@
 [ext_resource type="AudioStream" uid="uid://1wgqb7o3766n" path="res://Sounds/3 - Bases I  II (Stages 2  4).mp3" id="3_eoyph"]
 [ext_resource type="Texture2D" uid="uid://ciljms5xa6gr8" path="res://Images/electro.png" id="3_wxne6"]
 [ext_resource type="PackedScene" uid="uid://cxpyehovc1wl4" path="res://Scenes/bill.tscn" id="4_eoyph"]
-[ext_resource type="PackedScene" uid="uid://bmfnd1ipfjbhk" path="res://Scenes/wall_core.tscn" id="6_j7yc3"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_j7yc3"]
 atlas = ExtResource("3_wxne6")
@@ -65,41 +64,52 @@ b = Vector2(0, 152)
 script = ExtResource("1_eoyph")
 metadata/_custom_type_script = "uid://crwggfv3kfud"
 
-[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=42703276]
+[node name="Wall" type="Sprite2D" parent="." unique_id=42703276]
 position = Vector2(160, 96)
 texture = ExtResource("2_0kk3p")
 region_enabled = true
-region_rect = Rect2(256, 0, 64, 48)
+region_rect = Rect2(256, 144, 64, 48)
 
 [node name="Enemies" type="Node2D" parent="." unique_id=622925449]
 
-[node name="WallCore" parent="Enemies" unique_id=1675565688 instance=ExtResource("6_j7yc3")]
-position = Vector2(160, 104)
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=512941209]
+[node name="BaseSpace" type="Sprite2D" parent="." unique_id=512941209]
 position = Vector2(160, 120)
 texture = ExtResource("2_0kk3p")
 region_enabled = true
 region_rect = Rect2(0, 0, 256, 224)
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Sprite2D" unique_id=1762994435]
+[node name="Electro" type="AnimatedSprite2D" parent="BaseSpace" unique_id=1762994435]
 position = Vector2(0, 28)
 sprite_frames = SubResource("SpriteFrames_wq0kw")
 autoplay = "default"
 frame_progress = 0.35970366
 
-[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="Sprite2D" unique_id=1132388569]
+[node name="Electro2" type="AnimatedSprite2D" parent="BaseSpace" unique_id=1132388569]
 position = Vector2(0, 44)
 sprite_frames = SubResource("SpriteFrames_i2od2")
 autoplay = "default"
 frame_progress = 0.11163903
+
+[node name="ColorRect" type="ColorRect" parent="BaseSpace" unique_id=948812496]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -224.0
+offset_top = -192.0
+offset_right = -32.0
+offset_bottom = -32.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
 
 [node name="CameraFollower" type="Node2D" parent="." unique_id=427835446]
 
 [node name="BulletKillZone" type="Area2D" parent="CameraFollower" unique_id=436695099]
 position = Vector2(160, 96)
 collision_layer = 0
-collision_mask = 4
+collision_mask = 8
 
 [node name="CollisionShapeIdle" type="CollisionShape2D" parent="CameraFollower/BulletKillZone" unique_id=1924536360]
 position = Vector2(0, 8)
@@ -107,12 +117,12 @@ shape = SubResource("RectangleShape2D_eoyph")
 disabled = true
 
 [node name="CollisionShapeJump" type="CollisionShape2D" parent="CameraFollower/BulletKillZone" unique_id=822665537]
-position = Vector2(0, -6)
+position = Vector2(0, -12)
 shape = SubResource("RectangleShape2D_wxne6")
 disabled = true
 
 [node name="CollisionShapeProne" type="CollisionShape2D" parent="CameraFollower/BulletKillZone" unique_id=858888138]
-position = Vector2(1, 21)
+position = Vector2(0, 19)
 shape = SubResource("RectangleShape2D_j7yc3")
 disabled = true
 
@@ -135,9 +145,12 @@ shape = SubResource("SegmentShape2D_j7yc3")
 
 [node name="BgMusic" type="AudioStreamPlayer2D" parent="CameraFollower" unique_id=1813168728]
 stream = ExtResource("3_eoyph")
+autoplay = true
 
 [node name="Bill" parent="." unique_id=646882302 instance=ExtResource("4_eoyph")]
-texture_filter = 1
 position = Vector2(160, 154.704)
+player_type = 1
+
+[node name="SoldierSpawner" type="Node" parent="." unique_id=823105553]
 
 [connection signal="area_entered" from="CameraFollower/BulletKillZone" to="." method="_on_bullet_kill_zone_area_entered"]

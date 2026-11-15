@@ -33,16 +33,17 @@ func process_physics(delta:float):
 	 
 		#Handle PRONE
 		elif parent.direction.y>0 and parent.is_on_floor():
-			if parent.player_type==1:
-				parent.level.get_node("CameraFollower/BulletKillZone/CollisionShapeIdle").disabled=true
-			$"../Prone".enter()
+			if parent.player_type!=2:
+				if parent.player_type==1:
+					parent.level.get_node("CameraFollower/BulletKillZone/CollisionShapeIdle").disabled=true
+				$"../Prone".enter()
 			
 		#Checking shooting in up direction
 		elif parent.direction.y<0:
 			if parent.player_type==parent.PlayerType.NORMAL:
 				parent.upper.play("ushoot")
 			elif parent.player_type==parent.PlayerType.PSEUDO3D:
-				if parent.base_cleared:
+				if parent.level.base_cleared:
 					$"../Run3D".enter()
 				else:
 					$"../Shocked".enter()

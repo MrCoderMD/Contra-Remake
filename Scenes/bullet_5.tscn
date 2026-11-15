@@ -7,7 +7,7 @@
 size = Vector2(3, 3)
 
 [node name="Bullet5" type="Area2D" unique_id=747132980]
-collision_layer = 28
+collision_layer = 20
 collision_mask = 0
 script = ExtResource("1_sknh2")
 

@@ -6,10 +6,8 @@ func enter():
 	parent.get_node("BulletSound").stream=load("res://Sounds/death.mp3")
 	parent.get_node("BulletSound").play()
 	parent.velocity=Vector2(-50*int(!parent.player_type==parent.PlayerType.NORMAL),-72)
-	parent.upper.visible=false
-	parent.lower.visible=true
-	parent.lower.play("death" if parent.player_type==parent.PlayerType.NORMAL else "death3d")
-	await parent.lower.animation_finished
+	parent.upper.play("death" if parent.player_type==parent.PlayerType.NORMAL else "death3d")
+	await parent.upper.animation_finished
 	Global.weapon=Global.Weapons.D
 	parent.fire_interval=Global.FireInterval[Global.weapon]
 	await get_tree().create_timer(2.0).timeout
@@ -26,7 +24,6 @@ func enter():
 		else:
 			parent.global_position-=Vector2(48*int(parent.player_type==parent.PlayerType.NORMAL),24)
 		await get_tree().create_timer(0.1).timeout
-		parent.upper.visible=true
 		$"../Jump".enter()
 	
 func process_physics(delta:float):

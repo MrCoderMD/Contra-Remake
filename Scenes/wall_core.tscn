@@ -6,26 +6,72 @@
 [ext_resource type="Texture2D" uid="uid://dhmb5u53mwmc4" path="res://Images/base_core_turrets.png" id="4_1wkwf"]
 [ext_resource type="AudioStream" uid="uid://dtpk38ehjkogl" path="res://Sounds/enemy-hit.mp3" id="5_uix6i"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_y8x5s"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yjly5"]
 shader = ExtResource("2_5d6fb")
 shader_parameter/pallete = ExtResource("3_qdrau")
 shader_parameter/target_color = Color(0, 0, 0.65882355, 1)
-shader_parameter/swap_speed = 10.0
+shader_parameter/swap_speed = 6.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5d6fb"]
+atlas = ExtResource("4_1wkwf")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qdrau"]
+atlas = ExtResource("4_1wkwf")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1wkwf"]
+atlas = ExtResource("4_1wkwf")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uix6i"]
+atlas = ExtResource("4_1wkwf")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y8x5s"]
+atlas = ExtResource("4_1wkwf")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wq0kw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5d6fb")
+}],
+"loop": 1,
+"name": &"dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qdrau")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1wkwf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uix6i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y8x5s")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 6.0
+}]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wq0kw"]
 radius = 4.0
 
 [node name="WallCore" type="Area2D" unique_id=1675565688]
-collision_layer = 32
+collision_layer = 0
 collision_mask = 0
 script = ExtResource("1_yjly5")
 metadata/_custom_type_script = "uid://cqcxf6hn1aq66"
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=557349477]
-material = SubResource("ShaderMaterial_y8x5s")
-texture = ExtResource("4_1wkwf")
-region_enabled = true
-region_rect = Rect2(32, 0, 16, 16)
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=414687532]
+material = SubResource("ShaderMaterial_yjly5")
+sprite_frames = SubResource("SpriteFrames_wq0kw")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1337667191]
 shape = SubResource("CircleShape2D_wq0kw")

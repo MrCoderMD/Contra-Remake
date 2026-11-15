@@ -10,7 +10,7 @@ func enter():
 	parent.collisionStand.disabled=true
 	parent.collisionProne.disabled=false
 	if parent.player_type==1:
-		parent.base_y=118
+		parent.base_y=115
 		parent.level.get_node("CameraFollower/BulletKillZone/CollisionShapeProne").disabled=false
 	parent.state=self
 
@@ -20,6 +20,8 @@ func process_physics(_delta:float):
 		parent.collisionProne.disabled=true
 		parent.upper.visible=true
 		if parent.player_type==1:
+			parent.set_collision_mask_value(6,false)
+			parent.set_collision_mask_value(5,true)
 			parent.level.get_node("CameraFollower/BulletKillZone/CollisionShapeProne").disabled=true
 		$"../Idle".enter()
 	
@@ -28,6 +30,8 @@ func process_physics(_delta:float):
 		parent.collisionProne.disabled=true
 		parent.upper.visible=true
 		if parent.player_type==1:
+			parent.set_collision_mask_value(6,false)
+			parent.set_collision_mask_value(5,true)
 			parent.level.get_node("CameraFollower/BulletKillZone/CollisionShapeProne").disabled=true
 		$"../Run".enter()
 		

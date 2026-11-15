@@ -184,9 +184,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_7oqgp")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"death3d",
-"speed": 5.0
+"speed": 2.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -446,15 +446,15 @@ radius = 5.5
 height = 32.0
 
 [node name="Bill" type="CharacterBody2D" unique_id=646882302]
+texture_filter = 1
 collision_layer = 8
 collision_mask = 9
 script = ExtResource("1_ifogm")
-player_type = 1
 metadata/_custom_type_script = "uid://dj8e4asum2l7p"
 
 [node name="Upper" type="AnimatedSprite2D" parent="." unique_id=902894417]
 sprite_frames = SubResource("SpriteFrames_v5ma1")
-animation = &"shocked"
+animation = &"death3d"
 autoplay = "jump"
 centered = false
 offset = Vector2(-32, -32)
@@ -539,7 +539,6 @@ metadata/_custom_type_script = "uid://bls2tscpjgl6k"
 script = ExtResource("13_eq724")
 
 [node name="HurtBox" type="Area2D" parent="." unique_id=1144244224]
-visible = false
 collision_layer = 0
 collision_mask = 0
 
@@ -563,3 +562,5 @@ debug_color = Color(0.94236416, 0.18544427, 0.39929143, 0.41960785)
 [connection signal="timeout" from="ReCollide" to="." method="_on_re_collide_timeout"]
 [connection signal="timeout" from="ShootTimer" to="." method="_on_shoot_timer_timeout"]
 [connection signal="timeout" from="AnimTimer" to="." method="_on_anim_timer_timeout"]
+[connection signal="area_entered" from="HurtBox" to="." method="_on_hurt_box_area_entered"]
+[connection signal="body_entered" from="HurtBox" to="." method="_on_hurt_box_body_entered"]

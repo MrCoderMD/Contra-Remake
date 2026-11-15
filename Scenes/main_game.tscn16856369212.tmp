@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://b7xhdwqa4lbij"]
+
+[ext_resource type="Script" uid="uid://dob666dnrj5ay" path="res://Scripts/main_game.gd" id="1_0e3vx"]
+[ext_resource type="PackedScene" uid="uid://bl86e4brni0f3" path="res://Scenes/ui.tscn" id="1_l756w"]
+[ext_resource type="PackedScene" uid="uid://c4jm5hemmlx0c" path="res://Scenes/stage_2_boss.tscn" id="3_0e3vx"]
+
+[node name="MainGame" type="Control" unique_id=1051284606 node_paths=PackedStringArray("stage")]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0e3vx")
+stage = NodePath("SubViewportContainer/SubViewport/Stage2Boss")
+
+[node name="UI" parent="." unique_id=1787892788 instance=ExtResource("1_l756w")]
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1610014210]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -120.0
+offset_right = 160.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=754587222]
+handle_input_locally = false
+audio_listener_enable_2d = true
+size = Vector2i(320, 240)
+render_target_update_mode = 4
+
+[node name="Stage2Boss" parent="SubViewportContainer/SubViewport" unique_id=1215720703 instance=ExtResource("3_0e3vx")]

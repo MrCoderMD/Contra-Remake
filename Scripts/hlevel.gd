@@ -7,7 +7,11 @@ var time:=5.0
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	super(delta)
+	if bill.global_position.y>self.get_node("CameraFollower/Camera2D").global_position.y+120:
+		if !bill.fell:
+			bill.fell=true
+			if bill.state!=bill.get_node("StateMachine/Death"):
+				bill.get_node("StateMachine/Death").enter()
 	if bill.global_position.x>self.get_node("CameraFollower").global_position.x-53 and bill.global_position.x<max_lvl_x:
 		self.get_node("CameraFollower").global_position.x=bill.global_position.x+53
 

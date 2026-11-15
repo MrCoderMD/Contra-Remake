@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dk51pgpgkbyed"]
+
+[ext_resource type="Script" uid="uid://ctt4t21d65aoo" path="res://Scripts/boss_2_projectile.gd" id="1_7kbvv"]
+[ext_resource type="Texture2D" uid="uid://dgv7lwm2qijvs" path="res://Images/192883.png" id="2_ugtcu"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_j3oe0"]
+radius = 14.0
+
+[node name="Boss2Projectile" type="Area2D" unique_id=1092449723]
+collision_layer = 20
+collision_mask = 0
+script = ExtResource("1_7kbvv")
+metadata/_custom_type_script = "uid://cqcxf6hn1aq66"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=181617195]
+texture = ExtResource("2_ugtcu")
+region_enabled = true
+region_rect = Rect2(199, 145, 14, 14)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=33938220]
+shape = SubResource("CircleShape2D_j3oe0")
