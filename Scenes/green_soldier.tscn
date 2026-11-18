@@ -8,6 +8,10 @@
 atlas = ExtResource("2_qbjbd")
 region = Rect2(0, 0, 32, 32)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_vdsj0"]
+atlas = ExtResource("2_qbjbd")
+region = Rect2(160, 0, 32, 32)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_f8fln"]
 atlas = ExtResource("2_qbjbd")
 region = Rect2(128, 0, 32, 32)
@@ -32,6 +36,14 @@ animations = [{
 }],
 "loop": 0,
 "name": &"crouch",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vdsj0")
+}],
+"loop": 0,
+"name": &"idle",
 "speed": 0.0
 }, {
 "frames": [{
@@ -61,14 +73,14 @@ animations = [{
 size = Vector2(10, 23)
 
 [node name="GreenSoldier" type="CharacterBody2D" unique_id=1663171644]
-collision_layer = 0
-collision_mask = 33
+collision_layer = 32
+collision_mask = 2
 script = ExtResource("1_vdsj0")
 metadata/_custom_type_script = "uid://dicaf2p0ylgxv"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1546063281]
 sprite_frames = SubResource("SpriteFrames_wq0kw")
-animation = &"run"
+animation = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1130561377]
 position = Vector2(1, -1)
@@ -99,4 +111,5 @@ metadata/_custom_type_script = "uid://bls2tscpjgl6k"
 [node name="StateChange" type="Timer" parent="." unique_id=161159239]
 one_shot = true
 
+[connection signal="timeout" from="ShootTimer" to="." method="_on_shoot_timer_timeout"]
 [connection signal="timeout" from="StateChange" to="." method="_on_state_change_timeout"]

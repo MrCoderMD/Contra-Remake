@@ -3,7 +3,8 @@ class_name Pseudo3d
 
 var base_cleared:=false
 var level=1
-
+var action:int
+const Soldier=preload("res://Scenes/green_soldier.tscn")
 const wall_objs=[preload("res://Scenes/wall_core.tscn"),preload("res://Scenes/wall_canon.tscn"),preload("res://Scenes/wall_big_core.tscn")]
 
 func _ready() -> void:
@@ -27,6 +28,7 @@ func _ready() -> void:
 	var tween=get_tree().create_tween()
 	tween.tween_property($BaseSpace/ColorRect,"modulate:a",0.0,1.5)
 	await tween.finished
+	spawn_green_soldier()
 
 func check_cores():
 	self.cores-=1
@@ -57,3 +59,37 @@ func advance(steps:int):
 			var boss=self.boss_area.instantiate()
 			self.get_parent().add_child(boss)
 			self.queue_free()
+
+func spawn_green_soldier():
+	action=1 #will pick an integer which will be mapped to Actions enum
+	match action:
+		0,3:
+			var soldier=Soldier.instantiate()
+			soldier.direction=[-1,1].pick_random()
+			soldier.action=action
+			$Enemies.call_deferred("add_child",soldier)
+			soldier.global_position=Vector2(160-soldier.direction*41,109) #This exact coord will spawn the soldier right outside the inner wall without despawning him in killzone
+		1:
+			var dir=[-1,1].pick_random()
+			for i in 4:
+				var soldier=Soldier.instantiate()
+				soldier.action=action
+				soldier.direction=dir
+				soldier.order=i
+				$Enemies.call_deferred("add_child",soldier)
+				soldier.global_position=Vector2(160-soldier.direction*41,109) #This exact coord will spawn the soldier right outside the inner wall without despawning him in killzone
+				await get_tree().create_timer(0.2).timeout
+		2:
+			var dir=[-1,1]
+			for i in 2:
+				var soldier=Soldier.instantiate()
+				soldier.action=action
+				soldier.direction=dir[i]
+				$Enemies.call_deferred("add_child",soldier)
+				soldier.global_position=Vector2(160-soldier.direction*41,109) #This exact coord will spawn the soldier right outside the inner wall without despawning him in killzone
+				await get_tree().create_timer(randf_range(0.1,0.5)).timeout
+	
+func _on_kill_zone_body_entered(body):
+	body.queue_free()
+	if $Enemies.get_child_count()==len(self.objs[self.level]):
+		spawn_green_soldier()

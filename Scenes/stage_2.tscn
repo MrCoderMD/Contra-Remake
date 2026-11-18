@@ -60,6 +60,16 @@ b = Vector2(192, 0)
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_j7yc3"]
 b = Vector2(0, 152)
 
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_wq0kw"]
+a = Vector2(-48, 0)
+b = Vector2(48, 0)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_j3oe0"]
+b = Vector2(0, -24)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_m6j64"]
+b = Vector2(0, -24)
+
 [node name="Stage2" type="Node2D" unique_id=553043484]
 script = ExtResource("1_eoyph")
 metadata/_custom_type_script = "uid://crwggfv3kfud"
@@ -73,6 +83,7 @@ region_rect = Rect2(256, 144, 64, 48)
 [node name="Enemies" type="Node2D" parent="." unique_id=622925449]
 
 [node name="BaseSpace" type="Sprite2D" parent="." unique_id=512941209]
+visible = false
 position = Vector2(160, 120)
 texture = ExtResource("2_0kk3p")
 region_enabled = true
@@ -91,6 +102,7 @@ autoplay = "default"
 frame_progress = 0.11163903
 
 [node name="ColorRect" type="ColorRect" parent="BaseSpace" unique_id=948812496]
+visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -147,10 +159,29 @@ shape = SubResource("SegmentShape2D_j7yc3")
 stream = ExtResource("3_eoyph")
 autoplay = true
 
+[node name="SoldierFloor" type="StaticBody2D" parent="CameraFollower" unique_id=158874842]
+position = Vector2(160, 121)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CameraFollower/SoldierFloor" unique_id=1806152773]
+shape = SubResource("SegmentShape2D_wq0kw")
+
+[node name="KillZone" type="Area2D" parent="CameraFollower/SoldierFloor" unique_id=723723897]
+collision_layer = 0
+collision_mask = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CameraFollower/SoldierFloor/KillZone" unique_id=540135518]
+position = Vector2(-48, 0)
+shape = SubResource("SegmentShape2D_j3oe0")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="CameraFollower/SoldierFloor/KillZone" unique_id=701844141]
+position = Vector2(48, 0)
+shape = SubResource("SegmentShape2D_m6j64")
+
 [node name="Bill" parent="." unique_id=646882302 instance=ExtResource("4_eoyph")]
 position = Vector2(160, 154.704)
 player_type = 1
 
-[node name="SoldierSpawner" type="Node" parent="." unique_id=823105553]
-
 [connection signal="area_entered" from="CameraFollower/BulletKillZone" to="." method="_on_bullet_kill_zone_area_entered"]
+[connection signal="body_entered" from="CameraFollower/SoldierFloor/KillZone" to="." method="_on_kill_zone_body_entered"]

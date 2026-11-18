@@ -3,7 +3,7 @@ extends CharacterBody2D
 
 @onready var hp:int=self.base_hp*Global.difficulty
 var direction:int
-var level
+@onready var level=self.get_parent().get_parent()
 
 const SPEED = 75.0
 const JUMP_VELOCITY = -300.0
@@ -11,7 +11,6 @@ const JUMP_VELOCITY = -300.0
 func _ready() -> void:
 	for i in 2:
 		await get_tree().process_frame
-	level=get_tree().current_scene.stage
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
