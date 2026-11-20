@@ -1,11 +1,8 @@
 extends SolidEnemy
 
+var base_hp:=1
 var speed:=100
-var points:=0
-@onready var level=get_tree().current_scene.stage
-
-func _ready() -> void:
-	base_hp=1
+var points:=0	
 
 func _physics_process(delta: float) -> void:
 	if is_on_wall():

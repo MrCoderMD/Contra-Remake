@@ -1,12 +1,12 @@
 CollisionShape2D
+AnimatedSprite2D
+AreaEnemy
 Area2D
+Timer
 Sprite2D
 StaticBody2D
-Timer
 AudioStreamPlayer2D
 Node2D
-AreaEnemy
-AnimatedSprite2D
 Pseudo3DBoss
 State
 SolidEnemy

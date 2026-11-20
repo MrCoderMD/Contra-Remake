@@ -540,7 +540,7 @@ script = ExtResource("13_eq724")
 
 [node name="HurtBox" type="Area2D" parent="." unique_id=1144244224]
 collision_layer = 0
-collision_mask = 0
+collision_mask = 16
 
 [node name="CollisionJump" type="CollisionShape2D" parent="HurtBox" unique_id=646117760]
 position = Vector2(0, -15)

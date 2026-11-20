@@ -36,6 +36,5 @@ func death():
 	anim.play("blast")
 	self.direction=Vector2.ZERO
 	self.set_collision_layer_value(5,false)
-	self.set_collision_layer_value(6,false)
 	await anim.animation_finished
 	self.queue_free()

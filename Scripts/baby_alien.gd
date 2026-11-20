@@ -23,7 +23,6 @@ func death():
 	super()
 	$AnimatedSprite2D.stop()
 	$Timer.stop()
-	set_collision_layer_value(6,false)
 	for i in randi_range(5,8):
 		var blast=level.blast.instantiate()
 		blast.position=Vector2(-randf_range(0,128),randf_range(0,96))

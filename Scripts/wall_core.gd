@@ -8,6 +8,9 @@ func _ready() -> void:
 	super()
 	await anim.animation_finished
 	self.set_collision_layer_value(6,true)
+	
+func _process(delta: float) -> void:
+	self.set_collision_layer_value(6,self.global_position.y==level.bill.base_y)
 
 func death():
 	anim.play("dead")

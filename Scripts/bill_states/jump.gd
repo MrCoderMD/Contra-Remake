@@ -6,7 +6,7 @@ func enter():
 	parent.lower.visible=false
 	parent.upper.play("jump")
 	if parent.player_type==1:
-		parent.base_y=84
+		parent.base_y=88
 		parent.level.get_node("CameraFollower/BulletKillZone/CollisionShapeJump").disabled=false
 	if parent.get_node("ReCollide"):
 		parent.set_collision_mask_value(1,false)

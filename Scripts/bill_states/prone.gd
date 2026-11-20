@@ -10,7 +10,7 @@ func enter():
 	parent.collisionStand.disabled=true
 	parent.collisionProne.disabled=false
 	if parent.player_type==1:
-		parent.base_y=115
+		parent.base_y=112
 		parent.level.get_node("CameraFollower/BulletKillZone/CollisionShapeProne").disabled=false
 	parent.state=self
 

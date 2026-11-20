@@ -1,7 +1,7 @@
 extends SolidEnemy
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 
-enum Action{HOP,MJ4,USB,WALK}
+enum Action{MJ4,HOP,WALK,USB}
 var action:Action
 enum States{IDLE,RUN,JUMP,CROUCH}
 var state:States
@@ -9,89 +9,97 @@ var base_hp:=1
 var points:=100
 var dir:int
 var order:int
+@onready var itime:=Time.get_ticks_msec()
 
 func _ready() -> void:
+	get_tree().create_timer(0.5).connect("timeout",func():self.set_collision_layer_value(6,true))
+	dir=self.direction
 	if self.action==Action.HOP:
 		state=States.CROUCH
 		anim.play("crouch")
-		dir=self.direction
 		self.direction=0
-		$StateChange.start(0.5)
+		$StateChange.start(0.25)
 	else:
-		state=States.CROUCH
+		state=States.RUN
 		anim.play("run")
 		if self.action==Action.WALK:
-			print("walking")
-			$StateChange.start(0.5)
+			$StateChange.start(0.2)
 		elif self.action==Action.MJ4:
-			print("quadra")
-			$StateChange.start(1.0)
-			$ShootTimer.start(1.0)
+			$StateChange.start((25+self.order*10)/SPEED)
+			$ShootTimer.start((25+self.order*10)/SPEED+0.5)
 		else:
-			print("usb")
-			$StateChange.start(0.5)
-			$ShootTimer.start(0.5)
+			$ShootTimer.start(0.25)
 
 func _physics_process(delta: float) -> void:
-	if direction:
-		velocity.x = direction * SPEED
-		anim.flip_h=(direction<0)
-	else:
-		velocity.x = 0
-		
-	if not is_on_floor():
-		self.velocity.y += Global.GRAVITY * delta
-	else:
-		if self.state==States.JUMP:
-			dir=self.direction
-			self.direction=0
-			anim.play("crouch")
-			$StateChange.start(0.5)
-			self.state=States.CROUCH
+	if self.hp>0:
+		if direction:
+			velocity.x = direction * SPEED*(0.5 if state==States.JUMP else 1.0)
+			anim.flip_h=(direction<0)
+		else:
+			velocity.x = 0
+			
+		if not is_on_floor():
+			self.velocity.y += Global.GRAVITY * delta
+		else:
+			if self.state==States.JUMP:
+				self.direction=0
+				anim.play("crouch")
+				await get_tree().process_frame
+				self.state=States.CROUCH
+				$StateChange.start(0.25)
 
 	move_and_slide()
 
-
-#func handle_jump_state(delta):
-	#if not is_on_floor():
-		#self.velocity += get_gravity() * delta
-	#else:
-		#self.direction=0
-		#dir=self.direction
-		#anim.play("crouch")
-		#$StateChange.start(1.0)
-		#self.state=States.CROUCH
-
 func _on_state_change_timeout() -> void:
-	if state==States.CROUCH:
-		if is_on_floor():
-			self.direction=dir
-			self.velocity.y = JUMP_VELOCITY/2.5
-			anim.play("jump")
-			await get_tree().process_frame
-			self.state=States.JUMP
-	elif state==States.RUN:
-		if action==Action.WALK:
-			dir=self.direction
-			direction=0
-			anim.play("idle")
-			self.state=States.IDLE
-			$StateChange.start(0.5)
-	elif state==States.IDLE:
-		if action==Action.WALK:
-			self.direction=sign(dir)
-			anim.play("idle")
-			self.state=States.IDLE
-			$StateChange.start(0.5)
+	if self.hp>0:
+		if state==States.CROUCH:
+			if is_on_floor():
+				self.direction=dir
+				self.velocity.y = JUMP_VELOCITY/3
+				anim.play("jump")
+				for i in 3:
+					await get_tree().process_frame
+				self.state=States.JUMP
+		elif state==States.RUN:
+			if action in [Action.WALK,Action.MJ4]:
+				dir=self.direction
+				direction=0
+				anim.play("idle")
+				self.state=States.IDLE
+				$StateChange.start(0.3 if self.action==Action.WALK else 0.5)
+		elif state==States.IDLE:
+			if action==Action.WALK:
+				self.direction=sign(dir)
+				anim.play("run")
+				self.state=States.RUN
+				$StateChange.start([2,4].pick_random()/15.0)
+			else:
+				if self.global_position.x>160:
+					self.direction=1
+				else:
+					self.direction=-1
+				anim.play("run")
+				self.state=States.RUN
+				$StateChange.start(2/15.0)
+				$ShootTimer.start((2/15.0)+0.5)
 
 
 func _on_shoot_timer_timeout() -> void:
-	if self.action==Action.MJ4:
-		await get_tree().create_timer(0.5).timeout
-	var bullet=load("res://Scenes/bullet_5.tscn").instantiate()
-	bullet.global_position=self.global_position
-	bullet.z_index=1
-	level.get_node("Enemies").add_child(bullet)
-	bullet.dir=Vector2(-(0.7*self.global_position.x+112)/0.3,level.bill.global_position.y-self.global_position.y)
-	if self.action==Action.MJ4:
-		_on_state_change_timeout()
+	if self.hp>0 and !level.base_cleared:
+		var bullet=load("res://Scenes/bullet_5.tscn").instantiate()
+		bullet.global_position=self.global_position
+		bullet.z_index=1
+		level.get_node("Enemies").add_child(bullet)
+		bullet.dir=Vector2((0.7*self.global_position.x-112),level.bill.global_position.y-self.global_position.y)/100
+		#100 is the speed of the bullet shot by soldiers. It is divided so that it looks like the bullets are coming
+		#at the same speed. If you normalized the vector it will look like a spread shot giving feeling of a top-down
+		#view rather that a 3D view.
+		if self.action==Action.USB:
+			$ShootTimer.start(0.25)
+
+func death():
+	super()
+	self.velocity=Vector2.ZERO
+	anim.play("dead")
+	await anim.animation_finished
+	level._on_kill_zone_body_entered(self)

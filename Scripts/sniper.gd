@@ -44,7 +44,6 @@ func death():
 	death_sound.stream=load("res://Sounds/enemy_death.wav")
 	self.add_child(death_sound)
 	death_sound.play(0.08)
-	self.set_collision_layer_value(2,false)
 	anim.play("death")
 	await anim.animation_finished
 	self.queue_free()

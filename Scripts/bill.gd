@@ -117,12 +117,12 @@ func _physics_process(delta: float) -> void:
 						Global.Weapons.S: #Condition for Spread gun	
 							if player_type!=1:
 								var bull_dir=atan2(bull_vel.y,bull_vel.x)
-								var angle=PI/12 #Limiting spread to 30 deg
+								var angle=PI/8 #Limiting spread to 45 deg
 								var dirs=[Vector2(cos(bull_dir-angle),sin(bull_dir-angle)),Vector2(cos(bull_dir-angle/2),sin(bull_dir-angle/2)),bull_vel,Vector2(cos(bull_dir+angle/2),sin(bull_dir+angle/2)),Vector2(cos(bull_dir+angle),sin(bull_dir+angle))]
 								for n in 5:
 									launch_bullet("res://Scenes/bullet_3.tscn","res://Sounds/spread.mp3",350,dirs[n])
 							else:
-								var deviation=Vector2.RIGHT*0.2
+								var deviation=Vector2.RIGHT*0.15
 								var dirs=[bull_vel-2*deviation,bull_vel-deviation,bull_vel,bull_vel+deviation,bull_vel+2*deviation]
 								for n in 5:
 									launch_bullet("res://Scenes/bullet_3.tscn","res://Sounds/spread.mp3",100,dirs[n])

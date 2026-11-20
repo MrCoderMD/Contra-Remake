@@ -14,7 +14,6 @@ func _ready() -> void:
 	self.set_collision_layer_value(6,true)
 
 func death():
-	self.set_collision_layer_value(6,false)
 	anim.play("dead")
 	var blast=level.blast.instantiate()
 	blast.global_position=self.global_position

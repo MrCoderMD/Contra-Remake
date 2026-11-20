@@ -10,7 +10,6 @@ func _ready() -> void:
 	dir=(level.bill.global_position-self.global_position).normalized()
 	await get_tree().create_timer(0.2).timeout
 	$Sprite2D.region_rect=Rect2(215,137,31,31)
-	self.set_collision_layer_value(6,true)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

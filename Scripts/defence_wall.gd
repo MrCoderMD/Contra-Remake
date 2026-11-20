@@ -36,7 +36,7 @@ func death():
 	super()
 	$JumpPoint.set_collision_mask_value(4,true)
 	for i in 2:
-		if !self.get_node("Cannon"+ str(i+1)).is_dead:
+		if self.get_node("Cannon"+ str(i+1)).get_collision_layer_value(6):
 			self.get_node("Cannon"+ str(i+1)).call_deferred("death")
 	for i in 2:
 		for enemy in get_tree().current_scene.stage.get_node("Enemies").get_children():

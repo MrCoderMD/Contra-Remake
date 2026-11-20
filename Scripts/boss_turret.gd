@@ -28,7 +28,6 @@ func _on_shoot_timer_timeout() -> void:
 		
 func death():
 	$ShootTimer.stop()
-	self.set_collision_layer_value(6,false)
 	anim.play("dead")
 	var blast=level.blast.instantiate()
 	blast.global_position=self.global_position

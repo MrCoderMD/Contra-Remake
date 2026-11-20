@@ -11,7 +11,6 @@ func _process(delta: float) -> void:
 
 func death():
 	super()
-	self.set_collision_layer_value(6,false)
 	self.direction=Vector2.ZERO
 	$ReAim.stop()
 	$AnimatedSprite2D.play("blast")

@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://diyxr62qqoi5r" path="res://Scripts/stage_2.gd" id="1_eoyph"]
 [ext_resource type="Texture2D" uid="uid://ddwmsl6n2koqn" path="res://Images/NES - Contra - Stages - Stage 2 & 4.png" id="2_0kk3p"]
+[ext_resource type="Texture2D" uid="uid://bghyl2sha105f" path="res://Images/base_wall.png" id="2_m6j64"]
 [ext_resource type="AudioStream" uid="uid://1wgqb7o3766n" path="res://Sounds/3 - Bases I  II (Stages 2  4).mp3" id="3_eoyph"]
+[ext_resource type="Texture2D" uid="uid://cfiap85fbwd8j" path="res://Images/base_mine_slot.png" id="3_i2od2"]
 [ext_resource type="Texture2D" uid="uid://ciljms5xa6gr8" path="res://Images/electro.png" id="3_wxne6"]
 [ext_resource type="PackedScene" uid="uid://cxpyehovc1wl4" path="res://Scenes/bill.tscn" id="4_eoyph"]
 
@@ -51,6 +53,10 @@ size = Vector2(96, 4)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j7yc3"]
 size = Vector2(96, 4)
 
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_ujlcv"]
+a = Vector2(-96, 0)
+b = Vector2(96, 0)
+
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_eoyph"]
 b = Vector2(0, 152)
 
@@ -76,14 +82,16 @@ metadata/_custom_type_script = "uid://crwggfv3kfud"
 
 [node name="Wall" type="Sprite2D" parent="." unique_id=42703276]
 position = Vector2(160, 96)
-texture = ExtResource("2_0kk3p")
-region_enabled = true
+texture = ExtResource("2_m6j64")
 region_rect = Rect2(256, 144, 64, 48)
+
+[node name="BaseMineSlot" type="Sprite2D" parent="Wall" unique_id=1911798039]
+position = Vector2(0, 20)
+texture = ExtResource("3_i2od2")
 
 [node name="Enemies" type="Node2D" parent="." unique_id=622925449]
 
 [node name="BaseSpace" type="Sprite2D" parent="." unique_id=512941209]
-visible = false
 position = Vector2(160, 120)
 texture = ExtResource("2_0kk3p")
 region_enabled = true
@@ -138,6 +146,14 @@ position = Vector2(0, 19)
 shape = SubResource("RectangleShape2D_j7yc3")
 disabled = true
 
+[node name="EnemyBulletKillZone" type="Area2D" parent="CameraFollower" unique_id=1129603647]
+position = Vector2(160.5802, 177.02066)
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CameraFollower/EnemyBulletKillZone" unique_id=1957539649]
+shape = SubResource("SegmentShape2D_ujlcv")
+
 [node name="StaticBody2D" type="StaticBody2D" parent="CameraFollower" unique_id=639987264]
 position = Vector2(160, 120)
 collision_layer = 8
@@ -183,5 +199,10 @@ shape = SubResource("SegmentShape2D_m6j64")
 position = Vector2(160, 154.704)
 player_type = 1
 
+[node name="MineTimer" type="Timer" parent="." unique_id=1806490757]
+one_shot = true
+
 [connection signal="area_entered" from="CameraFollower/BulletKillZone" to="." method="_on_bullet_kill_zone_area_entered"]
+[connection signal="area_entered" from="CameraFollower/EnemyBulletKillZone" to="." method="_on_enemy_bullet_kill_zone_area_entered"]
 [connection signal="body_entered" from="CameraFollower/SoldierFloor/KillZone" to="." method="_on_kill_zone_body_entered"]
+[connection signal="timeout" from="MineTimer" to="." method="_on_mine_timer_timeout"]

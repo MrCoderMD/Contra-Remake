@@ -19,4 +19,3 @@ func death():
 	var blast=level.blast.instantiate()
 	self.add_child(blast)
 	$AnimatedSprite2D.play("dead")
-	self.set_collision_layer_value(6,false)
