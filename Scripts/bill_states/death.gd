@@ -6,6 +6,7 @@ func enter():
 	parent.get_node("BulletSound").stream=load("res://Sounds/death.mp3")
 	parent.get_node("BulletSound").play()
 	parent.velocity=Vector2(-50*int(!parent.player_type==parent.PlayerType.NORMAL),-72)
+	parent.upper.visible=true
 	parent.upper.play("death" if parent.player_type==parent.PlayerType.NORMAL else "death3d")
 	await parent.upper.animation_finished
 	Global.weapon=Global.Weapons.D

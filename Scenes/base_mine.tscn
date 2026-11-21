@@ -2,6 +2,24 @@
 
 [ext_resource type="Script" uid="uid://bf1yghfgnmkkv" path="res://Scripts/base_mine.gd" id="1_rf8bn"]
 [ext_resource type="Texture2D" uid="uid://cwpia4vmi5kgy" path="res://Images/base_mine.png" id="2_pw4v0"]
+[ext_resource type="Texture2D" uid="uid://ch5t7y8fjm0uv" path="res://Images/blast_11.png" id="2_qjg14"]
+[ext_resource type="AudioStream" uid="uid://dtpk38ehjkogl" path="res://Sounds/enemy-hit.mp3" id="4_b4lrl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xrfv7"]
+atlas = ExtResource("2_qjg14")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1npl1"]
+atlas = ExtResource("2_qjg14")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f606d"]
+atlas = ExtResource("2_qjg14")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uyayg"]
+atlas = ExtResource("2_qjg14")
+region = Rect2(96, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qjg14"]
 atlas = ExtResource("2_pw4v0")
@@ -21,6 +39,23 @@ region = Rect2(0, 21, 24, 7)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_wq0kw"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xrfv7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1npl1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f606d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uyayg")
+}],
+"loop": 0,
+"name": &"blast",
+"speed": 6.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_qjg14")
@@ -43,7 +78,8 @@ animations = [{
 size = Vector2(24, 7)
 
 [node name="BaseMine" type="Area2D" unique_id=1519954938]
-collision_layer = 16
+texture_filter = 1
+collision_layer = 4
 collision_mask = 0
 script = ExtResource("1_rf8bn")
 metadata/_custom_type_script = "uid://cqcxf6hn1aq66"
@@ -51,8 +87,9 @@ metadata/_custom_type_script = "uid://cqcxf6hn1aq66"
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1190698307]
 sprite_frames = SubResource("SpriteFrames_wq0kw")
 autoplay = "default"
-frame = 3
-frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=917470449]
 shape = SubResource("RectangleShape2D_wq0kw")
+
+[node name="DmdSnd" type="AudioStreamPlayer2D" parent="." unique_id=584213190]
+stream = ExtResource("4_b4lrl")

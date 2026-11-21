@@ -86,6 +86,7 @@ texture = ExtResource("2_m6j64")
 region_rect = Rect2(256, 144, 64, 48)
 
 [node name="BaseMineSlot" type="Sprite2D" parent="Wall" unique_id=1911798039]
+visible = false
 position = Vector2(0, 20)
 texture = ExtResource("3_i2od2")
 
@@ -98,19 +99,20 @@ region_enabled = true
 region_rect = Rect2(0, 0, 256, 224)
 
 [node name="Electro" type="AnimatedSprite2D" parent="BaseSpace" unique_id=1762994435]
+z_index = 1
 position = Vector2(0, 28)
 sprite_frames = SubResource("SpriteFrames_wq0kw")
 autoplay = "default"
 frame_progress = 0.35970366
 
 [node name="Electro2" type="AnimatedSprite2D" parent="BaseSpace" unique_id=1132388569]
+z_index = 1
 position = Vector2(0, 44)
 sprite_frames = SubResource("SpriteFrames_i2od2")
 autoplay = "default"
 frame_progress = 0.11163903
 
 [node name="ColorRect" type="ColorRect" parent="BaseSpace" unique_id=948812496]
-visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -147,7 +149,7 @@ shape = SubResource("RectangleShape2D_j7yc3")
 disabled = true
 
 [node name="EnemyBulletKillZone" type="Area2D" parent="CameraFollower" unique_id=1129603647]
-position = Vector2(160.5802, 177.02066)
+position = Vector2(160, 184)
 collision_layer = 0
 collision_mask = 4
 
@@ -196,7 +198,8 @@ position = Vector2(48, 0)
 shape = SubResource("SegmentShape2D_m6j64")
 
 [node name="Bill" parent="." unique_id=646882302 instance=ExtResource("4_eoyph")]
-position = Vector2(160, 154.704)
+z_index = 2
+position = Vector2(160, 154)
 player_type = 1
 
 [node name="MineTimer" type="Timer" parent="." unique_id=1806490757]
