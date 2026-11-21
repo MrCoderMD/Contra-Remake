@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://bfgb60ewwoltc"]
+
+[ext_resource type="Texture2D" uid="uid://car42yvxinpv2" path="res://Images/base_grenade.png" id="1_2b8lm"]
+[ext_resource type="Script" uid="uid://cka7q5ts6jv0o" path="res://Scripts/base_grenade.gd" id="2_yce3j"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fudo6"]
+atlas = ExtResource("1_2b8lm")
+region = Rect2(1, 9, 12, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xdwvf"]
+atlas = ExtResource("1_2b8lm")
+region = Rect2(13, 9, 12, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ra58c"]
+atlas = ExtResource("1_2b8lm")
+region = Rect2(25, 9, 12, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eiy00"]
+atlas = ExtResource("1_2b8lm")
+region = Rect2(37, 9, 12, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ficul"]
+atlas = ExtResource("1_2b8lm")
+region = Rect2(0, 0, 9, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mlb5m"]
+atlas = ExtResource("1_2b8lm")
+region = Rect2(9, 0, 9, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_buct7"]
+atlas = ExtResource("1_2b8lm")
+region = Rect2(18, 0, 9, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vnjqq"]
+atlas = ExtResource("1_2b8lm")
+region = Rect2(27, 0, 9, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8klag"]
+atlas = ExtResource("1_2b8lm")
+region = Rect2(36, 0, 9, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3ls2j"]
+atlas = ExtResource("1_2b8lm")
+region = Rect2(45, 0, 9, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_07hlg"]
+atlas = ExtResource("1_2b8lm")
+region = Rect2(54, 0, 9, 9)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wq0kw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fudo6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xdwvf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ra58c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eiy00")
+}],
+"loop": 1,
+"name": &"big",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ficul")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mlb5m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_buct7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vnjqq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8klag")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3ls2j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_07hlg")
+}],
+"loop": 1,
+"name": &"smol",
+"speed": 12.0
+}]
+
+[node name="BaseGrenade" type="AnimatedSprite2D" unique_id=1072499704]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_wq0kw")
+animation = &"smol"
+autoplay = "smol"
+script = ExtResource("2_yce3j")

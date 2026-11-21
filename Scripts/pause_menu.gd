@@ -6,8 +6,8 @@ func _ready() -> void:
 
 func _on_resume_pressed() -> void:
 	get_tree().paused=false
-	get_tree().current_scene.stage.set_sound()
-	get_tree().current_scene.stage.bill.set_sfx()
+	get_tree().current_scene.get_node("SubViewportContainer/SubViewport").get_child(0).set_sound()
+	get_tree().current_scene.get_node("SubViewportContainer/SubViewport").get_child(0).bill.set_sfx()
 	get_tree().current_scene.get_node("UI")._ready()
 	self.queue_free()
 

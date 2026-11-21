@@ -7,7 +7,7 @@
 radius = 14.0
 
 [node name="Boss2Projectile" type="Area2D" unique_id=1092449723]
-collision_layer = 20
+collision_layer = 52
 collision_mask = 0
 script = ExtResource("1_7kbvv")
 metadata/_custom_type_script = "uid://cqcxf6hn1aq66"

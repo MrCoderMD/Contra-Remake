@@ -32,8 +32,18 @@ func check_cores():
 		
 func finish_stage():
 	for turret in $Enemies.get_children():
-		if turret.get_collision_layer_value(6):
-			turret.death()
+		if turret is AreaEnemy or turret is SolidEnemy:
+			if turret.get_collision_layer_value(6):
+				turret.death()
+			elif turret.has_node("AnimatedSprite2D"):
+				if turret.anim.sprite_frames.has_animation("dead") and turret.anim.animation!="dead":
+					turret.death()
+					
+		else:
+			turret.queue_free()
+	$CameraFollower/BgMusic.stream=load("res://Sounds/explode.mp3")
+	$CameraFollower/BgMusic.play()
+	await $CameraFollower/BgMusic.finished
 	$CameraFollower/StaticBody2D.queue_free()
 	bill.direction.x=-1
 	$CameraFollower/BgMusic.stream=load("res://Sounds/area-clear.mp3")

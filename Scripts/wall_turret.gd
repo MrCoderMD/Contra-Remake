@@ -42,7 +42,6 @@ func death():
 	$Mount.visible=false
 	$DmgSnd.stream=load("res://Sounds/explode-2.mp3")
 	$DmgSnd.play()
-	self.set_collision_mask_value(2,false)
 	$DeathAnimation.play("default")
 	await $DeathAnimation.animation_finished
 	self.queue_free()

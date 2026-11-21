@@ -18,6 +18,8 @@ func _ready() -> void:
 	$Wall/BaseMineSlot.visible=(level==4)
 	if level==4:
 		$MineTimer.start(3.0)
+	if level>=4:
+		$BombTimer.start(1.0)
 	await get_tree().process_frame
 	for core in $Enemies.get_children():
 		if core.has_node("AnimatedSprite2D"):

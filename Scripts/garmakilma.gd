@@ -1,4 +1,5 @@
 extends AreaEnemy
+@onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 
 var can_move:=false
 var base_hp:=10
@@ -12,7 +13,9 @@ func _process(_delta: float) -> void:
 	position.x=160+sin(Time.get_ticks_msec()/300.0)*int(can_move)*43 #To move the boss from x 117 to 203
 
 func death():
+	super()
 	level.bill.has_control=false
+	level.bill.direction.x=0
 	self.set_collision_layer_value(6,false)
 	level.get_node("CameraFollower/BgMusic").stop()
 	$ShootTimer.stop()
@@ -23,9 +26,6 @@ func death():
 	var blast=level.blast.instantiate()
 	blast.global_position=self.global_position
 	level.add_child(blast)
-	$DmgSnd.stream=load("res://Sounds/explode.mp3")
-	$DmgSnd.play()
-	await $DmgSnd.finished
 	stage_clear.emit()
 	self.queue_free()
 

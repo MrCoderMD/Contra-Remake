@@ -27,6 +27,7 @@ func _on_shoot_timer_timeout() -> void:
 		$ShootTimer.start(2.0)
 		
 func death():
+	super()
 	$ShootTimer.stop()
 	anim.play("dead")
 	var blast=level.blast.instantiate()

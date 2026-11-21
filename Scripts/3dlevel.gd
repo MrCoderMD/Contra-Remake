@@ -2,11 +2,12 @@ extends Level
 class_name Pseudo3d
 
 var base_cleared:=false
-var level=4
+var level=1
 var action:int
 const mine_x:=8
 const Soldier=preload("res://Scenes/green_soldier.tscn")
 const Mine=preload("res://Scenes/base_mine.tscn")
+const Bomb=preload("res://Scenes/base_grenade.tscn")
 const wall_objs=[preload("res://Scenes/wall_core.tscn"),
 	preload("res://Scenes/wall_canon.tscn"),
 	preload("res://Scenes/wall_big_core.tscn")]
@@ -36,8 +37,9 @@ func check_cores():
 	self.cores-=1
 	if self.cores<=0:
 		for i in $Enemies.get_children():
-			if i.get_collision_layer_value(6):
-				i.death()
+			if i is AreaEnemy or i is SolidEnemy:
+				if i.get_collision_layer_value(6):
+					i.death()
 		$Wall.visible=false
 		$BaseSpace/Electro.visible=false
 		$BaseSpace/Electro2.visible=false
@@ -110,11 +112,19 @@ func _on_kill_zone_body_entered(body):
 		spawn_green_soldier()
 
 func _on_mine_timer_timeout():
-	for i in 5:
-		var mine=Mine.instantiate()
-		var x_pos=($Wall/BaseMineSlot.global_position.x-32)+mine_x+i*12
-		mine.global_position=Vector2(x_pos,$Wall/BaseMineSlot.global_position.y)
-		mine.z_index=1
-		$Enemies.add_child(mine)
 	if !self.base_cleared:
-		$MineTimer.start(3.0)
+		for i in 5:
+			var mine=Mine.instantiate()
+			var x_pos=($Wall/BaseMineSlot.global_position.x-32)+mine_x+i*12
+			mine.global_position=Vector2(x_pos,$Wall/BaseMineSlot.global_position.y)
+			mine.z_index=1
+			$Enemies.add_child(mine)
+			$MineTimer.start(3.0)
+
+func _on_bomb_timer_timeout():
+	if !self.base_cleared:
+		var bomb=Bomb.instantiate()
+		bomb.global_position=Vector2(0.375*bill.global_position.x+100,96)
+		bomb.z_index=1
+		$Enemies.add_child(bomb)
+		$BombTimer.start(5.0)
