@@ -11,6 +11,7 @@ func enter():
 	parent.collisionProne.disabled=false
 	if parent.player_type==1:
 		parent.base_y=112
+		$"../../HurtBox/CollisionProne".shape.height=16.0
 		parent.level.get_node("CameraFollower/BulletKillZone/CollisionShapeProne").disabled=false
 	parent.state=self
 

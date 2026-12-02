@@ -1,7 +1,7 @@
 extends AreaEnemy
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 
-var base_hp:=10
+var base_hp:=1
 var points:=5000
 
 signal core_destroyed

@@ -11,7 +11,7 @@ func _ready() -> void:
 	self.set_collision_layer_value(6,true)
 	$Timer.start(2.0)
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	self.set_collision_layer_value(6,self.global_position.y==level.bill.base_y)
 	
 func _on_timer_timeout() -> void:

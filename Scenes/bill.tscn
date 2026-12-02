@@ -14,7 +14,7 @@
 [ext_resource type="Script" uid="uid://lgx61atnk8es" path="res://Scripts/bill_states/death.gd" id="12_eq724"]
 [ext_resource type="Script" uid="uid://debfs8ob38srd" path="res://Scripts/pc_controls.gd" id="13_eq724"]
 [ext_resource type="Script" uid="uid://boj5r1cj6ijl1" path="res://Scripts/bill_states/shocked.gd" id="13_v5ma1"]
-[ext_resource type="Script" uid="uid://2j5dn3xw5li4" path="res://Scripts/bill_states/run_3d.gd" id="14_5yroq"]
+[ext_resource type="Script" uid="uid://l41gpi7gvkq0" path="res://Scripts/bill_states/run_3d.gd" id="14_5yroq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ipbxj"]
 atlas = ExtResource("1_338ui")
@@ -454,7 +454,7 @@ metadata/_custom_type_script = "uid://dj8e4asum2l7p"
 
 [node name="Upper" type="AnimatedSprite2D" parent="." unique_id=902894417]
 sprite_frames = SubResource("SpriteFrames_v5ma1")
-animation = &"death3d"
+animation = &"run_3d"
 autoplay = "jump"
 centered = false
 offset = Vector2(-32, -32)
@@ -540,7 +540,7 @@ script = ExtResource("13_eq724")
 
 [node name="HurtBox" type="Area2D" parent="." unique_id=1144244224]
 collision_layer = 0
-collision_mask = 16
+collision_mask = 0
 
 [node name="CollisionJump" type="CollisionShape2D" parent="HurtBox" unique_id=646117760]
 position = Vector2(0, -15)

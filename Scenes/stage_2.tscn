@@ -8,6 +8,38 @@
 [ext_resource type="Texture2D" uid="uid://ciljms5xa6gr8" path="res://Images/electro.png" id="3_wxne6"]
 [ext_resource type="PackedScene" uid="uid://cxpyehovc1wl4" path="res://Scenes/bill.tscn" id="4_eoyph"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eoyph"]
+size = Vector2(96, 4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wxne6"]
+size = Vector2(96, 4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j7yc3"]
+size = Vector2(96, 4)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_ujlcv"]
+a = Vector2(-96, 0)
+b = Vector2(96, 0)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_eoyph"]
+b = Vector2(0, 152)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_wxne6"]
+b = Vector2(192, 0)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_j7yc3"]
+b = Vector2(0, 152)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_wq0kw"]
+a = Vector2(-48, 0)
+b = Vector2(48, 0)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_j3oe0"]
+b = Vector2(0, -24)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_m6j64"]
+b = Vector2(0, -24)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_j7yc3"]
 atlas = ExtResource("3_wxne6")
 region = Rect2(0, 5, 144, 5)
@@ -44,38 +76,6 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_eoyph"]
-size = Vector2(96, 4)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_wxne6"]
-size = Vector2(96, 4)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_j7yc3"]
-size = Vector2(96, 4)
-
-[sub_resource type="SegmentShape2D" id="SegmentShape2D_ujlcv"]
-a = Vector2(-96, 0)
-b = Vector2(96, 0)
-
-[sub_resource type="SegmentShape2D" id="SegmentShape2D_eoyph"]
-b = Vector2(0, 152)
-
-[sub_resource type="SegmentShape2D" id="SegmentShape2D_wxne6"]
-b = Vector2(192, 0)
-
-[sub_resource type="SegmentShape2D" id="SegmentShape2D_j7yc3"]
-b = Vector2(0, 152)
-
-[sub_resource type="SegmentShape2D" id="SegmentShape2D_wq0kw"]
-a = Vector2(-48, 0)
-b = Vector2(48, 0)
-
-[sub_resource type="SegmentShape2D" id="SegmentShape2D_j3oe0"]
-b = Vector2(0, -24)
-
-[sub_resource type="SegmentShape2D" id="SegmentShape2D_m6j64"]
-b = Vector2(0, -24)
-
 [node name="Stage2" type="Node2D" unique_id=553043484]
 script = ExtResource("1_eoyph")
 metadata/_custom_type_script = "uid://crwggfv3kfud"
@@ -89,43 +89,6 @@ region_rect = Rect2(256, 144, 64, 48)
 visible = false
 position = Vector2(0, 20)
 texture = ExtResource("3_i2od2")
-
-[node name="Enemies" type="Node2D" parent="." unique_id=622925449]
-
-[node name="BaseSpace" type="Sprite2D" parent="." unique_id=512941209]
-position = Vector2(160, 120)
-texture = ExtResource("2_0kk3p")
-region_enabled = true
-region_rect = Rect2(0, 0, 256, 224)
-
-[node name="Electro" type="AnimatedSprite2D" parent="BaseSpace" unique_id=1762994435]
-z_index = 1
-position = Vector2(0, 28)
-sprite_frames = SubResource("SpriteFrames_wq0kw")
-autoplay = "default"
-frame_progress = 0.35970366
-
-[node name="Electro2" type="AnimatedSprite2D" parent="BaseSpace" unique_id=1132388569]
-z_index = 1
-position = Vector2(0, 44)
-sprite_frames = SubResource("SpriteFrames_i2od2")
-autoplay = "default"
-frame_progress = 0.11163903
-
-[node name="ColorRect" type="ColorRect" parent="BaseSpace" unique_id=948812496]
-visible = false
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -224.0
-offset_top = -192.0
-offset_right = -32.0
-offset_bottom = -32.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 1)
 
 [node name="CameraFollower" type="Node2D" parent="." unique_id=427835446]
 
@@ -197,6 +160,43 @@ shape = SubResource("SegmentShape2D_j3oe0")
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="CameraFollower/SoldierFloor/KillZone" unique_id=701844141]
 position = Vector2(48, 0)
 shape = SubResource("SegmentShape2D_m6j64")
+
+[node name="Enemies" type="Node2D" parent="." unique_id=622925449]
+
+[node name="BaseSpace" type="Sprite2D" parent="." unique_id=512941209]
+position = Vector2(160, 120)
+texture = ExtResource("2_0kk3p")
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 224)
+
+[node name="Electro" type="AnimatedSprite2D" parent="BaseSpace" unique_id=1762994435]
+z_index = 1
+position = Vector2(0, 28)
+sprite_frames = SubResource("SpriteFrames_wq0kw")
+autoplay = "default"
+frame_progress = 0.35970366
+
+[node name="Electro2" type="AnimatedSprite2D" parent="BaseSpace" unique_id=1132388569]
+z_index = 1
+position = Vector2(0, 44)
+sprite_frames = SubResource("SpriteFrames_i2od2")
+autoplay = "default"
+frame_progress = 0.11163903
+
+[node name="ColorRect" type="ColorRect" parent="BaseSpace" unique_id=948812496]
+z_index = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -224.0
+offset_top = -192.0
+offset_right = -32.0
+offset_bottom = -32.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
 
 [node name="Bill" parent="." unique_id=646882302 instance=ExtResource("4_eoyph")]
 z_index = 2

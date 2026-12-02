@@ -86,11 +86,16 @@ func _on_state_change_timeout() -> void:
 
 func _on_shoot_timer_timeout() -> void:
 	if self.hp>0 and !level.base_cleared:
-		var bullet=load("res://Scenes/bullet_5.tscn").instantiate()
-		bullet.global_position=self.global_position
+		var bullet
+		if !self.level.is_base1 and self.action==Action.USB:
+			bullet=self.level.Mine.instantiate()
+			bullet.global_position=self.global_position+Vector2(0,8)
+		else:
+			bullet=self.level.Bullet.instantiate()
+			bullet.global_position=self.global_position
+			bullet.dir=Vector2((0.7*self.global_position.x-112),level.bill.global_position.y-self.global_position.y)/100
 		bullet.z_index=1
 		level.get_node("Enemies").add_child(bullet)
-		bullet.dir=Vector2((0.7*self.global_position.x-112),level.bill.global_position.y-self.global_position.y)/100
 		#100 is the speed of the bullet shot by soldiers. It is divided so that it looks like the bullets are coming
 		#at the same speed. If you normalized the vector it will look like a spread shot giving feeling of a top-down
 		#view rather that a 3D view.

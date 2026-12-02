@@ -75,7 +75,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wq0kw"]
-size = Vector2(24, 7)
+size = Vector2(20, 7)
 
 [node name="BaseMine" type="Area2D" unique_id=1519954938]
 texture_filter = 1

@@ -1,7 +1,7 @@
 extends Pseudo3d
 
 var is_base1:=true
-var cores:=1
+var cores:=[1,1,1,1,1]
 
 const boss_area=preload("res://Scenes/stage_2_boss.tscn")
 const Levels:=5
@@ -25,10 +25,4 @@ func _ready() -> void:
 		if core.has_node("AnimatedSprite2D"):
 			core.anim.play("default")
 
-func _on_bullet_kill_zone_area_entered(area: Area2D) -> void:
-	area.queue_free()
-
-
-func _on_enemy_bullet_kill_zone_area_entered(area: Area2D) -> void:
-	area.queue_free()
 		

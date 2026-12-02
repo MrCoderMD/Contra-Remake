@@ -10,7 +10,10 @@
 shader = ExtResource("2_5d6fb")
 shader_parameter/pallete = ExtResource("3_qdrau")
 shader_parameter/target_color = Color(0, 0, 0.65882355, 1)
+shader_parameter/cover_color = Color(0.627451, 0.1882353, 0, 1)
 shader_parameter/swap_speed = 6.0
+shader_parameter/palette_size = 4.0
+shader_parameter/isbase2 = false
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5d6fb"]
 atlas = ExtResource("4_1wkwf")

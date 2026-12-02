@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://dn4acd5ps2le7"]
+
+[ext_resource type="Script" uid="uid://c1wtp3drxrdmx" path="res://Scripts/boss_4_projectile.gd" id="1_6bauh"]
+[ext_resource type="Texture2D" uid="uid://dgv7lwm2qijvs" path="res://Images/192883.png" id="2_8b0c1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_214gn"]
+atlas = ExtResource("2_8b0c1")
+region = Rect2(199, 197, 11, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l1ax3"]
+atlas = ExtResource("2_8b0c1")
+region = Rect2(211, 197, 11, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o0a37"]
+atlas = ExtResource("2_8b0c1")
+region = Rect2(223, 197, 11, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6shsm"]
+atlas = ExtResource("2_8b0c1")
+region = Rect2(238, 197, 12, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rna1e"]
+atlas = ExtResource("2_8b0c1")
+region = Rect2(251, 197, 12, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cvgch"]
+atlas = ExtResource("2_8b0c1")
+region = Rect2(264, 197, 12, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wq0kw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_214gn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l1ax3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o0a37")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6shsm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rna1e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cvgch")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 9.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wq0kw"]
+radius = 4.0
+
+[node name="Boss4Projectile" type="Area2D" unique_id=369034852]
+collision_layer = 52
+collision_mask = 0
+script = ExtResource("1_6bauh")
+metadata/_custom_type_script = "uid://cqcxf6hn1aq66"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=62245371]
+sprite_frames = SubResource("SpriteFrames_wq0kw")
+autoplay = "default"
+frame_progress = 0.20327164
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1184973914]
+shape = SubResource("CircleShape2D_wq0kw")

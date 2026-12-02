@@ -10,8 +10,10 @@
 shader = ExtResource("2_alqwn")
 shader_parameter/pallete = ExtResource("3_p6xnk")
 shader_parameter/target_color = Color(0, 0, 0.65882355, 1)
+shader_parameter/cover_color = Color(0.627451, 0.1882353, 0, 1)
 shader_parameter/swap_speed = 6.0
-shader_parameter/palette_size = 0.0
+shader_parameter/palette_size = 4.0
+shader_parameter/isbase2 = false
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5d6fb"]
 atlas = ExtResource("4_qyj00")
@@ -64,6 +66,15 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_8q8c7"]
 radius = 4.0
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_01sua"]
+shader = ExtResource("2_alqwn")
+shader_parameter/pallete = ExtResource("3_p6xnk")
+shader_parameter/target_color = Color(0, 0, 0, 1)
+shader_parameter/cover_color = Color(0, 0, 0, 1)
+shader_parameter/swap_speed = 0.0
+shader_parameter/palette_size = 0.0
+shader_parameter/isbase2 = false
+
 [node name="WallCanon" type="Area2D" unique_id=352628605]
 collision_layer = 0
 collision_mask = 0
@@ -73,13 +84,12 @@ metadata/_custom_type_script = "uid://diaana2gkiavb"
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=323879716]
 material = SubResource("ShaderMaterial_0mt65")
 sprite_frames = SubResource("SpriteFrames_6no7x")
-frame = 3
-frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1544452166]
 shape = SubResource("CircleShape2D_8q8c7")
 
 [node name="DmgSnd" type="AudioStreamPlayer2D" parent="." unique_id=1756804203]
+material = SubResource("ShaderMaterial_01sua")
 stream = ExtResource("5_xs4v8")
 
 [node name="Timer" type="Timer" parent="." unique_id=1516506228]

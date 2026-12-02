@@ -10,7 +10,10 @@
 shader = ExtResource("2_b8dou")
 shader_parameter/pallete = ExtResource("3_a0yqv")
 shader_parameter/target_color = Color(0, 0, 0.65882355, 1)
+shader_parameter/cover_color = Color(0, 0, 0, 1)
 shader_parameter/swap_speed = 6.0
+shader_parameter/palette_size = 0.0
+shader_parameter/isbase2 = false
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_a0yqv"]
 radius = 4.0
