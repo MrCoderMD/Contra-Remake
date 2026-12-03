@@ -1,6 +1,8 @@
 extends Level
 class_name Pseudo3DBoss
 
+var Bullet=preload("res://Scenes/bullet_6.tscn")
+
 func _ready() -> void:
 	var tween=get_tree().create_tween()
 	tween.tween_property($ColorRect,"modulate:a",0.0,0.5)

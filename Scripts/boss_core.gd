@@ -16,7 +16,4 @@ func _ready() -> void:
 func death():
 	super()
 	anim.play("dead")
-	var blast=level.blast.instantiate()
-	blast.global_position=self.global_position
-	level.add_child(blast)
 	core_destroyed.emit()

@@ -235,41 +235,6 @@ terrain_set_1/terrain_0/name = "BackBox"
 terrain_set_1/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
 sources/1 = SubResource("TileSetAtlasSource_dndvs")
 
-[sub_resource type="SegmentShape2D" id="SegmentShape2D_10hcw"]
-b = Vector2(0, 240)
-
-[sub_resource type="SegmentShape2D" id="SegmentShape2D_5jyje"]
-a = Vector2(-32, -32)
-b = Vector2(373, -32)
-
-[sub_resource type="SegmentShape2D" id="SegmentShape2D_4da5v"]
-a = Vector2(-32, 272)
-b = Vector2(373, 272)
-
-[sub_resource type="SegmentShape2D" id="SegmentShape2D_ev1q7"]
-a = Vector2(-16, -32)
-b = Vector2(-16, 272)
-
-[sub_resource type="SegmentShape2D" id="SegmentShape2D_dndvs"]
-a = Vector2(0, -32)
-b = Vector2(0, 272)
-
-[sub_resource type="SegmentShape2D" id="SegmentShape2D_y7ais"]
-a = Vector2(10, -32)
-b = Vector2(10, 272)
-
-[sub_resource type="SegmentShape2D" id="SegmentShape2D_2c278"]
-b = Vector2(0, 240)
-
-[sub_resource type="SegmentShape2D" id="SegmentShape2D_wq0kw"]
-b = Vector2(0, 240)
-
-[sub_resource type="SegmentShape2D" id="SegmentShape2D_2l46o"]
-b = Vector2(0, 240)
-
-[sub_resource type="SegmentShape2D" id="SegmentShape2D_03jpw"]
-b = Vector2(0, 57)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ujlcv"]
 size = Vector2(97, 8)
 
@@ -354,6 +319,41 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j3oe0"]
 size = Vector2(32, 32)
 
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_10hcw"]
+b = Vector2(0, 240)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_5jyje"]
+a = Vector2(-32, -32)
+b = Vector2(373, -32)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_4da5v"]
+a = Vector2(-32, 272)
+b = Vector2(373, 272)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_ev1q7"]
+a = Vector2(-16, -32)
+b = Vector2(-16, 272)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_dndvs"]
+a = Vector2(0, -32)
+b = Vector2(0, 272)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_y7ais"]
+a = Vector2(10, -32)
+b = Vector2(10, 272)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_2c278"]
+b = Vector2(0, 240)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_wq0kw"]
+b = Vector2(0, 240)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_2l46o"]
+b = Vector2(0, 240)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_03jpw"]
+b = Vector2(0, 57)
+
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_j3oe0"]
 b = Vector2(0, 240)
 
@@ -415,6 +415,93 @@ stationary = true
 
 [node name="BackpackSoldier" parent="Enemies" unique_id=167805896 instance=ExtResource("8_mk1iv")]
 position = Vector2(1415, 63)
+
+[node name="FinalGate" type="Area2D" parent="Enemies" unique_id=879730257]
+position = Vector2(3839.4102, -0.6237736)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("15_m0fvd")
+metadata/_custom_type_script = "uid://cqcxf6hn1aq66"
+
+[node name="Body" type="Sprite2D" parent="Enemies/FinalGate" unique_id=99423907]
+position = Vector2(-126.41016, 0.6237736)
+texture = ExtResource("16_m0fvd")
+centered = false
+region_enabled = true
+region_rect = Rect2(99, 0, 96, 168)
+
+[node name="Body2" type="Sprite2D" parent="Enemies/FinalGate" unique_id=1112257504]
+z_index = 2
+position = Vector2(-31.410156, 0.6237736)
+texture = ExtResource("16_m0fvd")
+centered = false
+region_enabled = true
+region_rect = Rect2(195, 0, 32, 224)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Enemies/FinalGate" unique_id=1225858860]
+position = Vector2(-48.410156, 168.62378)
+collision_layer = 3
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/FinalGate/StaticBody2D" unique_id=1754384144]
+position = Vector2(41.5, 4)
+shape = SubResource("RectangleShape2D_ujlcv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/FinalGate" unique_id=1173086451]
+position = Vector2(-48, 113)
+shape = SubResource("RectangleShape2D_wq0kw")
+
+[node name="Timer" type="Timer" parent="Enemies/FinalGate" unique_id=1673465379]
+wait_time = 2.0
+
+[node name="Soldiers" type="Node2D" parent="Enemies/FinalGate" unique_id=1687312971]
+
+[node name="Door" type="AnimatedSprite2D" parent="Enemies/FinalGate" unique_id=1452735233]
+visible = false
+position = Vector2(-46.410156, 148.62378)
+sprite_frames = SubResource("SpriteFrames_qlx1t")
+animation = &"open"
+
+[node name="DmgSnd" type="AudioStreamPlayer2D" parent="Enemies/FinalGate" unique_id=96059594]
+stream = ExtResource("18_64web")
+
+[node name="Destroi1" type="Area2D" parent="Enemies" unique_id=1697164800]
+position = Vector2(3672, 200)
+collision_layer = 0
+collision_mask = 32
+script = ExtResource("17_m0fvd")
+metadata/_custom_type_script = "uid://cqcxf6hn1aq66"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Enemies/Destroi1" unique_id=2047004319]
+sprite_frames = SubResource("SpriteFrames_wq0kw")
+animation = &"open"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/Destroi1" unique_id=487426584]
+shape = SubResource("RectangleShape2D_j3oe0")
+
+[node name="ShootTimer" type="Timer" parent="Enemies/Destroi1" unique_id=1045129847]
+
+[node name="DmgSnd" type="AudioStreamPlayer2D" parent="Enemies/Destroi1" unique_id=1780000618]
+stream = ExtResource("18_64web")
+
+[node name="Destroi2" type="Area2D" parent="Enemies" unique_id=1622081198]
+position = Vector2(3736, 200)
+collision_layer = 0
+collision_mask = 32
+script = ExtResource("17_m0fvd")
+metadata/_custom_type_script = "uid://cqcxf6hn1aq66"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Enemies/Destroi2" unique_id=1626526305]
+sprite_frames = SubResource("SpriteFrames_wq0kw")
+animation = &"open"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/Destroi2" unique_id=167607577]
+shape = SubResource("RectangleShape2D_j3oe0")
+
+[node name="ShootTimer" type="Timer" parent="Enemies/Destroi2" unique_id=238955732]
+
+[node name="DmgSnd" type="AudioStreamPlayer2D" parent="Enemies/Destroi2" unique_id=1813546771]
+stream = ExtResource("18_64web")
 
 [node name="CameraFollower" type="Node2D" parent="." unique_id=1525229969]
 position = Vector2(213, 120)
@@ -815,83 +902,6 @@ collision_mask = 8
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Stop" unique_id=233384363]
 shape = SubResource("SegmentShape2D_03jpw")
 
-[node name="FinalGate" type="Area2D" parent="." unique_id=879730257]
-position = Vector2(3839.4102, -0.6237736)
-collision_layer = 0
-collision_mask = 0
-script = ExtResource("15_m0fvd")
-metadata/_custom_type_script = "uid://cqcxf6hn1aq66"
-
-[node name="Body" type="Sprite2D" parent="FinalGate" unique_id=99423907]
-position = Vector2(-126.41016, 0.6237736)
-texture = ExtResource("16_m0fvd")
-centered = false
-region_enabled = true
-region_rect = Rect2(99, 0, 96, 168)
-
-[node name="Body2" type="Sprite2D" parent="FinalGate" unique_id=1112257504]
-z_index = 2
-position = Vector2(-31.410156, 0.6237736)
-texture = ExtResource("16_m0fvd")
-centered = false
-region_enabled = true
-region_rect = Rect2(195, 0, 32, 224)
-
-[node name="StaticBody2D" type="StaticBody2D" parent="FinalGate" unique_id=1225858860]
-position = Vector2(-48.410156, 168.62378)
-collision_layer = 3
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="FinalGate/StaticBody2D" unique_id=1754384144]
-position = Vector2(41.5, 4)
-shape = SubResource("RectangleShape2D_ujlcv")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="FinalGate" unique_id=1173086451]
-position = Vector2(-48, 113)
-shape = SubResource("RectangleShape2D_wq0kw")
-
-[node name="Timer" type="Timer" parent="FinalGate" unique_id=1673465379]
-wait_time = 2.0
-
-[node name="Soldiers" type="Node2D" parent="FinalGate" unique_id=1687312971]
-
-[node name="Door" type="AnimatedSprite2D" parent="FinalGate" unique_id=1452735233]
-visible = false
-position = Vector2(-46.410156, 148.62378)
-sprite_frames = SubResource("SpriteFrames_qlx1t")
-animation = &"open"
-
-[node name="Destroi" type="Area2D" parent="FinalGate" unique_id=1697164800]
-position = Vector2(-167.41016, 200.62378)
-script = ExtResource("17_m0fvd")
-metadata/_custom_type_script = "uid://cqcxf6hn1aq66"
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="FinalGate/Destroi" unique_id=2047004319]
-sprite_frames = SubResource("SpriteFrames_wq0kw")
-animation = &"open"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="FinalGate/Destroi" unique_id=487426584]
-shape = SubResource("RectangleShape2D_j3oe0")
-
-[node name="ShootTimer" type="Timer" parent="FinalGate/Destroi" unique_id=1045129847]
-
-[node name="Destroi2" type="Area2D" parent="FinalGate" unique_id=1622081198]
-position = Vector2(-103.41016, 200.62378)
-script = ExtResource("17_m0fvd")
-metadata/_custom_type_script = "uid://cqcxf6hn1aq66"
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="FinalGate/Destroi2" unique_id=1626526305]
-sprite_frames = SubResource("SpriteFrames_wq0kw")
-animation = &"open"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="FinalGate/Destroi2" unique_id=167607577]
-shape = SubResource("RectangleShape2D_j3oe0")
-
-[node name="ShootTimer" type="Timer" parent="FinalGate/Destroi2" unique_id=238955732]
-
-[node name="DmgSnd" type="AudioStreamPlayer2D" parent="FinalGate" unique_id=96059594]
-stream = ExtResource("18_64web")
-
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=315135469]
 position = Vector2(3752, 0)
 collision_layer = 8
@@ -903,6 +913,9 @@ shape = SubResource("SegmentShape2D_j3oe0")
 [node name="Bill" parent="." unique_id=248395669 instance=ExtResource("5_2c278")]
 position = Vector2(1239, 57)
 
+[connection signal="timeout" from="Enemies/FinalGate/Timer" to="Enemies/FinalGate" method="_on_timer_timeout"]
+[connection signal="timeout" from="Enemies/Destroi1/ShootTimer" to="Enemies/Destroi1" method="_on_shoot_timer_timeout"]
+[connection signal="timeout" from="Enemies/Destroi2/ShootTimer" to="Enemies/Destroi2" method="_on_shoot_timer_timeout"]
 [connection signal="area_entered" from="CameraFollower/KillZone" to="." method="_on_kill_zone_area_entered"]
 [connection signal="area_entered" from="CameraFollower/FrontKillZone" to="." method="_on_front_kill_zone_area_entered"]
 [connection signal="body_entered" from="CapsuleTriggers/CapsuleTrigger1" to="." method="_on_capsule_trigger_1_body_entered"]
@@ -919,6 +932,3 @@ position = Vector2(1239, 57)
 [connection signal="body_entered" from="Claws/ClawTrigger9" to="." method="_on_claw_trigger_9_body_entered"]
 [connection signal="body_entered" from="BossTrigger" to="." method="_on_boss_trigger_body_entered"]
 [connection signal="body_entered" from="Stop" to="." method="_on_stop_body_entered"]
-[connection signal="timeout" from="FinalGate/Timer" to="FinalGate" method="_on_timer_timeout"]
-[connection signal="timeout" from="FinalGate/Destroi/ShootTimer" to="FinalGate/Destroi" method="_on_shoot_timer_timeout"]
-[connection signal="timeout" from="FinalGate/Destroi2/ShootTimer" to="FinalGate/Destroi2" method="_on_shoot_timer_timeout"]

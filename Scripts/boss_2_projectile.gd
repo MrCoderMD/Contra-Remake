@@ -17,8 +17,5 @@ func _process(delta: float) -> void:
 
 
 func death():
-	self.set_collision_layer_value(6,false)
-	var blast=level.blast.instantiate()
-	blast.global_position=self.global_position
-	level.add_child(blast)
+	super()
 	self.queue_free()

@@ -1,5 +1,7 @@
 extends Pseudo3DBoss
 
+const Bullet5=preload("res://Scenes/bullet_5.tscn")
+
 var bosses:=2
 var cores:=3
 

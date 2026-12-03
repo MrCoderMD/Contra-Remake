@@ -29,9 +29,6 @@ func _on_hitbox_body_entered(body: Node2D) -> void:
 
 func death():
 	super()
-	var blast=level.blast.instantiate()
-	blast.global_position=self.global_position
-	level.add_child(blast)
 	self.queue_free()
 
 

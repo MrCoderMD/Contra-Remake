@@ -18,7 +18,14 @@ func damage():
 		death()
 		
 func death():
-	self.set_collision_layer_value(6,false)
 	Global.score+=self.points
 	if Global.score>Global.hiscore:
 		Global.hiscore=Global.score
+	self.set_collision_layer_value(6,false)
+	if self.has_node("AnimatedSprite2D"):
+		self.anim.play("blast")
+		await self.anim.animation_finished
+	else:
+		var blast=level.blast.instantiate()
+		blast.global_position=self.global_position
+		level.add_child(blast)

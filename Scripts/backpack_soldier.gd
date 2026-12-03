@@ -49,11 +49,9 @@ func _physics_process(delta: float) -> void:
 	state.process_frame(delta)
 
 func death():
-	super()
 	self.velocity=Vector2.ZERO
 	self.direction=0
-	anim.play("blast")
-	await anim.animation_finished
+	super()
 	self.queue_free()
 
 

@@ -14,8 +14,5 @@ func _process(delta: float) -> void:
 	#player when its reaching its legs.
 	
 func death():
-	super()
 	dir=Vector2.ZERO
-	$AnimatedSprite2D.play("blast")
-	await $AnimatedSprite2D.animation_finished
-	self.queue_free()
+	super()

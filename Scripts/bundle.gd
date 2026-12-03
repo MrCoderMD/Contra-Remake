@@ -10,11 +10,9 @@ func _process(delta: float) -> void:
 	self.global_position+=direction*SPEED*delta
 
 func death():
-	super()
 	self.direction=Vector2.ZERO
 	$ReAim.stop()
-	$AnimatedSprite2D.play("blast")
-	await $AnimatedSprite2D.animation_finished
+	super()
 	self.queue_free()
 
 func _on_re_aim_timeout() -> void:

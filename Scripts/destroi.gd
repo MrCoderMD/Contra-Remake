@@ -3,7 +3,6 @@ extends AreaEnemy
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 
 var base_hp:=8
-var is_dead:=false
 var points:=5000
 
 func _on_shoot_timer_timeout() -> void:
@@ -24,8 +23,4 @@ func death():
 	for i in self.get_children():
 		if i is Area2D:
 			i.queue_free()
-	is_dead=true
-	var blast=level.blast.instantiate()
-	blast.global_position=self.global_position
-	self.add_child(blast)
 	anim.play("dead")

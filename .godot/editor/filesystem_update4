@@ -1,4 +1,4 @@
-res://Scenes/main_game.tscn
+res://Scenes/rangel.tscn
 res://wall_core_shader.gdshader
 res://Scripts/stage_1.gdshader
 res://Scripts/blur_shader.gdshader
@@ -6,5 +6,7 @@ res://Scripts/main_game.gdshader
 res://stage_6.tres
 res://Scripts/stage_6.gdshader
 res://Scripts/gordea.gdshader
-res://Scripts/boss_4_projectile.gd
-res://Scenes/stage_4_boss.tscn
+res://Scripts/boss_turret.gd
+res://Scripts/pseudo3d_boss.gd
+res://Scripts/rangel.gd
+res://Scripts/stage_4_boss.gd

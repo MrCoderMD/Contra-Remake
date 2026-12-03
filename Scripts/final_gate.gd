@@ -1,8 +1,6 @@
 extends AreaEnemy
 @onready var door: AnimatedSprite2D = $Door
 @onready var timer: Timer = $Timer
-@onready var destroi: AreaEnemy = $Destroi
-@onready var destroi_2: AreaEnemy = $Destroi2
 
 var base_hp:=1
 var points:=15000
@@ -33,15 +31,14 @@ func _on_timer_timeout() -> void:
 
 func death():
 	super()
-	set_collision_layer_value(6,false)
 	get_parent().get_node("CameraFollower/BgMusic").stop()
 	level.bill.has_control=false
 	$Timer.stop()
 	$Soldiers.queue_free()
-	if !destroi.is_dead:
-		destroi.death()
-	if !destroi_2.is_dead:
-		destroi_2.death()
+	for i in 2:
+		var destroi=level.get_node("Enemies").get_node("Destroi"+str(i+1))
+		if !destroi.get_collision_layer_value(6):
+			destroi.death()
 	$Door.play("dead")
 	$Door.visible=true
 	$Door.position=Vector2(-48,133)
