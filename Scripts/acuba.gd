@@ -31,10 +31,5 @@ func _on_timer_timeout() -> void:
 	$HideTimer.start(2.5 if is_hidden else 1.5)
 
 func death():
-	super()
-	$DmgSnd.stream=load("res://Sounds/enemy_death.wav")
-	$DmgSnd.play()
-	var blast=level.blast.instantiate()
-	blast.global_position=self.global_position
-	blast.play("red_2")
+	await super()
 	self.queue_free()

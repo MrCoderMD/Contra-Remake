@@ -1,4 +1,5 @@
 extends AreaEnemy
+@onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 
 var base_hp:=1
 var velocity:Vector2
@@ -25,6 +26,7 @@ func _process(delta: float) -> void:
 			var dy=self.curve_strength*pow(self.global_position.x-self.vertex.x,2)+self.vertex.y-self.global_position.y
 			self.velocity=Vector2(-dx,dy).normalized()*SPEED
 func death():
-	super()
 	self.set_collision_layer_value(5,false)
+	self.velocity=Vector2.ZERO
+	await super()
 	self.queue_free()

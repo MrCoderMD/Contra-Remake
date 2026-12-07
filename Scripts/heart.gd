@@ -17,7 +17,7 @@ func damage():
 	$AnimatedSprite2D.modulate=Color(1,1,1)
 
 func death():
-	super()
+	await super()
 	get_parent().get_node("CameraFollower/BgMusic").stop()
 	$DmgSnd.stream=load("res://Sounds/explode.mp3")
 	$DmgSnd.play()

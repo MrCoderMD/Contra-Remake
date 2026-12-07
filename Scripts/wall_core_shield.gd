@@ -11,6 +11,7 @@ func damage():
 		anim.region_rect=Rect2(18,0,16,16)
 		
 func death():
+	await super()
 	var core=level.wall_objs[0].instantiate()
 	core.global_position=self.global_position
 	core.is_external=true

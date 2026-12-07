@@ -23,9 +23,6 @@ func _on_shoot_timer_timeout() -> void:
 			self.get_parent().add_child(bubble)
 			
 func death():
-	super()
-	var blast=level.blast.instantiate()
-	blast.global_position=self.global_position
-	level.add_child(blast)
+	await super()
 	Death.emit()
 	self.queue_free()

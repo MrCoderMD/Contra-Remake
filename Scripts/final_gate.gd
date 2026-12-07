@@ -30,7 +30,7 @@ func _on_timer_timeout() -> void:
 	timer.start(5.0)
 
 func death():
-	super()
+	await super()
 	get_parent().get_node("CameraFollower/BgMusic").stop()
 	level.bill.has_control=false
 	$Timer.stop()

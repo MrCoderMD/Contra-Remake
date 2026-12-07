@@ -9,10 +9,6 @@
 [ext_resource type="Script" uid="uid://bskjfauvr7jfw" path="res://Scripts/stand.gd" id="6_jr07q"]
 [ext_resource type="AudioStream" uid="uid://dsnnlamlymtor" path="res://Sounds/enemy-hit2.wav" id="8_hmn4v"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_s11yb"]
-atlas = ExtResource("2_67x1u")
-region = Rect2(454, 17, 24, 32)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_nj4t3"]
 atlas = ExtResource("3_jr07q")
 region = Rect2(0, 0, 32, 32)
@@ -24,6 +20,10 @@ region = Rect2(32, 0, 32, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_0efve"]
 atlas = ExtResource("3_jr07q")
 region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s11yb"]
+atlas = ExtResource("2_67x1u")
+region = Rect2(454, 17, 24, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jr07q"]
 atlas = ExtResource("2_67x1u")
@@ -53,14 +53,6 @@ region = Rect2(479, 17, 18, 32)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_s11yb")
-}],
-"loop": 0,
-"name": &"crouch",
-"speed": 0.0
-}, {
-"frames": [{
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_nj4t3")
 }, {
 "duration": 1.0,
@@ -70,8 +62,16 @@ animations = [{
 "texture": SubResource("AtlasTexture_0efve")
 }],
 "loop": 0,
-"name": &"death",
+"name": &"blast",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s11yb")
+}],
+"loop": 0,
+"name": &"crouch",
+"speed": 0.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -128,7 +128,7 @@ script = ExtResource("1_xrpvi")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=738180494]
 sprite_frames = SubResource("SpriteFrames_mxqnp")
-animation = &"hidden"
+animation = &"blast"
 autoplay = "hidden"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1902219092]

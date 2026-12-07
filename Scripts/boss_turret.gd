@@ -27,5 +27,5 @@ func _on_shoot_timer_timeout() -> void:
 		
 func death():
 	$ShootTimer.stop()
-	super()
+	await super()
 	anim.play("dead")

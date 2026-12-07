@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dqwv8s6bbgn3j" path="res://Scripts/bullet_5.gd" id="1_caeq2"]
 [ext_resource type="Texture2D" uid="uid://cjxso53hswqc0" path="res://Images/Boss3projectile.png" id="2_eqvmg"]
+[ext_resource type="AudioStream" uid="uid://dtpk38ehjkogl" path="res://Sounds/enemy-hit.mp3" id="3_eqvmg"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_e22uk"]
 radius = 8.0
@@ -16,3 +17,6 @@ texture = ExtResource("2_eqvmg")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1201616421]
 shape = SubResource("CircleShape2D_e22uk")
+
+[node name="DmgSnd" type="AudioStreamPlayer2D" parent="." unique_id=183820348]
+stream = ExtResource("3_eqvmg")

@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://6eracvgi10y0" path="res://Images/blast_21.png" id="2_nxbgl"]
 [ext_resource type="Texture2D" uid="uid://dgv7lwm2qijvs" path="res://Images/192883.png" id="2_qu26k"]
 [ext_resource type="Texture2D" uid="uid://dkp2lb84bib5t" path="res://Images/spider.png" id="3_nxbgl"]
+[ext_resource type="AudioStream" uid="uid://dtpk38ehjkogl" path="res://Sounds/enemy-hit.mp3" id="5_nxbgl"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wq0kw"]
 radius = 16.0
@@ -97,3 +98,6 @@ collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1675990335]
 shape = SubResource("RectangleShape2D_ujlcv")
+
+[node name="DmgSnd" type="AudioStreamPlayer2D" parent="." unique_id=1170597589]
+stream = ExtResource("5_nxbgl")

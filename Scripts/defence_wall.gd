@@ -33,7 +33,7 @@ func damage():
 		death()
 		
 func death():
-	super()
+	await super()
 	$JumpPoint.set_collision_mask_value(4,true)
 	for i in 2:
 		if self.get_node("Cannon"+ str(i+1)).get_collision_layer_value(6):

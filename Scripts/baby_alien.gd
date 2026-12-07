@@ -20,7 +20,7 @@ func _on_timer_timeout() -> void:
 		$Timer.start(aliens)
 
 func death():
-	super()
+	await super()
 	$AnimatedSprite2D.stop()
 	$Timer.stop()
 	for i in randi_range(5,8):

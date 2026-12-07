@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://lq7sh4j0h01s" path="res://Scripts/ufo.gd" id="1_3ue4y"]
 [ext_resource type="Texture2D" uid="uid://dgv7lwm2qijvs" path="res://Images/192883.png" id="2_ppr3x"]
+[ext_resource type="AudioStream" uid="uid://dtpk38ehjkogl" path="res://Sounds/enemy-hit.mp3" id="3_ppr3x"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_l1ch6"]
 atlas = ExtResource("2_ppr3x")
@@ -57,3 +58,6 @@ collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=318657070]
 shape = SubResource("RectangleShape2D_j3oe0")
+
+[node name="DmgSnd" type="AudioStreamPlayer2D" parent="." unique_id=679978454]
+stream = ExtResource("3_ppr3x")

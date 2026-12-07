@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b1exnwp7qejt8" path="res://Scripts/cotton_ball.gd" id="1_cgteu"]
 [ext_resource type="Texture2D" uid="uid://cmkw8pljdixmm" path="res://Images/cotton_ball.png" id="2_an2i4"]
 [ext_resource type="Texture2D" uid="uid://d38tvgqbo6fq5" path="res://Images/blast_22.png" id="2_s041e"]
+[ext_resource type="AudioStream" uid="uid://dtpk38ehjkogl" path="res://Sounds/enemy-hit.mp3" id="4_s041e"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cufg4"]
 atlas = ExtResource("2_s041e")
@@ -79,5 +80,8 @@ shape = SubResource("CircleShape2D_wq0kw")
 [node name="HomingTimer" type="Timer" parent="." unique_id=43804286]
 one_shot = true
 autostart = true
+
+[node name="DmgSnd" type="AudioStreamPlayer2D" parent="." unique_id=475293260]
+stream = ExtResource("4_s041e")
 
 [connection signal="timeout" from="HomingTimer" to="." method="_on_homing_timer_timeout"]

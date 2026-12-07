@@ -27,11 +27,5 @@ func _on_change_state_timeout() -> void:
 		
 func death():
 	$ChangeState.stop()
-	var death_sound=AudioStreamPlayer2D.new()
-	death_sound.stream=load("res://Sounds/enemy_death.wav")
-	self.add_child(death_sound)
-	death_sound.play(0.08)
-	self.set_collision_layer_value(2,false)
-	anim.play("death")
-	await anim.animation_finished
+	await super()
 	self.queue_free()

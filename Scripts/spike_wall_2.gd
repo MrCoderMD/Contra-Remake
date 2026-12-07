@@ -9,6 +9,7 @@ func _on_trigger_body_entered(body: Node2D) -> void:
 		await $AnimationPlayer.animation_finished
 
 func death():
+	await super()
 	$AnimationPlayer.play("blast")
 	for i in 2:
 		var blast=level.blast.instantiate()

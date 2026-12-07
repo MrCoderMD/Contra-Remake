@@ -28,7 +28,7 @@ func _on_hitbox_body_entered(body: Node2D) -> void:
 		self.direction*=-1
 
 func death():
-	super()
+	await super()
 	self.queue_free()
 
 

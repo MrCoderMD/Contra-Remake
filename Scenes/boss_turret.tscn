@@ -10,8 +10,10 @@
 shader = ExtResource("2_qan5j")
 shader_parameter/pallete = ExtResource("3_wis6k")
 shader_parameter/target_color = Color(0.72156864, 0.10980392, 0.047058824, 1)
+shader_parameter/cover_color = Color(0, 0, 0, 1)
 shader_parameter/swap_speed = 4.0
 shader_parameter/palette_size = 3.0
+shader_parameter/isbase2 = false
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qan5j"]
 atlas = ExtResource("2_hjobx")
@@ -43,9 +45,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_wis6k")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"dead",
-"speed": 5.0
+"speed": 0.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -72,7 +74,7 @@ metadata/_custom_type_script = "uid://cqcxf6hn1aq66"
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1278613189]
 material = SubResource("ShaderMaterial_f5fuw")
 sprite_frames = SubResource("SpriteFrames_wq0kw")
-animation = &"closed"
+animation = &"dead"
 autoplay = "closed"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1871753139]

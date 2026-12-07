@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://2awesxkae61l" path="res://Scripts/rangel.gd" id="1_a0vsd"]
 [ext_resource type="Texture2D" uid="uid://6eracvgi10y0" path="res://Images/blast_21.png" id="2_4g7l4"]
 [ext_resource type="Texture2D" uid="uid://dgv7lwm2qijvs" path="res://Images/192883.png" id="2_ayp7v"]
+[ext_resource type="AudioStream" uid="uid://dtpk38ehjkogl" path="res://Sounds/enemy-hit.mp3" id="4_4g7l4"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3wo70"]
 atlas = ExtResource("2_4g7l4")
@@ -50,7 +51,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"blast",
-"speed": 5.0
+"speed": 6.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -89,7 +90,7 @@ metadata/_custom_type_script = "uid://dicaf2p0ylgxv"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1671935540]
 sprite_frames = SubResource("SpriteFrames_wq0kw")
-animation = &"run"
+animation = &"blast"
 autoplay = "run"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1400744638]
@@ -99,5 +100,8 @@ shape = SubResource("RectangleShape2D_wq0kw")
 position = Vector2(0, 7)
 
 [node name="ShootTimer" type="Timer" parent="." unique_id=391855146]
+
+[node name="DmgSnd" type="AudioStreamPlayer2D" parent="." unique_id=2056383363]
+stream = ExtResource("4_4g7l4")
 
 [connection signal="timeout" from="ShootTimer" to="." method="_on_shoot_timer_timeout"]

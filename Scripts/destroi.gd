@@ -18,7 +18,7 @@ func _on_shoot_timer_timeout() -> void:
 	
 		
 func death():
-	super()
+	await super()
 	$ShootTimer.stop()
 	for i in self.get_children():
 		if i is Area2D:

@@ -15,4 +15,4 @@ func _process(delta: float) -> void:
 	
 func death():
 	dir=Vector2.ZERO
-	super()
+	await super()

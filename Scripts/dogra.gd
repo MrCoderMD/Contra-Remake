@@ -62,7 +62,7 @@ func damage():
 		$Body.modulate=Color(0.462,0.031,0.014,1.0)
 		
 func death():
-	super()
+	await super()
 	$AimInterval.stop()
 	$DmgSnd.stream=load("res://Sounds/explode-2.mp3")
 	$DmgSnd.play()

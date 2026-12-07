@@ -1,12 +1,12 @@
 Timer
-SolidEnemy
-Marker2D
+Sprite2D
 CollisionShape2D
 AnimatedSprite2D
+SolidEnemy
+Marker2D
 AreaEnemy
 AnimationPlayer
 Pseudo3DBoss
-Sprite2D
 Pseudo3d
 Area2D
 AudioStreamPlayer2D

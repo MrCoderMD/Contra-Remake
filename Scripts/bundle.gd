@@ -12,7 +12,7 @@ func _process(delta: float) -> void:
 func death():
 	self.direction=Vector2.ZERO
 	$ReAim.stop()
-	super()
+	await super()
 	self.queue_free()
 
 func _on_re_aim_timeout() -> void:

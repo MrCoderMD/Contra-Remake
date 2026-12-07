@@ -3,7 +3,6 @@ extends AreaEnemy
 @export var left_side:bool
 @onready var joint:=$Boss3Joint/Boss3Joint2/Boss3Joint3/Boss3Joint4/Boss3End
 @onready var bill=get_tree().current_scene.stage.get_node("Bill")
-var alive:=true
 var base_hp:=16
 var points:=2000
 # Called when the node enters the scene tree for the first time.
@@ -13,16 +12,16 @@ func initialize() -> void:
 	while joint!=$Boss3Joint:
 		tween.tween_property(joint,"position",11.312*Vector2(-1 if left_side else 1,-1),0.325).as_relative()
 		joint=joint.get_parent()
-	if alive:
+	if self.hp>0:
 		jiggle(tween)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	if alive:
+	if self.hp>0:
 		$CollisionShape2D.position=$Boss3Joint/Boss3Joint2/Boss3Joint3/Boss3Joint4/Boss3End.position
 
 func jiggle(tween):
-	if alive:
+	if self.hp>0:
 		arm_rotate(tween,1)
 		tween.tween_property($Boss3Joint,"rotation_degrees",(-1 if left_side else 1)*90,0.65).as_relative()
 		arm_rotate(tween,-1)
@@ -34,7 +33,7 @@ func jiggle(tween):
 		arm_spin(tween)
 
 func arm_spin(tween):
-	if alive:
+	if self.hp>0:
 		tween.tween_property($Boss3Joint,"rotation_degrees",540 if left_side else -540,1.125).as_relative()
 		var cur=$Boss3Joint/Boss3Joint2
 		while cur:
@@ -53,7 +52,7 @@ func arm_spin(tween):
 		aim()	
 		
 func arm_rotate(tween:Tween,dir:int):
-	if alive:
+	if self.hp>0:
 		tween.tween_property($Boss3Joint,"rotation_degrees",(-dir if left_side else dir)*90,0.325).as_relative()
 		tween.parallel()
 		tween.tween_property($Boss3Joint/Boss3Joint2 ,"rotation_degrees",(dir if left_side else -dir)*22.5,0.325)
@@ -63,7 +62,7 @@ func arm_rotate(tween:Tween,dir:int):
 		tween.tween_property($Boss3Joint/Boss3Joint2/Boss3Joint3/Boss3Joint4,"rotation_degrees",(dir if left_side else -dir)*22.5,0.325)
 
 func aim():
-	if alive:
+	if self.hp>0:
 		var dir=(bill.global_position-self.global_position).normalized()
 		var angle=atan2(dir.y,dir.x) #calculating the angle b/w bill and arm
 		var cur=$Boss3Joint/Boss3Joint2
@@ -86,8 +85,7 @@ func aim():
 		jiggle(tween)
 	
 func death():
-	alive=false
-	self.set_collision_layer_value(6,false)
+	await super()
 	joint=$Boss3Joint/Boss3Joint2/Boss3Joint3/Boss3Joint4/Boss3End
 	while joint!=$Boss3Joint:
 		joint.play("blast")

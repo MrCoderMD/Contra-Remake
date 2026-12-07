@@ -83,10 +83,8 @@ func damage():
 	super()
 
 func death():
-	super()
+	await super()
 	set_collision_layer_value(5,false)
-	set_collision_layer_value(6,false)
-	direction=0
 	set_physics_process(false)
 	get_parent().get_node("Enemies").queue_free()
 	get_parent().get_node("CameraFollower/BgMusic").stop()

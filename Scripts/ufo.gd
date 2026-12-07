@@ -20,8 +20,6 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func death():
-	var blast=level.blast.instantiate()
-	blast.global_position=self.global_position
-	level.call_deferred("add_child",blast)
+	await super()
 	self.queue_free()
 	

@@ -37,8 +37,5 @@ func handle_run_state():
 			
 func death():
 	self.set_collision_layer_value(5,false)
-	self.velocity=Vector2.ZERO
-	self.set_physics_process(false)
-	anim.play("blast")
-	await anim.animation_finished
+	await super()
 	self.queue_free()

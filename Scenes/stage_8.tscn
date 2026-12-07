@@ -118,6 +118,12 @@ b = Vector2(10, 272)
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_jkw6w"]
 b = Vector2(0, 240)
 
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_qhw5u"]
+b = Vector2(0, 240)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_caq2v"]
+b = Vector2(0, 57)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wq0kw"]
 size = Vector2(48, 80)
 
@@ -139,9 +145,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_pburm")
 }],
-"loop": 1,
-"name": &"dead",
-"speed": 5.0
+"loop": 0,
+"name": &"blast",
+"speed": 0.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -161,11 +167,12 @@ radius = 32.01562
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_wq0kw"]
 b = Vector2(0, 240)
 
-[sub_resource type="SegmentShape2D" id="SegmentShape2D_qhw5u"]
-b = Vector2(0, 240)
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_ilalf"]
+scenes/1/scene = ExtResource("5_jkw6w")
 
-[sub_resource type="SegmentShape2D" id="SegmentShape2D_caq2v"]
-b = Vector2(0, 57)
+[sub_resource type="TileSet" id="TileSet_j3oe0"]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetScenesCollectionSource_ilalf")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_at8sm"]
 atlas = ExtResource("11_qhw5u")
@@ -259,13 +266,6 @@ radius = 9.0
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_ujlcv"]
 b = Vector2(0, 160)
 
-[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_ilalf"]
-scenes/1/scene = ExtResource("5_jkw6w")
-
-[sub_resource type="TileSet" id="TileSet_j3oe0"]
-tile_size = Vector2i(32, 32)
-sources/0 = SubResource("TileSetScenesCollectionSource_ilalf")
-
 [node name="Stage8" type="Node2D" unique_id=1638307521]
 texture_filter = 1
 script = ExtResource("1_avlqc")
@@ -349,54 +349,6 @@ collision_mask = 8
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CapsuleTrigger" unique_id=1205315369]
 shape = SubResource("SegmentShape2D_jkw6w")
 
-[node name="BabyAlien" type="Area2D" parent="." unique_id=2096074362]
-position = Vector2(768, 0)
-collision_layer = 0
-collision_mask = 0
-script = ExtResource("7_caq2v")
-metadata/_custom_type_script = "uid://cqcxf6hn1aq66"
-
-[node name="AlienBlock" type="StaticBody2D" parent="BabyAlien" unique_id=1872932046]
-position = Vector2(-144, 112)
-collision_layer = 8
-collision_mask = 0
-
-[node name="Sprite2D" type="Sprite2D" parent="BabyAlien/AlienBlock" unique_id=1739486352]
-texture = ExtResource("5_6l8qt")
-centered = false
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BabyAlien/AlienBlock" unique_id=1939217884]
-position = Vector2(24, 41)
-shape = SubResource("RectangleShape2D_wq0kw")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="BabyAlien" unique_id=1910324663]
-sprite_frames = SubResource("SpriteFrames_wq0kw")
-autoplay = "default"
-frame_progress = 0.27678415
-centered = false
-offset = Vector2(-112, 0)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BabyAlien" unique_id=936567968]
-position = Vector2(-80, 59)
-shape = SubResource("CircleShape2D_wq0kw")
-
-[node name="Timer" type="Timer" parent="BabyAlien" unique_id=1229615277]
-one_shot = true
-
-[node name="Trigger" type="Area2D" parent="BabyAlien" unique_id=1690883505]
-position = Vector2(-336, 0)
-collision_layer = 0
-collision_mask = 8
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BabyAlien/Trigger" unique_id=980439956]
-shape = SubResource("SegmentShape2D_wq0kw")
-
-[node name="Marker2D" type="Marker2D" parent="BabyAlien" unique_id=1462039263]
-position = Vector2(-93.31848, 85.91755)
-
-[node name="DmgSnd" type="AudioStreamPlayer2D" parent="BabyAlien" unique_id=969177876]
-stream = ExtResource("9_qhw5u")
-
 [node name="BossTrigger" type="Area2D" parent="." unique_id=1031880869]
 position = Vector2(2528, 0)
 collision_layer = 0
@@ -413,7 +365,61 @@ collision_mask = 0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Stop" unique_id=666131623]
 shape = SubResource("SegmentShape2D_caq2v")
 
-[node name="Heart" type="Area2D" parent="." unique_id=687769976]
+[node name="Enemies" type="Node2D" parent="." unique_id=812781430]
+
+[node name="BabyAlien" type="Area2D" parent="Enemies" unique_id=2096074362]
+position = Vector2(768, 0)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("7_caq2v")
+metadata/_custom_type_script = "uid://cqcxf6hn1aq66"
+
+[node name="AlienBlock" type="StaticBody2D" parent="Enemies/BabyAlien" unique_id=1872932046]
+position = Vector2(-144, 112)
+collision_layer = 8
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Enemies/BabyAlien/AlienBlock" unique_id=1739486352]
+texture = ExtResource("5_6l8qt")
+centered = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/BabyAlien/AlienBlock" unique_id=1939217884]
+position = Vector2(24, 41)
+shape = SubResource("RectangleShape2D_wq0kw")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Enemies/BabyAlien" unique_id=1910324663]
+sprite_frames = SubResource("SpriteFrames_wq0kw")
+animation = &"blast"
+autoplay = "default"
+centered = false
+offset = Vector2(-112, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/BabyAlien" unique_id=936567968]
+position = Vector2(-80, 59)
+shape = SubResource("CircleShape2D_wq0kw")
+
+[node name="Timer" type="Timer" parent="Enemies/BabyAlien" unique_id=1229615277]
+one_shot = true
+
+[node name="Trigger" type="Area2D" parent="Enemies/BabyAlien" unique_id=1690883505]
+position = Vector2(-336, 0)
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/BabyAlien/Trigger" unique_id=980439956]
+shape = SubResource("SegmentShape2D_wq0kw")
+
+[node name="Marker2D" type="Marker2D" parent="Enemies/BabyAlien" unique_id=1462039263]
+position = Vector2(-93.31848, 85.91755)
+
+[node name="DmgSnd" type="AudioStreamPlayer2D" parent="Enemies/BabyAlien" unique_id=969177876]
+stream = ExtResource("9_qhw5u")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="Enemies" unique_id=1646050795]
+tile_map_data = PackedByteArray("AAAdAAEAAAAAAAAAAQAeAAEAAAAAAAAAAQAgAAIAAAAAAAAAAQAhAAIAAAAAAAAAAQAmAAIAAAAAAAAAAQAnAAIAAAAAAAAAAQA2AAMAAAAAAAAAAQA3AAMAAAAAAAAAAQAuAAYAAAAAAAAAAQAvAAYAAAAAAAAAAQAwAAYAAAAAAAAAAQA/AAMAAAAAAAAAAQBAAAMAAAAAAAAAAQA7AAYAAAAAAAAAAQA8AAYAAAAAAAAAAQBFAAYAAAAAAAAAAQBGAAYAAAAAAAAAAQBJAAIAAAAAAAAAAQBKAAIAAAAAAAAAAQBRAAYAAAAAAAAAAQA=")
+tile_set = SubResource("TileSet_j3oe0")
+
+[node name="Heart" type="Area2D" parent="Enemies" unique_id=687769976]
 z_index = -1
 position = Vector2(2784, 32)
 collision_layer = 32
@@ -421,143 +427,137 @@ collision_mask = 0
 script = ExtResource("10_6l8qt")
 metadata/_custom_type_script = "uid://cqcxf6hn1aq66"
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Heart" unique_id=285469198]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Enemies/Heart" unique_id=285469198]
 position = Vector2(-87.424805, -0.21511841)
 sprite_frames = SubResource("SpriteFrames_j3oe0")
 autoplay = "default"
 frame_progress = 0.5189818
 centered = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Heart" unique_id=932420588]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/Heart" unique_id=932420588]
 position = Vector2(-28.424805, 58.784885)
 shape = SubResource("CircleShape2D_ujlcv")
 
-[node name="SpiderPods" type="Node2D" parent="Heart" unique_id=814474267]
+[node name="SpiderPods" type="Node2D" parent="Enemies/Heart" unique_id=814474267]
 
-[node name="SpiderPod1" type="Area2D" parent="Heart/SpiderPods" unique_id=110560064]
+[node name="SpiderPod1" type="Area2D" parent="Enemies/Heart/SpiderPods" unique_id=110560064]
 position = Vector2(-48, 144)
 collision_layer = 32
 collision_mask = 0
 script = ExtResource("12_caq2v")
 metadata/_custom_type_script = "uid://cqcxf6hn1aq66"
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Heart/SpiderPods/SpiderPod1" unique_id=96271951]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Enemies/Heart/SpiderPods/SpiderPod1" unique_id=96271951]
 sprite_frames = SubResource("SpriteFrames_ujlcv")
 animation = &"closed"
 autoplay = "closed"
 centered = false
 offset = Vector2(-16, -16)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Heart/SpiderPods/SpiderPod1" unique_id=1133876487]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/Heart/SpiderPods/SpiderPod1" unique_id=1133876487]
 position = Vector2(0, -8)
 shape = SubResource("CircleShape2D_j3oe0")
 
-[node name="Timer" type="Timer" parent="Heart/SpiderPods/SpiderPod1" unique_id=1755289128]
+[node name="Timer" type="Timer" parent="Enemies/Heart/SpiderPods/SpiderPod1" unique_id=1755289128]
 wait_time = 4.0
 one_shot = true
 
-[node name="DmgSnd" type="AudioStreamPlayer2D" parent="Heart/SpiderPods/SpiderPod1" unique_id=628622572]
+[node name="DmgSnd" type="AudioStreamPlayer2D" parent="Enemies/Heart/SpiderPods/SpiderPod1" unique_id=628622572]
 stream = ExtResource("9_qhw5u")
 
-[node name="SpiderPod4" type="Area2D" parent="Heart/SpiderPods" unique_id=197218554]
+[node name="SpiderPod4" type="Area2D" parent="Enemies/Heart/SpiderPods" unique_id=197218554]
 position = Vector2(-16, 144)
 collision_layer = 32
 script = ExtResource("12_caq2v")
 metadata/_custom_type_script = "uid://cqcxf6hn1aq66"
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Heart/SpiderPods/SpiderPod4" unique_id=391653830]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Enemies/Heart/SpiderPods/SpiderPod4" unique_id=391653830]
 sprite_frames = SubResource("SpriteFrames_ujlcv")
 animation = &"closed"
 autoplay = "closed"
 centered = false
 offset = Vector2(-16, -16)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Heart/SpiderPods/SpiderPod4" unique_id=732451991]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/Heart/SpiderPods/SpiderPod4" unique_id=732451991]
 position = Vector2(0, -8)
 shape = SubResource("CircleShape2D_j3oe0")
 
-[node name="Timer" type="Timer" parent="Heart/SpiderPods/SpiderPod4" unique_id=1048963561]
+[node name="Timer" type="Timer" parent="Enemies/Heart/SpiderPods/SpiderPod4" unique_id=1048963561]
 wait_time = 4.0
 one_shot = true
 
-[node name="DmgSnd" type="AudioStreamPlayer2D" parent="Heart/SpiderPods/SpiderPod4" unique_id=1689600581]
+[node name="DmgSnd" type="AudioStreamPlayer2D" parent="Enemies/Heart/SpiderPods/SpiderPod4" unique_id=1689600581]
 stream = ExtResource("9_qhw5u")
 
-[node name="SpiderPod2" type="Area2D" parent="Heart/SpiderPods" unique_id=793792870]
+[node name="SpiderPod2" type="Area2D" parent="Enemies/Heart/SpiderPods" unique_id=793792870]
 position = Vector2(-48, 0)
 rotation = 3.1415927
 collision_layer = 32
 script = ExtResource("12_caq2v")
 metadata/_custom_type_script = "uid://cqcxf6hn1aq66"
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Heart/SpiderPods/SpiderPod2" unique_id=1400235652]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Enemies/Heart/SpiderPods/SpiderPod2" unique_id=1400235652]
 sprite_frames = SubResource("SpriteFrames_ujlcv")
 animation = &"closed"
 autoplay = "closed"
 centered = false
 offset = Vector2(-16, -16)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Heart/SpiderPods/SpiderPod2" unique_id=437889778]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/Heart/SpiderPods/SpiderPod2" unique_id=437889778]
 position = Vector2(0, -8)
 shape = SubResource("CircleShape2D_j3oe0")
 
-[node name="Timer" type="Timer" parent="Heart/SpiderPods/SpiderPod2" unique_id=732475371]
+[node name="Timer" type="Timer" parent="Enemies/Heart/SpiderPods/SpiderPod2" unique_id=732475371]
 wait_time = 4.0
 one_shot = true
 
-[node name="DmgSnd" type="AudioStreamPlayer2D" parent="Heart/SpiderPods/SpiderPod2" unique_id=1170226225]
+[node name="DmgSnd" type="AudioStreamPlayer2D" parent="Enemies/Heart/SpiderPods/SpiderPod2" unique_id=1170226225]
 stream = ExtResource("9_qhw5u")
 
-[node name="SpiderPod3" type="Area2D" parent="Heart/SpiderPods" unique_id=579004018]
+[node name="SpiderPod3" type="Area2D" parent="Enemies/Heart/SpiderPods" unique_id=579004018]
 position = Vector2(-16, 0)
 rotation = 3.1415927
 collision_layer = 32
 script = ExtResource("12_caq2v")
 metadata/_custom_type_script = "uid://cqcxf6hn1aq66"
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Heart/SpiderPods/SpiderPod3" unique_id=590566693]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Enemies/Heart/SpiderPods/SpiderPod3" unique_id=590566693]
 sprite_frames = SubResource("SpriteFrames_ujlcv")
 animation = &"closed"
 autoplay = "closed"
 centered = false
 offset = Vector2(-16, -16)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Heart/SpiderPods/SpiderPod3" unique_id=1264918236]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/Heart/SpiderPods/SpiderPod3" unique_id=1264918236]
 position = Vector2(0, -8)
 shape = SubResource("CircleShape2D_j3oe0")
 
-[node name="Timer" type="Timer" parent="Heart/SpiderPods/SpiderPod3" unique_id=454851014]
+[node name="Timer" type="Timer" parent="Enemies/Heart/SpiderPods/SpiderPod3" unique_id=454851014]
 wait_time = 4.0
 one_shot = true
 
-[node name="DmgSnd" type="AudioStreamPlayer2D" parent="Heart/SpiderPods/SpiderPod3" unique_id=755792994]
+[node name="DmgSnd" type="AudioStreamPlayer2D" parent="Enemies/Heart/SpiderPods/SpiderPod3" unique_id=755792994]
 stream = ExtResource("9_qhw5u")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="Heart" unique_id=621907241]
+[node name="StaticBody2D" type="StaticBody2D" parent="Enemies/Heart" unique_id=621907241]
 position = Vector2(-88, 0)
 collision_layer = 8
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Heart/StaticBody2D" unique_id=1112513659]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/Heart/StaticBody2D" unique_id=1112513659]
 shape = SubResource("SegmentShape2D_ujlcv")
 
-[node name="DmgSnd" type="AudioStreamPlayer2D" parent="Heart" unique_id=1074320024]
+[node name="DmgSnd" type="AudioStreamPlayer2D" parent="Enemies/Heart" unique_id=1074320024]
 stream = ExtResource("9_qhw5u")
-
-[node name="Enemies" type="Node2D" parent="." unique_id=812781430]
-
-[node name="TileMapLayer" type="TileMapLayer" parent="Enemies" unique_id=1646050795]
-tile_map_data = PackedByteArray("AAAdAAEAAAAAAAAAAQAeAAEAAAAAAAAAAQAgAAIAAAAAAAAAAQAhAAIAAAAAAAAAAQAmAAIAAAAAAAAAAQAnAAIAAAAAAAAAAQA2AAMAAAAAAAAAAQA3AAMAAAAAAAAAAQAuAAYAAAAAAAAAAQAvAAYAAAAAAAAAAQAwAAYAAAAAAAAAAQA/AAMAAAAAAAAAAQBAAAMAAAAAAAAAAQA7AAYAAAAAAAAAAQA8AAYAAAAAAAAAAQBFAAYAAAAAAAAAAQBGAAYAAAAAAAAAAQBJAAIAAAAAAAAAAQBKAAIAAAAAAAAAAQBRAAYAAAAAAAAAAQA=")
-tile_set = SubResource("TileSet_j3oe0")
 
 [node name="Bill" parent="." unique_id=248395669 instance=ExtResource("6_qhw5u")]
 position = Vector2(53, 65)
 
 [connection signal="body_entered" from="CapsuleTrigger" to="." method="_on_capsule_trigger_body_entered"]
-[connection signal="timeout" from="BabyAlien/Timer" to="BabyAlien" method="_on_timer_timeout"]
-[connection signal="body_entered" from="BabyAlien/Trigger" to="BabyAlien" method="_on_trigger_body_entered"]
 [connection signal="body_entered" from="BossTrigger" to="." method="_on_boss_trigger_body_entered"]
-[connection signal="timeout" from="Heart/SpiderPods/SpiderPod1/Timer" to="Heart/SpiderPods/SpiderPod1" method="_on_timer_timeout"]
-[connection signal="timeout" from="Heart/SpiderPods/SpiderPod4/Timer" to="Heart/SpiderPods/SpiderPod4" method="_on_timer_timeout"]
-[connection signal="timeout" from="Heart/SpiderPods/SpiderPod2/Timer" to="Heart/SpiderPods/SpiderPod2" method="_on_timer_timeout"]
-[connection signal="timeout" from="Heart/SpiderPods/SpiderPod3/Timer" to="Heart/SpiderPods/SpiderPod3" method="_on_timer_timeout"]
+[connection signal="timeout" from="Enemies/BabyAlien/Timer" to="Enemies/BabyAlien" method="_on_timer_timeout"]
+[connection signal="body_entered" from="Enemies/BabyAlien/Trigger" to="Enemies/BabyAlien" method="_on_trigger_body_entered"]
+[connection signal="timeout" from="Enemies/Heart/SpiderPods/SpiderPod1/Timer" to="Enemies/Heart/SpiderPods/SpiderPod1" method="_on_timer_timeout"]
+[connection signal="timeout" from="Enemies/Heart/SpiderPods/SpiderPod4/Timer" to="Enemies/Heart/SpiderPods/SpiderPod4" method="_on_timer_timeout"]
+[connection signal="timeout" from="Enemies/Heart/SpiderPods/SpiderPod2/Timer" to="Enemies/Heart/SpiderPods/SpiderPod2" method="_on_timer_timeout"]
+[connection signal="timeout" from="Enemies/Heart/SpiderPods/SpiderPod3/Timer" to="Enemies/Heart/SpiderPods/SpiderPod3" method="_on_timer_timeout"]

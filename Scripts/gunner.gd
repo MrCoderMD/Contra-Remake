@@ -4,10 +4,7 @@ var base_hp=10
 var points:=500
 
 func death():
-	super()
-	var blast=level.blast.instantiate()
-	level.add_child(blast)
-	blast.global_position=self.global_position
+	await super()
 	self.queue_free()
 
 func _on_shoot_timeout() -> void:

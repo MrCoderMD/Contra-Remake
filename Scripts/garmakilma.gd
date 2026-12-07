@@ -13,7 +13,7 @@ func _process(_delta: float) -> void:
 	position.x=160+sin(Time.get_ticks_msec()/300.0)*int(can_move)*43 #To move the boss from x 117 to 203
 
 func death():
-	super()
+	await super()
 	level.bill.has_control=false
 	level.bill.direction.x=0
 	self.set_collision_layer_value(6,false)

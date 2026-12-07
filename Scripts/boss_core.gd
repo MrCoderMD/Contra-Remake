@@ -1,7 +1,7 @@
 extends AreaEnemy
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 
-var base_hp:=1
+var base_hp:=10
 var points:=5000
 
 signal core_destroyed
@@ -14,6 +14,6 @@ func _ready() -> void:
 	self.set_collision_layer_value(6,true)
 
 func death():
-	super()
+	await super()
 	anim.play("dead")
 	core_destroyed.emit()

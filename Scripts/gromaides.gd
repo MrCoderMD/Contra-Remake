@@ -26,7 +26,7 @@ func _on_shoot_timeout() -> void:
 		
 
 func death():
-	self.set_collision_layer_value(6,false)
+	await super()
 	$Shoot.stop()
 	if $Arm1:
 		$Arm1.call_deferred("death")

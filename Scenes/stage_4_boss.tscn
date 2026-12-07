@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://dgv7lwm2qijvs" path="res://Images/192883.png" id="8_rkwxn"]
 [ext_resource type="Texture2D" uid="uid://myp67v4vltnx" path="res://Images/NES - Contra - Playable Characters - Bill & Lance.png" id="9_eo6uo"]
 [ext_resource type="PackedScene" uid="uid://cxpyehovc1wl4" path="res://Scenes/bill.tscn" id="10_jvvfj"]
+[ext_resource type="AudioStream" uid="uid://dtpk38ehjkogl" path="res://Sounds/enemy-hit.mp3" id="10_qfw51"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_x7xgf"]
 shader = ExtResource("2_anl32")
@@ -188,12 +189,12 @@ a = Vector2(-112, 0)
 b = Vector2(112, 0)
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_wq0kw"]
-a = Vector2(-100, 0)
-b = Vector2(100, 0)
+a = Vector2(-120, 0)
+b = Vector2(120, 0)
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_anl32"]
-a = Vector2(-100, 60)
-b = Vector2(100, 60)
+a = Vector2(-120, 60)
+b = Vector2(120, 60)
 
 [node name="Stage4Boss" type="Node2D" unique_id=537328380]
 script = ExtResource("1_anl32")
@@ -284,6 +285,9 @@ libraries/ = SubResource("AnimationLibrary_4y7xd")
 [node name="ShootTimer" type="Timer" parent="Enemies/Godomuga" unique_id=6551532]
 wait_time = 2.0
 
+[node name="DmgSnd" type="AudioStreamPlayer2D" parent="Enemies/Godomuga" unique_id=1395043062]
+stream = ExtResource("10_qfw51")
+
 [node name="Godomuga2" type="Area2D" parent="Enemies" unique_id=580027549]
 visible = false
 position = Vector2(203, 39)
@@ -308,6 +312,21 @@ libraries/ = SubResource("AnimationLibrary_4y7xd")
 
 [node name="ShootTimer" type="Timer" parent="Enemies/Godomuga2" unique_id=696423828]
 wait_time = 2.0
+
+[node name="DmgSnd" type="AudioStreamPlayer2D" parent="Enemies/Godomuga2" unique_id=772157953]
+stream = ExtResource("10_qfw51")
+
+[node name="Left" type="Sprite2D" parent="." unique_id=1516781233]
+position = Vector2(57.5, 112.5)
+texture = ExtResource("4_mcusx")
+region_enabled = true
+region_rect = Rect2(401, 279, 17, 99)
+
+[node name="Left2" type="Sprite2D" parent="." unique_id=688304542]
+position = Vector2(262.5, 112.5)
+texture = ExtResource("4_mcusx")
+region_enabled = true
+region_rect = Rect2(606, 279, 17, 99)
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=869132139]
 visible = false
@@ -372,6 +391,12 @@ shape = SubResource("SegmentShape2D_wq0kw")
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1766697478]
 shape = SubResource("SegmentShape2D_anl32")
 
+[node name="SpawnTimer" type="Timer" parent="." unique_id=265325175]
+wait_time = 3.0
+one_shot = true
+autostart = true
+
 [connection signal="timeout" from="Enemies/Godomuga/ShootTimer" to="Enemies/Godomuga" method="_on_shoot_timer_timeout"]
 [connection signal="timeout" from="Enemies/Godomuga2/ShootTimer" to="Enemies/Godomuga2" method="_on_shoot_timer_timeout"]
 [connection signal="body_entered" from="Ascend" to="." method="_on_ascend_body_entered"]
+[connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]

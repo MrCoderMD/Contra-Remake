@@ -39,9 +39,5 @@ func _on_visible_on_screen_notifier_2d_screen_entered() -> void:
 
 func death():
 	$Activate.stop()
-	$Mount.visible=false
-	$DmgSnd.stream=load("res://Sounds/explode-2.mp3")
-	$DmgSnd.play()
-	$DeathAnimation.play("default")
-	await $DeathAnimation.animation_finished
+	await super()
 	self.queue_free()

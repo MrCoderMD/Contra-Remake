@@ -57,13 +57,6 @@ func _on_activate_timeout() -> void:
 		await get_tree().create_timer(0.25).timeout
 
 func death():
-	super()
 	$Activate.stop()
-	sprite.visible=false
-	self.set_collision_mask_value(2,false)
-	$DmgSnd.stream=load("res://Sounds/explode-2.mp3")
-	$DmgSnd.play()
-	$DeathAnimation.visible=true
-	$DeathAnimation.play("blast")
-	await $DeathAnimation.animation_finished
+	await super()
 	self.queue_free()

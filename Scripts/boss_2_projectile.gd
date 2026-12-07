@@ -15,7 +15,6 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	global_position+=dir*SPEED*delta
 
-
 func death():
-	super()
+	await super()
 	self.queue_free()

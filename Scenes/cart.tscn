@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cyhdpi7pjtmk7" path="res://Scripts/cart.gd" id="1_ovega"]
 [ext_resource type="Texture2D" uid="uid://dgv7lwm2qijvs" path="res://Images/192883.png" id="2_ci2cr"]
+[ext_resource type="AudioStream" uid="uid://dtpk38ehjkogl" path="res://Sounds/enemy-hit.mp3" id="3_ci2cr"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_meqka"]
 atlas = ExtResource("2_ci2cr")
@@ -71,6 +72,9 @@ shape = SubResource("RectangleShape2D_ujlcv")
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1840786330]
 rect = Rect2(-15, -10, 30, 20)
+
+[node name="DmgSnd" type="AudioStreamPlayer2D" parent="." unique_id=617086703]
+stream = ExtResource("3_ci2cr")
 
 [connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
 [connection signal="body_entered" from="Mover" to="." method="_on_mover_body_entered"]
