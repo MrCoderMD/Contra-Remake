@@ -26,7 +26,7 @@ func _on_hitbox_body_entered(body: Node2D) -> void:
 		elif weapon==7:
 			var bomb=load("res://Scenes/bomb.tscn").instantiate()
 			bomb.position=Vector2(-266.333,-120)
-			get_tree().current_scene.stage.get_node("CameraFollower").call_deferred("add_child",bomb)
+			self.get_parent().get_node("CameraFollower").call_deferred("add_child",bomb)
 			var timer=get_tree().create_timer(1.0)
 			timer.connect("timeout",func():
 				bomb.queue_free())

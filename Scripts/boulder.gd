@@ -35,7 +35,7 @@ func damage() -> void:
 	hp-=1
 	$DmgSnd.play()
 	if hp<=0:
-		var blast=get_tree().current_scene.stage.blast.instantiate()
+		var blast=get_parent().blast.instantiate()
 		blast.global_position=self.global_position
-		get_tree().current_scene.stage.add_child(blast)
+		get_parent().add_child(blast)
 		self.queue_free()

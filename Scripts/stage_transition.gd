@@ -6,6 +6,7 @@ extends Control
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	Global.level+=1
 	lives.text="REST "+str(Global.lives)
 	score.text="  "+str(Global.score)+"\n\nHI "+str(Global.hiscore)
 	stage.text="STAGE "+str(Global.level)+"\n\n"+Global.level_name[Global.level-1]

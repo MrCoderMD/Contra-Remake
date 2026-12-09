@@ -1,5 +1,9 @@
 extends Control
 
+func _ready() -> void:
+	var lavel=load("res://Scenes/stage_"+str(Global.level)+".tscn").instantiate()
+	$SubViewportContainer/SubViewport.add_child(lavel)
+
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("ui_cancel"):
 		var pause=load("res://Scenes/pause_menu.tscn").instantiate()

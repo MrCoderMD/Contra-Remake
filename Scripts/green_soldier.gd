@@ -103,8 +103,6 @@ func _on_shoot_timer_timeout() -> void:
 			$ShootTimer.start(0.25)
 
 func death():
-	super()
 	self.velocity=Vector2.ZERO
-	anim.play("dead")
-	await anim.animation_finished
+	await super()
 	level._on_kill_zone_body_entered(self)

@@ -30,7 +30,7 @@ func _on_area_entered(area: Area2D) -> void:
 	var cap=load("res://Scenes/weapon.tscn").instantiate()
 	cap.weapon=weapon
 	cap.global_position=self.global_position
-	get_tree().current_scene.stage.call_deferred("add_child",cap)
+	self.get_parent().call_deferred("add_child",cap)
 	$Sprite2D.play("blast")
 	await $Sprite2D.animation_finished
 	self.queue_free()

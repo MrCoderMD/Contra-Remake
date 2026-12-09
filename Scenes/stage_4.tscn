@@ -93,7 +93,6 @@ texture = ExtResource("3_ep57u")
 region_rect = Rect2(256, 320, 64, 48)
 
 [node name="BaseMineSlot" type="Sprite2D" parent="Wall" unique_id=881446290]
-visible = false
 use_parent_material = true
 position = Vector2(0, 20)
 texture = ExtResource("4_f6a6x")

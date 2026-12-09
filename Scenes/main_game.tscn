@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://dob666dnrj5ay" path="res://Scripts/main_game.gd" id="1_0e3vx"]
 [ext_resource type="PackedScene" uid="uid://bl86e4brni0f3" path="res://Scenes/ui.tscn" id="1_l756w"]
-[ext_resource type="PackedScene" uid="uid://vb2csom0nw7u" path="res://Scenes/stage_4_boss.tscn" id="3_0e3vx"]
 
 [node name="MainGame" type="Control" unique_id=1051284606]
 layout_mode = 3
@@ -36,5 +35,3 @@ handle_input_locally = false
 audio_listener_enable_2d = true
 size = Vector2i(320, 240)
 render_target_update_mode = 4
-
-[node name="Stage4Boss" parent="SubViewportContainer/SubViewport" unique_id=537328380 instance=ExtResource("3_0e3vx")]

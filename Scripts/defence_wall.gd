@@ -1,6 +1,5 @@
 extends AreaEnemy
 @onready var music=$"../CameraFollower/BgMusic"
-@onready var bill=get_tree().current_scene.stage.get_node("Bill")
 
 var base_hp=32
 var points=10000
@@ -24,7 +23,7 @@ func spawn_bullet(pos):
 	var bullet=load("res://Scenes/wall_bullet.tscn").instantiate()
 	bullet.global_position=pos
 	await get_tree().process_frame
-	get_tree().current_scene.stage.get_node("Enemies").add_child(bullet)
+	level.get_node("Enemies").add_child(bullet)
 	
 func damage():
 	self.hp-=1
@@ -39,23 +38,23 @@ func death():
 		if self.get_node("Cannon"+ str(i+1)).get_collision_layer_value(6):
 			self.get_node("Cannon"+ str(i+1)).call_deferred("death")
 	for i in 2:
-		for enemy in get_tree().current_scene.stage.get_node("Enemies").get_children():
+		for enemy in level.get_node("Enemies").get_children():
 			if enemy is AreaEnemy or enemy is SolidEnemy:
 				enemy.death()
 			else:
-				get_tree().current_scene.stage.get_node("Enemies").call_deferred("remove_child",enemy)
+				level.get_node("Enemies").call_deferred("remove_child",enemy)
 	$Cannon1/CanonTimer.stop()
 	$Cannon2/CanonTimer.stop()
-	bill.direction=Vector2.ZERO
-	bill.has_control=false
+	level.bill.direction=Vector2.ZERO
+	level.bill.has_control=false
 	self.set_collision_layer_value(2,false)
 	$StaticBody2D.queue_free()
 	music.stream=load("res://Sounds/base-explosion.mp3")
 	music.play()
 	await set_tile()
 	await get_tree().create_timer(0.5).timeout
-	bill.direction.x=1
-	bill.get_node("StateMachine/Run").enter()
+	level.bill.direction.x=1
+	level.bill.get_node("StateMachine/Run").enter()
 	music.stream=load("res://Sounds/area-clear.mp3")
 	music.connect("finished",func():
 		music.queue_free())
@@ -75,21 +74,21 @@ func set_tile():
 					blast.play("red")
 					blast.connect("animation_finished",func():
 						blast.queue_free())
-					get_tree().current_scene.stage.add_child(blast)
+					level.add_child(blast)
 			await get_tree().create_timer(0.25).timeout
 	$Lower.set_cell(Vector2i(7,3),0,Vector2i(13,10))
 
 func _on_jump_point_body_entered(_body: Node2D) -> void:
-	bill.velocity.y=-400
+	level.bill.velocity.y=-400
 	await get_tree().create_timer(0.1).timeout
-	bill.get_node("StateMachine/Jump").enter()
+	level.bill.get_node("StateMachine/Jump").enter()
 
 func _on_ground_point_body_entered(_body: Node2D) -> void:
-	bill.get_node("StateMachine/Run").enter()
+	level.bill.get_node("StateMachine/Run").enter()
 
 func _on_end_point_body_entered(_body: Node2D) -> void:
-	bill.direction.x=0
-	bill.get_node("StateMachine/Idle").enter()
+	level.bill.direction.x=0
+	level.bill.get_node("StateMachine/Idle").enter()
 
 func _on_visible_on_screen_notifier_2d_screen_entered() -> void:
 	$Cannon1/CanonTimer.start(2.0)

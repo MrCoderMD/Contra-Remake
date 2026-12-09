@@ -2,7 +2,6 @@ extends AreaEnemy
 
 @export var left_side:bool
 @onready var joint:=$Boss3Joint/Boss3Joint2/Boss3Joint3/Boss3Joint4/Boss3End
-@onready var bill=get_tree().current_scene.stage.get_node("Bill")
 var base_hp:=16
 var points:=2000
 # Called when the node enters the scene tree for the first time.

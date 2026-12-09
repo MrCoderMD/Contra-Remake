@@ -2,7 +2,7 @@ extends AreaEnemy
 @onready var anim: Sprite2D = $Sprite2D
 
 var base_hp:=15
-
+var points:=100
 func damage():
 	super()
 	if self.hp<=base_hp*Global.difficulty/3.0:

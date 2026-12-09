@@ -3,7 +3,7 @@ extends Area2D
 @export var weapon:Global.Weapons
 @onready var anim=$AnimatedSprite2D
 
-@onready var level=get_tree().current_scene.stage
+@onready var level=self.get_parent().get_parent()
 
 var is_opened:=false
 var count:=0

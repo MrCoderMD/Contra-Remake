@@ -1,4 +1,5 @@
 extends AreaEnemy
+@onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 
 var base_hp:=55+Global.weapon*12
 var points:=10000

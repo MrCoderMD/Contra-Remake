@@ -3,6 +3,7 @@ extends AreaEnemy
 var base_hp:=4
 var points:=100
 @onready var dir=Vector2(self.global_position.x-160,116)
+@onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -16,3 +17,4 @@ func _process(delta: float) -> void:
 func death():
 	dir=Vector2.ZERO
 	await super()
+	self.queue_free()

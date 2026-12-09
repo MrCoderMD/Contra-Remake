@@ -9,4 +9,4 @@ func death():
 	await super()
 	var blast=level.get_parent().blast.instantiate()
 	blast.global_position=self.global_position
-	get_tree().current_scene.stage.add_child(blast)
+	level.add_child(blast)

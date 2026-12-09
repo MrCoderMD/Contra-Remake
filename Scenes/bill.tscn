@@ -471,7 +471,6 @@ offset = Vector2(-32, 0)
 position = Vector2(0, -25)
 
 [node name="CollisionStand" type="CollisionShape2D" parent="." unique_id=1508439324]
-visible = false
 position = Vector2(2, 1)
 shape = SubResource("RectangleShape2D_eq724")
 one_way_collision = true

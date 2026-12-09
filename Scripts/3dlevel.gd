@@ -4,6 +4,7 @@ class_name Pseudo3d
 var base_cleared:=false
 var level=1
 var action:int
+var steps:=0
 const mine_x:=8
 const Soldier=preload("res://Scenes/green_soldier.tscn")
 const Mine=preload("res://Scenes/base_mine.tscn")
@@ -16,14 +17,12 @@ const wall_objs=[preload("res://Scenes/wall_core.tscn"),
 
 func _ready() -> void:
 	await get_tree().process_frame
-	bill.get_node("StateMachine/Run3D").steps=0
 	$BaseSpace.texture=load("res://Images/NES - Contra - Stages - Stage 2 & 4.png")
 	$BaseSpace.region_rect=Rect2(0,int(!self.is_base1)*224,256,224)
 	$BaseSpace/Electro.visible=true
 	$BaseSpace/Electro2.visible=true
 	$Wall.visible=true
 	@warning_ignore("integer_division")
-	print(len(self.wall_coords[level-1]))
 	for i in len(self.wall_coords[level-1]):
 		var obj=wall_objs[self.objs[level-1][i]].instantiate()
 		obj.global_position=self.wall_coords[level-1][i]
@@ -58,10 +57,12 @@ func check_cores():
 				boom.global_position=$Wall.global_position-Vector2(x,y)*16
 				self.add_child(boom)
 		base_cleared=true
+		self.steps=0
 
-func advance(steps:int):
-	$BaseSpace.region_rect=Rect2(0+256*steps,0,256,224)
-	if steps>3:
+func advance():
+	self.steps+=1
+	$BaseSpace.region_rect=Rect2(0+256*self.steps,0,256,224)
+	if self.steps>3:
 		level+=1
 		if level<=self.Levels:
 			base_cleared=false

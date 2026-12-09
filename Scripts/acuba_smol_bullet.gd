@@ -6,7 +6,7 @@ var vel:=Vector2.ZERO
 func _process(delta: float) -> void:
 	global_position+=vel*delta
 	vel.y+=Global.GRAVITY*delta
-	if self.global_position.y>get_tree().current_scene.stage.bill.global_position.y:
+	if self.global_position.y>self.get_parent().bill.global_position.y:
 		if self.vel.y>0:
 			self.set_collision_mask_value(1,true)
 
@@ -19,7 +19,7 @@ func _on_body_entered(body: Node2D) -> void:
 			init_blast()
 			
 func init_blast():
-	var blast=get_tree().current_scene.stage.blast2.instantiate()
+	var blast=self.get_parent().blast2.instantiate()
 	blast.global_position=self.global_position
-	get_tree().current_scene.stage.call_deferred("add_child",blast)
+	self.get_parent().call_deferred("add_child",blast)
 	self.queue_free()

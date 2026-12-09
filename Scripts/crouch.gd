@@ -1,5 +1,5 @@
 extends State
-@onready var level=get_tree().current_scene.stage
+@onready var level=self.get_parent().get_parent()
 
 func enter():
 	$"../../AnimatedSprite2D". play("to_crouch")

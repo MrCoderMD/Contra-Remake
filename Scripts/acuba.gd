@@ -9,15 +9,15 @@ func _on_timer_timeout() -> void:
 	self.set_collision_layer_value(6,!is_hidden)
 	
 	if !is_hidden:
-		if get_tree().current_scene.stage is HLevel:
-			if abs(get_tree().current_scene.stage.bill.global_position.x-self.global_position.x)<100:
+		if level is HLevel:
+			if abs(level.bill.global_position.x-self.global_position.x)<100:
 				var bullet=level.abb.instantiate()
 				bullet.global_position=$Marker2D.global_position
 				level.add_child(bullet)
 				$Sprite2D.region_rect=Rect2(174,101,16,32)
 				$Sprite2D.offset.y=-32
 		else:
-			if get_tree().current_scene.stage.bill.global_position.y<self.global_position.y:
+			if level.bill.global_position.y<self.global_position.y:
 				var bullet=level.abb.instantiate()
 				bullet.global_position=$Marker2D.global_position
 				level.add_child(bullet)
