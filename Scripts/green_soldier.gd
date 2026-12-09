@@ -28,7 +28,7 @@ func _ready() -> void:
 			$StateChange.start((25+self.order*10)/SPEED)
 			$ShootTimer.start((25+self.order*10)/SPEED+0.5)
 		else:
-			$ShootTimer.start(0.25)
+			$ShootTimer.start(0.25 if level.is_base1 else 0.5)
 
 func _physics_process(delta: float) -> void:
 	if self.hp>0:

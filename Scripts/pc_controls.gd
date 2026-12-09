@@ -14,3 +14,5 @@ func _process(_delta: float) -> void:
 		2:
 			bull_vel=Input.get_vector("ui_left","ui_right","ui_up","ui_down")
 			bull_vel.y=min(bull_vel.y,0)
+			if get_parent().state==$"../StateMachine/Jump":
+				bull_vel.x=0

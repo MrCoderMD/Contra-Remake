@@ -48,6 +48,7 @@ func _ready() -> void:
 	level=get_parent()
 
 func _physics_process(delta: float) -> void:
+	invincibility()
 	# Get the input direction and handle the movement/deceleration.
 	if has_control:
 		direction = $Controls.direction
@@ -205,9 +206,10 @@ func death():
 	$StateMachine/Death.enter()
 
 func invincibility():
-	for i in 40:
+	$HurtBox.set_collision_mask_value(5,false)
+	for i in 10:
 		self.visible=!self.visible
-		await get_tree().create_timer(0.125).timeout
+		await get_tree().create_timer(0.5).timeout
 	self.visible=true
 	$HurtBox.set_collision_mask_value(5,true)
 
@@ -232,7 +234,6 @@ func _on_hurt_box_body_entered(_body: Node2D) -> void:
 
 func _on_hurt_box_area_entered(area: Area2D) -> void:
 	if player_type in [PlayerType.NORMAL, PlayerType.BOSS3D] or (player_type == PlayerType.PSEUDO3D and (state == $StateMachine/Idle or area is not EnemyBullet)):
-		$HurtBox.set_collision_mask_value(5,false)
 		death()
 		if area is EnemyBullet:
 			area.queue_free()

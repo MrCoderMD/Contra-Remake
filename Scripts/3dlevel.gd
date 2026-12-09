@@ -36,10 +36,15 @@ func _ready() -> void:
 	tween.tween_property($BaseSpace/ColorRect,"modulate:a",0.0,1.5)
 	await tween.finished
 	spawn_green_soldier()
+	
+func _process(delta: float) -> void:
+	$CameraFollower/BulletKillZone/CollisionShapeIdle.disabled=(bill.base_y!=104)
+	$CameraFollower/BulletKillZone/CollisionShapeJump.disabled=(bill.base_y!=88)
+	$CameraFollower/BulletKillZone/CollisionShapeProne.disabled=(bill.base_y!=112)
 
 func check_cores():
 	self.cores[level-1]-=1
-	if self.cores[level-1]<=0:
+	if self.cores[level-1]==0:
 		for i in $Enemies.get_children():
 			if i is AreaEnemy or i is SolidEnemy:
 				if i.get_collision_layer_value(6):
@@ -76,14 +81,14 @@ func spawn_green_soldier():
 	@warning_ignore("narrowing_conversion")
 	action=randi()%4 #will pick an integer which will be mapped to Actions enum
 	match action:
-		1,2:
+		1,2: #For HOP and WALK
 			var soldier=Soldier.instantiate()
 			soldier.direction=[-1,1].pick_random()
 			soldier.action=action
 			$Enemies.call_deferred("add_child",soldier)
 			soldier.global_position=Vector2(160-soldier.direction*41,109) #This exact coord will spawn the 
 			#soldier right outside the inner wall without despawning him in killzone
-		0:
+		0: #MJ5 
 			var dir=[-1,1].pick_random()
 			for i in 4:
 				var soldier=Soldier.instantiate()
@@ -96,7 +101,7 @@ func spawn_green_soldier():
 				await get_tree().create_timer(2/15.0).timeout
 				#simplification of 10px/75px/s which will spawn a green soldier right fter the previous one has 
 				#crossed 10 px
-		3:
+		3: #USB
 			var dir=[-1,1]
 			for i in 2:
 				var soldier=Soldier.instantiate()
@@ -114,6 +119,7 @@ func _on_kill_zone_body_entered(body):
 	for child in $Enemies.get_children():
 		if child is SolidEnemy:
 			enemies+=1
+	await get_tree().create_timer(0.5).timeout
 	if enemies==0 and !self.base_cleared:
 		spawn_green_soldier()
 
