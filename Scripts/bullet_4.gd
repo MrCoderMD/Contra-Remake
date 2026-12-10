@@ -5,10 +5,21 @@ var dir:Vector2
 var bull_dir:=89
 var vel:Vector2
 var SPEED:int
+@onready var bill=self.get_parent().get_parent().bill
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	if bill.player_type==1:
+		if bill.direction.y>0:
+			if bill.direction.x==0:
+				self.base_y=112
+			else:
+				self.base_y=104
+		elif bill.is_on_floor():
+			self.base_y=104
+		elif !bill.is_on_floor():
+			self.base_y=88
 	radii=bullet.position.y # Replace with function body.
-
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

@@ -14,7 +14,7 @@ func _ready() -> void:
 	self.set_collision_layer_value(6,true)
 	
 func _process(_delta: float) -> void:
-	self.set_collision_layer_value(6,self.global_position.y==level.bill.base_y)
+		self.set_collision_layer_value(6,self.global_position.y==level.bill.base_y)
 
 func death():
 	anim.play("dead")

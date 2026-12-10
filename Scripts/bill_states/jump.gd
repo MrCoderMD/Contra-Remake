@@ -7,15 +7,17 @@ func enter():
 	parent.upper.play("jump")
 	if parent.player_type==1:
 		parent.base_y=88
-		parent.level.get_node("CameraFollower/BulletKillZone/CollisionShapeJump").disabled=false
 	if parent.get_node("ReCollide"):
 		parent.set_collision_mask_value(1,false)
 		parent.get_node("ReCollide").start(0.25)
 		parent.timer_start.emit()
 	parent.collisionJump.disabled=false
+	if parent.player_type==1:
+		parent.base_y=88
 	for i in 2:
 		await get_tree().process_frame
 	parent.state=self
+
 
 func process_physics(delta:float):
 	if !parent.is_on_floor():
@@ -26,6 +28,4 @@ func process_physics(delta:float):
 		parent.lower.visible=true
 		parent.collisionJump.disabled=true
 		parent.collisionStand.disabled=false
-		if parent.player_type==1:
-			parent.level.get_node("CameraFollower/BulletKillZone/CollisionShapeJump").disabled=true
 		$"../Idle".enter()

@@ -11,6 +11,7 @@ const wall_coords=[[Vector2(160,104)],
 	[Vector2(160,104),Vector2(160,88)],
 	[Vector2(160,104),Vector2(136,104),Vector2(184,104),Vector2(160,80)]]
 const objs=[[0],[0,1],[1,1,0],[0,1],[2,1,1,1]]
+const red_spawn=[true,true,false,false,false]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

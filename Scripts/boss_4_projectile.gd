@@ -27,6 +27,6 @@ func _process(delta: float) -> void:
 			self.velocity=Vector2(-dx,dy).normalized()*SPEED
 func death():
 	self.set_collision_layer_value(5,false)
-	self.velocity=Vector2.ZERO
+	self.set_process(false)
 	await super()
 	self.queue_free()

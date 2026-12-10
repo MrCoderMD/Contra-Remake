@@ -4,7 +4,7 @@ func enter():
 	parent.upper.play("dshoot" if parent.state==$"../Prone" else "run")
 	parent.lower.play("run")
 	if parent.player_type==1:
-		parent.level.get_node("CameraFollower/BulletKillZone/CollisionShapeIdle").disabled=false
+		parent.base_y=104
 	parent.state=self
 	parent.timer_start.emit()
 
@@ -27,8 +27,6 @@ func process_physics(delta:float):
 			if Input.is_action_just_pressed("ui_accept") and parent.is_on_floor():
 				parent.collisionStand.disabled=true
 				parent.jump=parent.global_position
-				if parent.player_type==1:
-					parent.level.get_node("CameraFollower/BulletKillZone/CollisionShapeIdle").disabled=true
 				$"../Jump".enter()
 	else:
 		parent.velocity.y+=Global.GRAVITY*delta

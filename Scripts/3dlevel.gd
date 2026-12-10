@@ -2,7 +2,7 @@ extends Level
 class_name Pseudo3d
 
 var base_cleared:=false
-var level=1
+var level=8
 var action:int
 var steps:=0
 const mine_x:=8
@@ -36,11 +36,6 @@ func _ready() -> void:
 	tween.tween_property($BaseSpace/ColorRect,"modulate:a",0.0,1.5)
 	await tween.finished
 	spawn_green_soldier()
-	
-func _process(delta: float) -> void:
-	$CameraFollower/BulletKillZone/CollisionShapeIdle.disabled=(bill.base_y!=104)
-	$CameraFollower/BulletKillZone/CollisionShapeJump.disabled=(bill.base_y!=88)
-	$CameraFollower/BulletKillZone/CollisionShapeProne.disabled=(bill.base_y!=112)
 
 func check_cores():
 	self.cores[level-1]-=1
@@ -79,7 +74,8 @@ func advance():
 
 func spawn_green_soldier():
 	@warning_ignore("narrowing_conversion")
-	action=randi()%4 #will pick an integer which will be mapped to Actions enum
+	action=clampi(roundi(randfn(1.5,1.02)),0,3) #will pick an integer which will be mapped to Actions enum
+	#action=3
 	match action:
 		1,2: #For HOP and WALK
 			var soldier=Soldier.instantiate()
@@ -110,16 +106,15 @@ func spawn_green_soldier():
 				$Enemies.call_deferred("add_child",soldier)
 				soldier.global_position=Vector2(160-soldier.direction*41,109) #This exact coord will spawn the 
 				#soldier right outside the inner wall without despawning him in killzone
-				await get_tree().create_timer(randf_range(0.2,0.5)).timeout
+				await get_tree().create_timer(1.0).timeout
 	
 func _on_kill_zone_body_entered(body):
 	body.queue_free()
-	await get_tree().create_timer(0.25).timeout
+	await get_tree().create_timer(0.5).timeout
 	var enemies=0
 	for child in $Enemies.get_children():
 		if child is SolidEnemy:
 			enemies+=1
-	await get_tree().create_timer(0.5).timeout
 	if enemies==0 and !self.base_cleared:
 		spawn_green_soldier()
 
@@ -141,8 +136,19 @@ func _on_bomb_timer_timeout():
 		$Enemies.add_child(bomb)
 		$BombTimer.start(5.0)
 
-func _on_bullet_kill_zone_area_entered(area: Area2D) -> void:
-	area.queue_free()
+func _on_jump_kill_zone_area_entered(area: Area2D) -> void:
+	if area.base_y==$CameraFollower/JumpKillZone.global_position.y:
+		area.queue_free()
+
+
+func _on_idle_kill_zone_area_entered(area: Area2D) -> void:
+	if area.base_y==$CameraFollower/IdleKillZone.global_position.y:
+		area.queue_free()
+
+
+func _on_prone_kill_zone_area_entered(area: Area2D) -> void:
+	if area.base_y==$CameraFollower/ProneKillZone.global_position.y:
+		area.queue_free()
 
 
 func _on_enemy_bullet_kill_zone_area_entered(area: Area2D) -> void:

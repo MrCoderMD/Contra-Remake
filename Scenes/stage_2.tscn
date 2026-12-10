@@ -8,14 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://ciljms5xa6gr8" path="res://Images/electro.png" id="3_wxne6"]
 [ext_resource type="PackedScene" uid="uid://cxpyehovc1wl4" path="res://Scenes/bill.tscn" id="4_eoyph"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_eoyph"]
-size = Vector2(96, 4)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_wxne6"]
-size = Vector2(96, 4)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_j7yc3"]
-size = Vector2(96, 4)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m6j64"]
+size = Vector2(128, 3)
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_ujlcv"]
 a = Vector2(-96, 0)
@@ -92,25 +86,29 @@ texture = ExtResource("3_i2od2")
 
 [node name="CameraFollower" type="Node2D" parent="." unique_id=427835446]
 
-[node name="BulletKillZone" type="Area2D" parent="CameraFollower" unique_id=436695099]
-position = Vector2(160, 96)
+[node name="JumpKillZone" type="Area2D" parent="CameraFollower" unique_id=774140759]
+position = Vector2(160, 88)
 collision_layer = 0
 collision_mask = 8
 
-[node name="CollisionShapeIdle" type="CollisionShape2D" parent="CameraFollower/BulletKillZone" unique_id=1924536360]
-position = Vector2(0, 8)
-shape = SubResource("RectangleShape2D_eoyph")
-disabled = true
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CameraFollower/JumpKillZone" unique_id=19364761]
+shape = SubResource("RectangleShape2D_m6j64")
 
-[node name="CollisionShapeJump" type="CollisionShape2D" parent="CameraFollower/BulletKillZone" unique_id=822665537]
-position = Vector2(0, -12)
-shape = SubResource("RectangleShape2D_wxne6")
-disabled = true
+[node name="IdleKillZone" type="Area2D" parent="CameraFollower" unique_id=1664598070]
+position = Vector2(160, 104)
+collision_layer = 0
+collision_mask = 8
 
-[node name="CollisionShapeProne" type="CollisionShape2D" parent="CameraFollower/BulletKillZone" unique_id=858888138]
-position = Vector2(0, 19)
-shape = SubResource("RectangleShape2D_j7yc3")
-disabled = true
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CameraFollower/IdleKillZone" unique_id=1016039827]
+shape = SubResource("RectangleShape2D_m6j64")
+
+[node name="ProneKillZone" type="Area2D" parent="CameraFollower" unique_id=1050528093]
+position = Vector2(160, 112)
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CameraFollower/ProneKillZone" unique_id=1450175426]
+shape = SubResource("RectangleShape2D_m6j64")
 
 [node name="EnemyBulletKillZone" type="Area2D" parent="CameraFollower" unique_id=1129603647]
 position = Vector2(160, 184)
@@ -209,7 +207,10 @@ one_shot = true
 [node name="BombTimer" type="Timer" parent="." unique_id=1215013261]
 one_shot = true
 
-[connection signal="area_entered" from="CameraFollower/BulletKillZone" to="." method="_on_bullet_kill_zone_area_entered"]
+[node name="CollisionTimer" type="Timer" parent="." unique_id=1250400762]
+wait_time = 0.5
+autostart = true
+
 [connection signal="area_entered" from="CameraFollower/EnemyBulletKillZone" to="." method="_on_enemy_bullet_kill_zone_area_entered"]
 [connection signal="body_entered" from="CameraFollower/SoldierFloor/KillZone" to="." method="_on_kill_zone_body_entered"]
 [connection signal="timeout" from="MineTimer" to="." method="_on_mine_timer_timeout"]

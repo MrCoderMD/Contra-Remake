@@ -9,10 +9,13 @@ var base_hp:=1
 var points:=100
 var dir:int
 var order:int
+var invincible:=true
 @onready var itime:=Time.get_ticks_msec()
 
 func _ready() -> void:
-	get_tree().create_timer(0.5).connect("timeout",func():self.set_collision_layer_value(6,true))
+	get_tree().create_timer(0.5).connect("timeout",func():
+		invincible=false
+		self.set_collision_layer_value(6,true))
 	dir=self.direction
 	if self.action==Action.HOP:
 		state=States.CROUCH
@@ -28,9 +31,11 @@ func _ready() -> void:
 			$StateChange.start((25+self.order*10)/SPEED)
 			$ShootTimer.start((25+self.order*10)/SPEED+0.5)
 		else:
-			$ShootTimer.start(0.25 if level.is_base1 else 0.5)
+			$ShootTimer.start(0.25)
 
 func _physics_process(delta: float) -> void:
+	if !invincible:
+		self.set_collision_layer_value(6,level.bill.is_on_floor())
 	if self.hp>0:
 		if direction:
 			velocity.x = direction * SPEED*(0.5 if state==States.JUMP else 1.0)
@@ -66,7 +71,7 @@ func _on_state_change_timeout() -> void:
 				direction=0
 				anim.play("idle")
 				self.state=States.IDLE
-				$StateChange.start(0.3 if self.action==Action.WALK else 0.5)
+				$StateChange.start(0.3 if self.action==Action.WALK else 1.0)
 		elif state==States.IDLE:
 			if action==Action.WALK:
 				self.direction=sign(dir)
@@ -100,7 +105,7 @@ func _on_shoot_timer_timeout() -> void:
 		#at the same speed. If you normalized the vector it will look like a spread shot giving feeling of a top-down
 		#view rather that a 3D view.
 		if self.action==Action.USB:
-			$ShootTimer.start(0.25)
+			$ShootTimer.start(0.3)
 
 func death():
 	self.velocity=Vector2.ZERO

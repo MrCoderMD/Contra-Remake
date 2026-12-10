@@ -44,11 +44,12 @@ var base_cleared:=false
 
 func _ready() -> void:
 	await get_tree().process_frame
+	if get_collision_mask_value(5):
+		invincibility()
 	set_sfx()
 	level=get_parent()
 
 func _physics_process(delta: float) -> void:
-	invincibility()
 	# Get the input direction and handle the movement/deceleration.
 	if has_control:
 		direction = $Controls.direction
@@ -207,9 +208,9 @@ func death():
 
 func invincibility():
 	$HurtBox.set_collision_mask_value(5,false)
-	for i in 10:
+	for i in 40:
 		self.visible=!self.visible
-		await get_tree().create_timer(0.5).timeout
+		await get_tree().create_timer(0.125).timeout
 	self.visible=true
 	$HurtBox.set_collision_mask_value(5,true)
 
