@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://cl0tgww7hsuq4"]
 
-[ext_resource type="Script" uid="uid://bc4nlr4xsd73r" path="res://Scripts/bullet_laser.gd" id="1_p34fn"]
+[ext_resource type="Script" uid="uid://cvenb3msistlg" path="res://Scripts/player_bullet.gd" id="1_p34fn"]
 [ext_resource type="Texture2D" uid="uid://bm5rr25w0se66" path="res://Images/bullet_laser.png" id="2_ex7l1"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jyosj"]
 radius = 1.5
 height = 8.0
 
-[node name="Bullet_Laser" type="Area2D" unique_id=673842152]
+[node name="Bullet_Laser" type="Area2D" unique_id=923609230]
 collision_layer = 12
 collision_mask = 32
 script = ExtResource("1_p34fn")
@@ -27,4 +27,3 @@ rect = Rect2(0, -1.5, 3, 3)
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
-[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

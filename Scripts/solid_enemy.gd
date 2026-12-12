@@ -32,8 +32,7 @@ func damage():
 		death()
 		
 func death():
-	self.velocity=Vector2.ZERO
-	self.direction=0
+	self.set_physics_process(false)
 	self.set_collision_layer_value(6,false)
 	Global.score+=self.points
 	if Global.score>Global.hiscore:

@@ -12,6 +12,9 @@ const wall_coords=[[Vector2(136,104),Vector2(160,104),Vector2(184,104)], #1
 	[Vector2(160,104),Vector2(160,88)], #7
 	[Vector2(160,104),Vector2(136,104),Vector2(184,104),Vector2(160,80)]] #8
 const objs=[[1,3,1],[0,0,0,0],[3,3,1],[1,0,0],[0,1,0],[0],[1,0],[2,1,1,1]]
+const red_spawn=[Global.Weapons.D,Global.Weapons.F,Global.Weapons.L,Global.Weapons.B,\
+	Global.Weapons.R,Global.Weapons.S,Global.Weapons.F,Global.Weapons.M]
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	super()

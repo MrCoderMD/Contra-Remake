@@ -2,7 +2,7 @@ extends Level
 class_name Pseudo3d
 
 var base_cleared:=false
-var level=8
+var level=6
 var action:int
 var steps:=0
 const mine_x:=8
@@ -36,7 +36,15 @@ func _ready() -> void:
 	tween.tween_property($BaseSpace/ColorRect,"modulate:a",0.0,1.5)
 	await tween.finished
 	spawn_green_soldier()
+	if self.red_spawn[self.level-1]!=Global.Weapons.D:
+		$RedSoldierTimer.start(1.0)
 
+func _on_red_soldier_timer_timeout() -> void:
+	var red=load("res://Scenes/red_soldier.tscn").instantiate()
+	red.global_position=Vector2(119,109)
+	red.weapon=self.red_spawn[self.level-1]
+	$Enemies.add_child(red)
+	
 func check_cores():
 	self.cores[level-1]-=1
 	if self.cores[level-1]==0:
@@ -56,11 +64,16 @@ func check_cores():
 				var boom=self.blast.instantiate()
 				boom.global_position=$Wall.global_position-Vector2(x,y)*16
 				self.add_child(boom)
+		$CameraFollower/Blast.play()
+		$RedSoldierTimer.stop()
 		base_cleared=true
 		self.steps=0
 
 func advance():
 	self.steps+=1
+	if self.steps==1:
+		if has_node("Weapon"):
+			$Weapon.queue_free()
 	$BaseSpace.region_rect=Rect2(0+256*self.steps,0,256,224)
 	if self.steps>3:
 		level+=1
@@ -74,8 +87,8 @@ func advance():
 
 func spawn_green_soldier():
 	@warning_ignore("narrowing_conversion")
-	action=clampi(roundi(randfn(1.5,1.02)),0,3) #will pick an integer which will be mapped to Actions enum
-	#action=3
+	#action=clampi(roundi(randfn(1.5,1.02)),0,3) #will pick an integer which will be mapped to Actions enum
+	action=[1,2].pick_random()
 	match action:
 		1,2: #For HOP and WALK
 			var soldier=Soldier.instantiate()
@@ -120,20 +133,43 @@ func _on_kill_zone_body_entered(body):
 
 func _on_mine_timer_timeout():
 	if !self.base_cleared:
-		for i in 5:
-			var mine=Mine.instantiate()
-			var x_pos=($Wall/BaseMineSlot.global_position.x-32)+mine_x+i*12
-			mine.global_position=Vector2(x_pos,$Wall/BaseMineSlot.global_position.y)
-			mine.z_index=1
-			$Enemies.add_child(mine)
-			$MineTimer.start(3.0)
+		var pattern=randi()%4
+		print(pattern)
+		if pattern<=1:
+			for i in 5:
+				throw_mine(i)
+				if pattern!=0:
+					await get_tree().create_timer(0.25).timeout
+		elif pattern==2:
+			for i in 5:
+				throw_mine(4-i)
+				await get_tree().create_timer(0.25).timeout
+		else:
+			throw_mine(2)
+			await get_tree().create_timer(0.25).timeout
+			for i in [1,0]:
+				throw_mine(i)
+				throw_mine(4-i)
+				await get_tree().create_timer(0.25).timeout
+		$MineTimer.start(3.0)
+
+func throw_mine(i:int):
+		var mine=Mine.instantiate()
+		var x_pos=($Wall/BaseMineSlot.global_position.x-32)+mine_x+i*12
+		mine.global_position=Vector2(x_pos,$Wall/BaseMineSlot.global_position.y)
+		mine.z_index=1
+		$Enemies.add_child(mine)
+
+func throw_bomb():
+	var bomb=Bomb.instantiate()
+	bomb.global_position=Vector2(0.375*bill.global_position.x+100,96)
+	bomb.z_index=1
+	$Enemies.add_child(bomb)
+	
 
 func _on_bomb_timer_timeout():
 	if !self.base_cleared:
-		var bomb=Bomb.instantiate()
-		bomb.global_position=Vector2(0.375*bill.global_position.x+100,96)
-		bomb.z_index=1
-		$Enemies.add_child(bomb)
+		throw_bomb()
 		$BombTimer.start(5.0)
 
 func _on_jump_kill_zone_area_entered(area: Area2D) -> void:

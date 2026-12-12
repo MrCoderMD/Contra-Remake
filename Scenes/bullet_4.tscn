@@ -3,22 +3,20 @@
 [ext_resource type="Texture2D" uid="uid://d1rml5kfeo43r" path="res://Images/bullet_4.png" id="1_5sb6d"]
 [ext_resource type="Script" uid="uid://cnu1lfvk5bpyy" path="res://Scripts/bullet_4.gd" id="1_nevbr"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_nevbr"]
-size = Vector2(3, 3)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wq0kw"]
+size = Vector2(4, 4)
 
-[node name="Bullet4" type="Node2D" unique_id=1458536218]
-script = ExtResource("1_nevbr")
-
-[node name="bullet1" type="Area2D" parent="." unique_id=801156616]
-position = Vector2(0, -12)
+[node name="Bullet4" type="Area2D" unique_id=1111353092]
 collision_layer = 12
 collision_mask = 32
+script = ExtResource("1_nevbr")
+metadata/_custom_type_script = "uid://cvenb3msistlg"
 
-[node name="Sprite2D" type="Sprite2D" parent="bullet1" unique_id=794942938]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=794942938]
 texture = ExtResource("1_5sb6d")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="bullet1" unique_id=1480559084]
-shape = SubResource("RectangleShape2D_nevbr")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1480559084]
+shape = SubResource("RectangleShape2D_wq0kw")
 
-[connection signal="area_entered" from="bullet1" to="." method="_on_bullet_1_area_entered"]
-[connection signal="body_entered" from="bullet1" to="." method="_on_bullet_1_body_entered"]
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,6 +1,6 @@
 extends HLevel
 # Called when the node enters the scene tree for the first time.
-
+const bullet=preload("res://Scenes/bullet_5.tscn")
 @onready var boss=$DefenseWall
 
 func _ready() -> void:

@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bghyl2sha105f" path="res://Images/base_wall.png" id="3_ep57u"]
 [ext_resource type="Texture2D" uid="uid://cfiap85fbwd8j" path="res://Images/base_mine_slot.png" id="4_f6a6x"]
 [ext_resource type="Texture2D" uid="uid://ddwmsl6n2koqn" path="res://Images/NES - Contra - Stages - Stage 2 & 4.png" id="6_2c4a1"]
+[ext_resource type="AudioStream" uid="uid://bcbt36rsnhr1v" path="res://Sounds/base-explosion.mp3" id="6_jl16h"]
 [ext_resource type="Texture2D" uid="uid://ciljms5xa6gr8" path="res://Images/electro.png" id="7_inkel"]
 [ext_resource type="AudioStream" uid="uid://1wgqb7o3766n" path="res://Sounds/3 - Bases I  II (Stages 2  4).mp3" id="8_1c6ud"]
 [ext_resource type="PackedScene" uid="uid://cxpyehovc1wl4" path="res://Scenes/bill.tscn" id="9_205st"]
@@ -128,7 +129,6 @@ shape = SubResource("SegmentShape2D_ggxli")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="CameraFollower" unique_id=2057296592]
 position = Vector2(160, 120)
-collision_layer = 8
 collision_mask = 0
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="CameraFollower/StaticBody2D" unique_id=1879622686]
@@ -145,6 +145,10 @@ shape = SubResource("SegmentShape2D_l5dhj")
 
 [node name="BgMusic" type="AudioStreamPlayer2D" parent="CameraFollower" unique_id=1946709707]
 stream = ExtResource("8_1c6ud")
+autoplay = true
+
+[node name="Blast" type="AudioStreamPlayer2D" parent="CameraFollower" unique_id=2021700721]
+stream = ExtResource("6_jl16h")
 
 [node name="SoldierFloor" type="StaticBody2D" parent="CameraFollower" unique_id=417004032]
 position = Vector2(160, 121)
@@ -213,8 +217,8 @@ one_shot = true
 [node name="BombTimer" type="Timer" parent="." unique_id=648817149]
 one_shot = true
 
-[node name="CollisionTimer" type="Timer" parent="." unique_id=761563562]
-autostart = true
+[node name="RedSoldierTimer" type="Timer" parent="." unique_id=761563562]
+one_shot = true
 
 [connection signal="area_entered" from="CameraFollower/JumpKillZone" to="." method="_on_jump_kill_zone_area_entered"]
 [connection signal="area_entered" from="CameraFollower/IdleKillZone" to="." method="_on_idle_kill_zone_area_entered"]
@@ -223,4 +227,4 @@ autostart = true
 [connection signal="body_entered" from="CameraFollower/SoldierFloor/KillZone" to="." method="_on_kill_zone_body_entered"]
 [connection signal="timeout" from="MineTimer" to="." method="_on_mine_timer_timeout"]
 [connection signal="timeout" from="BombTimer" to="." method="_on_bomb_timer_timeout"]
-[connection signal="timeout" from="CollisionTimer" to="." method="_on_collision_timer_timeout"]
+[connection signal="timeout" from="RedSoldierTimer" to="." method="_on_red_soldier_timer_timeout"]

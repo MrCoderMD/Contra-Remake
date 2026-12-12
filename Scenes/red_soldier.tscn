@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://b2mkdmqgt8g4l"]
+
+[ext_resource type="Script" uid="uid://bnsi78v1x2lwk" path="res://Scripts/red_soldier.gd" id="1_krbhw"]
+[ext_resource type="Texture2D" uid="uid://dgv7lwm2qijvs" path="res://Images/192883.png" id="2_ycheu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j3oe0"]
+size = Vector2(9, 18)
+
+[node name="RedSoldier" type="CharacterBody2D" unique_id=1032446718]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_krbhw")
+metadata/_custom_type_script = "uid://dicaf2p0ylgxv"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=226804608]
+texture_filter = 1
+texture = ExtResource("2_ycheu")
+region_enabled = true
+region_rect = Rect2(211, 66, 9, 18)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=598730043]
+shape = SubResource("RectangleShape2D_j3oe0")
+
+[node name="StateChange" type="Timer" parent="." unique_id=60661309]
+wait_time = 0.833
+autostart = true
+
+[connection signal="timeout" from="StateChange" to="." method="_on_state_change_timeout"]

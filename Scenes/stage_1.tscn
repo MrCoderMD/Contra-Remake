@@ -643,7 +643,7 @@ offset = Vector2(-53.333, 0)
 
 [node name="WallCapsule" parent="." unique_id=1559421857 instance=ExtResource("6_sfwwm")]
 position = Vector2(335, 159)
-weapon = 1
+weapon = 2
 
 [node name="WallCapsule2" parent="." unique_id=745318880 instance=ExtResource("6_sfwwm")]
 position = Vector2(1584, 160)

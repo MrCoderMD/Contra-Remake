@@ -3,7 +3,7 @@ extends AreaEnemy
 
 var base_hp:=1
 var velocity:Vector2
-const SPEED:=100
+const SPEED:=75
 var phase:=1
 var vertex:Vector2
 var dx:float

@@ -19,5 +19,3 @@ func check_cores():
 		self.boss.can_move=true
 		self.boss.set_collision_layer_value(6,true)
 		self.boss.get_node("ShootTimer").start(1.0)
-
-	stage_clear()

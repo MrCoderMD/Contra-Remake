@@ -13,17 +13,9 @@ enum PlayerType{NORMAL,PSEUDO3D,BOSS3D}
 @onready var fire_interval:float=Global.FireInterval[Global.weapon]
 @onready var state:=$StateMachine/Jump
 
-@onready var markers={
-	"shoot":Vector2(16 if !upper.flip_h else -16,-4),
-	"jump":Vector2(9 if !upper.flip_h else -9,-11),
-	"prone":Vector2(19 if !upper.flip_h else -19,7),
-	"udshoot":Vector2(12 if !upper.flip_h else -12,-18),
-	"ushoot":Vector2(6 if !upper.flip_h else -6,-28),
-	"dshoot":Vector2(14 if !upper.flip_h else -14,8),
-	"idle":Vector2(16 if !upper.flip_h else -16,-4),
-}
-
+@warning_ignore("unused_signal")
 signal timer_start
+@warning_ignore("unused_signal")
 signal timer_stop
 
 const SPEED = 75.0
@@ -54,7 +46,7 @@ func _physics_process(delta: float) -> void:
 	if has_control:
 		direction = $Controls.direction
 		if direction.y==0:
-			if player_type==PlayerType.NORMAL or (player_type==PlayerType.BOSS3D and direction.x!=0):
+			if player_type==PlayerType.NORMAL:
 				marker.position=Vector2(-22 if upper.flip_h else 22,-4)
 			else:
 				marker.position=Vector2(0,-25)
@@ -119,7 +111,7 @@ func _physics_process(delta: float) -> void:
 						Global.Weapons.S: #Condition for Spread gun	
 							if player_type!=1:
 								var bull_dir=atan2(bull_vel.y,bull_vel.x)
-								var angle=PI/8 #Limiting spread to 45 deg
+								var angle=PI/12 #Limiting spread to 30 deg
 								var dirs=[Vector2(cos(bull_dir-angle),sin(bull_dir-angle)),Vector2(cos(bull_dir-angle/2),sin(bull_dir-angle/2)),bull_vel,Vector2(cos(bull_dir+angle/2),sin(bull_dir+angle/2)),Vector2(cos(bull_dir+angle),sin(bull_dir+angle))]
 								for n in 5:
 									launch_bullet("res://Scenes/bullet_3.tscn","res://Sounds/spread.mp3",350,dirs[n])
@@ -168,6 +160,7 @@ func _physics_process(delta: float) -> void:
 								level.get_node("Enemies").call_deferred("add_child",bullet)
 								bullet.z_index=1
 								bullet.dir=bull_vel
+								bullet.SPEED=400
 								bullet.rotation_degrees=atan2(bull_vel.y,bull_vel.x)*180/PI
 								bullet.global_position=$Marker2D.global_position+(dis*3-i*dis)*bullet.dir
 							$BulletSound.play()
@@ -204,6 +197,7 @@ func _on_anim_timer_timeout() -> void:
 		upper.play("swim_idle")
 	
 func death():
+	$HurtBox.set_collision_mask_value(5,false)
 	$StateMachine/Death.enter()
 
 func invincibility():
@@ -229,7 +223,6 @@ func launch_bullet(bullet_source:String, sound:String, speed:=400.0, dir=bull_ve
 
 
 func _on_hurt_box_body_entered(_body: Node2D) -> void:
-	$HurtBox.set_collision_mask_value(5,false)
 	death()
 
 

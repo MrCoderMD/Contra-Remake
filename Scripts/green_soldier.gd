@@ -7,12 +7,12 @@ enum States{IDLE,RUN,JUMP,CROUCH}
 var state:States
 var base_hp:=1
 var points:=100
+var invincible:=true
 var dir:int
 var order:int
-var invincible:=true
-@onready var itime:=Time.get_ticks_msec()
 
 func _ready() -> void:
+	super()
 	get_tree().create_timer(0.5).connect("timeout",func():
 		invincible=false
 		self.set_collision_layer_value(6,true))
@@ -64,6 +64,11 @@ func _on_state_change_timeout() -> void:
 				anim.play("jump")
 				for i in 3:
 					await get_tree().process_frame
+				var bullet=self.level.Bullet.instantiate()
+				bullet.global_position=self.global_position
+				bullet.dir=Vector2((0.7*self.global_position.x-112),level.bill.global_position.y-self.global_position.y)/100
+				bullet.z_index=1
+				level.get_node("Enemies").add_child(bullet)
 				self.state=States.JUMP
 		elif state==States.RUN:
 			if action in [Action.WALK,Action.MJ4]:
@@ -71,18 +76,18 @@ func _on_state_change_timeout() -> void:
 				direction=0
 				anim.play("idle")
 				self.state=States.IDLE
+				while abs(0.375*level.bill.global_position.x+100-global_position.x)<=8:
+					level.throw_bomb()
+					await get_tree().create_timer(0.5).timeout
 				$StateChange.start(0.3 if self.action==Action.WALK else 1.0)
 		elif state==States.IDLE:
 			if action==Action.WALK:
-				self.direction=sign(dir)
+				self.direction=sign(level.bill.global_position.x-global_position.x)
 				anim.play("run")
 				self.state=States.RUN
-				$StateChange.start([2,4].pick_random()/15.0)
+				$StateChange.start(2/15.0)
 			else:
-				if self.global_position.x>160:
-					self.direction=1
-				else:
-					self.direction=-1
+				self.direction=sign(160-0.375*level.bill.global_position.x+100)
 				anim.play("run")
 				self.state=States.RUN
 				$StateChange.start(2/15.0)
@@ -93,14 +98,19 @@ func _on_shoot_timer_timeout() -> void:
 	if self.hp>0 and !level.base_cleared:
 		var bullet
 		if !self.level.is_base1 and self.action==Action.USB:
-			bullet=self.level.Mine.instantiate()
-			bullet.global_position=self.global_position+Vector2(0,8)
+			if randi()%2==1:
+				bullet=self.level.Mine.instantiate()
+				bullet.global_position=self.global_position+Vector2(0,8)
+				bullet.z_index=1
+				level.get_node("Enemies").add_child(bullet)
+			else:
+				level.throw_bomb(self.global_position)
 		else:
 			bullet=self.level.Bullet.instantiate()
 			bullet.global_position=self.global_position
 			bullet.dir=Vector2((0.7*self.global_position.x-112),level.bill.global_position.y-self.global_position.y)/100
-		bullet.z_index=1
-		level.get_node("Enemies").add_child(bullet)
+			bullet.z_index=1
+			level.get_node("Enemies").add_child(bullet)
 		#100 is the speed of the bullet shot by soldiers. It is divided so that it looks like the bullets are coming
 		#at the same speed. If you normalized the vector it will look like a spread shot giving feeling of a top-down
 		#view rather that a 3D view.
@@ -108,6 +118,5 @@ func _on_shoot_timer_timeout() -> void:
 			$ShootTimer.start(0.3)
 
 func death():
-	self.velocity=Vector2.ZERO
 	await super()
 	level._on_kill_zone_body_entered(self)

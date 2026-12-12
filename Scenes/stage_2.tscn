@@ -120,7 +120,6 @@ shape = SubResource("SegmentShape2D_ujlcv")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="CameraFollower" unique_id=639987264]
 position = Vector2(160, 120)
-collision_layer = 8
 collision_mask = 0
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="CameraFollower/StaticBody2D" unique_id=365027256]
@@ -207,10 +206,12 @@ one_shot = true
 [node name="BombTimer" type="Timer" parent="." unique_id=1215013261]
 one_shot = true
 
-[node name="CollisionTimer" type="Timer" parent="." unique_id=1250400762]
-wait_time = 0.5
-autostart = true
+[node name="RedSoldierTimer" type="Timer" parent="." unique_id=833001929]
+one_shot = true
 
+[connection signal="area_entered" from="CameraFollower/JumpKillZone" to="." method="_on_jump_kill_zone_area_entered"]
+[connection signal="area_entered" from="CameraFollower/IdleKillZone" to="." method="_on_idle_kill_zone_area_entered"]
+[connection signal="area_entered" from="CameraFollower/ProneKillZone" to="." method="_on_prone_kill_zone_area_entered"]
 [connection signal="area_entered" from="CameraFollower/EnemyBulletKillZone" to="." method="_on_enemy_bullet_kill_zone_area_entered"]
 [connection signal="body_entered" from="CameraFollower/SoldierFloor/KillZone" to="." method="_on_kill_zone_body_entered"]
 [connection signal="timeout" from="MineTimer" to="." method="_on_mine_timer_timeout"]

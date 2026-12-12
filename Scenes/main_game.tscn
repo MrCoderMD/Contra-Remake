@@ -2,17 +2,23 @@
 
 [ext_resource type="Script" uid="uid://dob666dnrj5ay" path="res://Scripts/main_game.gd" id="1_0e3vx"]
 [ext_resource type="PackedScene" uid="uid://bl86e4brni0f3" path="res://Scenes/ui.tscn" id="1_l756w"]
+[ext_resource type="LabelSettings" uid="uid://8km75gk3x115" path="res://content_label.tres" id="2_0e3vx"]
 
 [node name="MainGame" type="Control" unique_id=1051284606]
 layout_mode = 3
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_0e3vx")
+
+[node name="Label" type="Label" parent="." unique_id=421799620]
+layout_mode = 0
+offset_right = 86.0
+offset_bottom = 23.0
+scale = Vector2(0.75, 0.75)
+label_settings = ExtResource("2_0e3vx")
 
 [node name="UI" parent="." unique_id=1787892788 instance=ExtResource("1_l756w")]
 
