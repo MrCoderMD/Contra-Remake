@@ -17,7 +17,7 @@ func _process(_delta: float) -> void:
 	button.position+=dir
 
 func _on_expand_collapse_toggled(toggled_on: bool) -> void:
-	$Control.position.y=-int(toggled_on)*102
+	$Control.position.y=-int(toggled_on)*95
 	$Control/SoundOptions/Expand_Collapse.text="EXPAND" if toggled_on else "COLLAPSE"
 
 

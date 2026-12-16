@@ -6,9 +6,13 @@
 [ext_resource type="Texture2D" uid="uid://c3tnt4l6qjcux" path="res://Images/UI/ShootButton.png" id="3_fm8au"]
 [ext_resource type="Script" uid="uid://fepgt1fa21an" path="res://Scripts/button.gd" id="3_yohy4"]
 [ext_resource type="Texture2D" uid="uid://bwuf2o33d63p5" path="res://Images/UI/ui_jump.png" id="4_yohy4"]
-[ext_resource type="LabelSettings" uid="uid://8km75gk3x115" path="res://content_label.tres" id="7_m4u58"]
 [ext_resource type="Script" uid="uid://2d4pn7n7mbpf" path="res://Scripts/setting_sliders.gd" id="8_68vmj"]
+[ext_resource type="Theme" uid="uid://bqeuk3nr0ue80" path="res://base_theme.tres" id="8_mqrct"]
 [ext_resource type="FontFile" uid="uid://dsbpnw1b1xb15" path="res://PressStart2P.ttf" id="9_ok5mg"]
+[ext_resource type="Texture2D" uid="uid://b437ed6alqgsq" path="res://Images/slider_icon.png" id="9_on4cc"]
+[ext_resource type="Texture2D" uid="uid://bm5rr25w0se66" path="res://Images/bullet_laser.png" id="10_51t84"]
+
+[sub_resource type="Theme" id="Theme_5xx7q"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bp2qi"]
 
@@ -22,52 +26,81 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dsvr1"]
 
+[sub_resource type="DPITexture" id="DPITexture_mqrkw"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"4\" height=\"8\"><path fill=\"#fff\" fill-opacity=\".25\" d=\"M1 0h2v16H1z\"/></svg>
+"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4cea0"]
+texture = ExtResource("10_51t84")
+axis_stretch_horizontal = 2
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bi5do"]
+texture = ExtResource("10_51t84")
+axis_stretch_horizontal = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8rlcf"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 6
+
+[sub_resource type="Theme" id="Theme_p7ej7"]
+HSlider/constants/center_grabber = 0
+HSlider/constants/grabber_offset = 0
+HSlider/constants/tick_offset = 0
+HSlider/icons/grabber = ExtResource("9_on4cc")
+HSlider/icons/grabber_disabled = ExtResource("9_on4cc")
+HSlider/icons/grabber_highlight = ExtResource("9_on4cc")
+HSlider/icons/tick = SubResource("DPITexture_mqrkw")
+HSlider/styles/grabber_area = SubResource("StyleBoxTexture_4cea0")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxTexture_bi5do")
+HSlider/styles/slider = SubResource("StyleBoxFlat_8rlcf")
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_on4cc"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
-border_width_left = 5
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 5
+border_width_left = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.84705883, 0.15686275, 0, 1)
+border_blend = true
+expand_margin_top = 3.0
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mqrct"]
+bg_color = Color(0.53333336, 0.078431375, 0, 1)
+border_width_left = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.972549, 0.72156864, 0, 1)
+border_blend = true
+expand_margin_top = 3.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_51t84"]
+bg_color = Color(0.53333336, 0.078431375, 0, 1)
+border_width_left = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.972549, 0.72156864, 0, 1)
 border_blend = true
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_51t84"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mqrkw"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8rlcf"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ekwfx"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4vmgb"]
-content_margin_top = 5.0
-bg_color = Color(0.6, 0.6, 0.6, 0)
-border_width_left = 5
-border_width_right = 5
-border_width_bottom = 5
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ok5mg"]
+bg_color = Color(0.53333336, 0.078431375, 0, 1)
+border_width_left = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.972549, 0.72156864, 0, 1)
 border_blend = true
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m4u58"]
-bg_color = Color(0.6, 0.6, 0.6, 0)
-border_width_left = 5
-border_width_right = 5
-border_width_bottom = 5
-expand_margin_top = 5.0
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_m4u58"]
+expand_margin_top = 3.0
 
 [node name="Layout" type="Node2D" unique_id=725876923]
 process_mode = 3
 script = ExtResource("1_fm8au")
-
-[node name="ColorRect" type="ColorRect" parent="." unique_id=2071519592]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_right = 426.0
-offset_bottom = 240.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 1)
 
 [node name="joystick" type="Sprite2D" parent="." unique_id=1751179984]
 position = Vector2(60.999992, 174)
@@ -95,6 +128,7 @@ script = ExtResource("3_yohy4")
 offset_left = 93.0
 offset_right = 333.0
 offset_bottom = 130.0
+theme = ExtResource("8_mqrct")
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
@@ -107,15 +141,14 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="Label" type="Label" parent="Control/SoundOptions/Size" unique_id=726006202]
+custom_minimum_size = Vector2(56, 8)
 layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 12
 text = "SIZE"
-label_settings = ExtResource("7_m4u58")
 
 [node name="Slider" type="HSlider" parent="Control/SoundOptions/Size" unique_id=1268966770]
 layout_mode = 2
 size_flags_horizontal = 3
+theme = SubResource("Theme_5xx7q")
 min_value = 10.0
 max_value = 200.0
 value = 100.0
@@ -125,7 +158,6 @@ script = ExtResource("8_68vmj")
 custom_minimum_size = Vector2(44, 11)
 layout_mode = 2
 text = "100%"
-label_settings = ExtResource("7_m4u58")
 horizontal_alignment = 2
 
 [node name="Opacity" type="HBoxContainer" parent="Control/SoundOptions" unique_id=153496699]
@@ -133,10 +165,8 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="Control/SoundOptions/Opacity" unique_id=2110702384]
 layout_mode = 2
-size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 0
 text = "OPACITY"
-label_settings = ExtResource("7_m4u58")
 
 [node name="Slider" type="HSlider" parent="Control/SoundOptions/Opacity" unique_id=784468784]
 layout_mode = 2
@@ -149,7 +179,6 @@ script = ExtResource("8_68vmj")
 custom_minimum_size = Vector2(44, 11)
 layout_mode = 2
 text = "100%"
-label_settings = ExtResource("7_m4u58")
 horizontal_alignment = 2
 
 [node name="Control" type="HBoxContainer" parent="Control/SoundOptions" unique_id=941640976]
@@ -230,53 +259,33 @@ size_flags_horizontal = 4
 [node name="Save" type="Button" parent="Control/SoundOptions/HBoxContainer" unique_id=1358654315]
 layout_mode = 2
 size_flags_horizontal = 6
-theme_override_colors/font_color = Color(0.53333336, 0.53333336, 0.53333336, 1)
-theme_override_fonts/font = ExtResource("9_ok5mg")
+theme = SubResource("Theme_p7ej7")
 theme_override_font_sizes/font_size = 8
-theme_override_styles/normal = SubResource("StyleBoxFlat_on4cc")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_51t84")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_mqrkw")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_8rlcf")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_ekwfx")
 text = "SAVE"
 
 [node name="Default" type="Button" parent="Control/SoundOptions/HBoxContainer" unique_id=560015630]
 layout_mode = 2
 size_flags_horizontal = 6
-theme_override_colors/font_color = Color(0.53333336, 0.53333336, 0.53333336, 1)
-theme_override_fonts/font = ExtResource("9_ok5mg")
 theme_override_font_sizes/font_size = 8
-theme_override_styles/normal = SubResource("StyleBoxFlat_on4cc")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_51t84")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_mqrkw")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_8rlcf")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_ekwfx")
 text = "DEFAULT"
 
 [node name="Cancel" type="Button" parent="Control/SoundOptions/HBoxContainer" unique_id=1832395136]
 layout_mode = 2
 size_flags_horizontal = 6
-theme_override_colors/font_color = Color(0.53333336, 0.53333336, 0.53333336, 1)
-theme_override_fonts/font = ExtResource("9_ok5mg")
 theme_override_font_sizes/font_size = 8
-theme_override_styles/normal = SubResource("StyleBoxFlat_on4cc")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_51t84")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_mqrkw")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_8rlcf")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_ekwfx")
 text = "CANCEL
 "
 
 [node name="Expand_Collapse" type="Button" parent="Control/SoundOptions" unique_id=505197625]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.53333336, 0.53333336, 0.53333336, 1)
-theme_override_colors/font_pressed_color = Color(0.53333336, 0.53333336, 0.53333336, 1)
+size_flags_vertical = 8
 theme_override_fonts/font = ExtResource("9_ok5mg")
 theme_override_font_sizes/font_size = 8
-theme_override_styles/normal = SubResource("StyleBoxFlat_4vmgb")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_m4u58")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_m4u58")
+theme_override_styles/normal = SubResource("StyleBoxFlat_on4cc")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_mqrct")
+theme_override_styles/hover = SubResource("StyleBoxFlat_51t84")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_ok5mg")
 toggle_mode = true
 text = "COLLAPSE
 "

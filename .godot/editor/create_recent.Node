@@ -1,3 +1,5 @@
+RichTextLabel
+TextEdit
 Area2D
 PlayerBullet
 AnimationPlayer
@@ -10,5 +12,3 @@ SolidEnemy
 AnimatedSprite2D
 Marker2D
 AreaEnemy
-Pseudo3DBoss
-Pseudo3d

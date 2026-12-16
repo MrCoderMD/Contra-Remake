@@ -1,26 +1,9 @@
 [gd_scene format=3 uid="uid://5ojrxnrwgylx"]
 
+[ext_resource type="Theme" uid="uid://bqeuk3nr0ue80" path="res://base_theme.tres" id="1_6kysc"]
 [ext_resource type="Script" uid="uid://bxijoqagnatp2" path="res://Scripts/settings.gd" id="1_aaqfp"]
-[ext_resource type="LabelSettings" uid="uid://cdnem6pgnaa70" path="res://header_label.tres" id="1_lhmql"]
-[ext_resource type="LabelSettings" uid="uid://8km75gk3x115" path="res://content_label.tres" id="2_aaqfp"]
 [ext_resource type="FontFile" uid="uid://dsbpnw1b1xb15" path="res://PressStart2P.ttf" id="3_j2dne"]
 [ext_resource type="Script" uid="uid://2d4pn7n7mbpf" path="res://Scripts/setting_sliders.gd" id="4_j2dne"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6vr2p"]
-bg_color = Color(0.6, 0.6, 0.6, 0)
-border_width_left = 5
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 5
-border_blend = true
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_f60ng"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bismi"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rgw85"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_l7vst"]
 
 [node name="Settings" type="Control" unique_id=235199108]
 process_mode = 3
@@ -30,6 +13,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_6kysc")
 script = ExtResource("1_aaqfp")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1268583474]
@@ -48,16 +32,50 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 10
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=200738596]
 layout_mode = 2
 
-[node name="Sound" type="Label" parent="MarginContainer/VBoxContainer" unique_id=152864348]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=2144981533]
+layout_mode = 2
+size_flags_vertical = 2
+
+[node name="Save" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1718653825]
+layout_mode = 2
+size_flags_horizontal = 2
+theme_override_fonts/font = ExtResource("3_j2dne")
+theme_override_font_sizes/font_size = 12
+text = "SAVE"
+
+[node name="Default" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1073819664]
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_fonts/font = ExtResource("3_j2dne")
+theme_override_font_sizes/font_size = 12
+text = "DEFAULT"
+
+[node name="Cancel" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1321128629]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_fonts/font = ExtResource("3_j2dne")
+theme_override_font_sizes/font_size = 12
+text = "CANCEL"
+
+[node name="Customize" type="Button" parent="MarginContainer/VBoxContainer" unique_id=121919854]
+layout_mode = 2
+size_flags_vertical = 2
+theme_override_constants/h_separation = 4
+text = "CUSTOMIZE BUTTONS"
+
+[node name="Sound" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=1080633130]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_font_sizes/font_size = 12
 text = "SOUND"
-label_settings = ExtResource("1_lhmql")
+scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -73,7 +91,6 @@ size_flags_vertical = 3
 layout_mode = 2
 size_flags_horizontal = 3
 text = "MUSIC"
-label_settings = ExtResource("2_aaqfp")
 
 [node name="Slider" type="HSlider" parent="MarginContainer/VBoxContainer/SoundOptions/Music" unique_id=109399318]
 layout_mode = 2
@@ -85,7 +102,6 @@ script = ExtResource("4_j2dne")
 custom_minimum_size = Vector2(44, 11)
 layout_mode = 2
 text = "100%"
-label_settings = ExtResource("2_aaqfp")
 horizontal_alignment = 2
 
 [node name="Sfx" type="HBoxContainer" parent="MarginContainer/VBoxContainer/SoundOptions" unique_id=109127753]
@@ -96,9 +112,8 @@ size_flags_vertical = 3
 layout_mode = 2
 size_flags_horizontal = 3
 text = "SFX"
-label_settings = ExtResource("2_aaqfp")
 
-[node name="Slider" type="HSlider" parent="MarginContainer/VBoxContainer/SoundOptions/Sfx" unique_id=54588792]
+[node name="Slider" type="HSlider" parent="MarginContainer/VBoxContainer/SoundOptions/Sfx" unique_id=158607355]
 layout_mode = 2
 size_flags_horizontal = 3
 value = 100.0
@@ -108,104 +123,41 @@ script = ExtResource("4_j2dne")
 custom_minimum_size = Vector2(44, 11)
 layout_mode = 2
 text = "100%"
-label_settings = ExtResource("2_aaqfp")
 horizontal_alignment = 2
 
-[node name="GamePlay" type="Label" parent="MarginContainer/VBoxContainer" unique_id=540363738]
+[node name="GamePlay" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=2060372404]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_font_sizes/font_size = 12
 text = "GAMEPLAY"
-label_settings = ExtResource("1_lhmql")
+scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Sensi" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1574429615]
 layout_mode = 2
-size_flags_vertical = 3
+size_flags_vertical = 6
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/Sensi" unique_id=1606773791]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "SENSITIVITY"
-label_settings = ExtResource("2_aaqfp")
 
-[node name="Slider" type="HSlider" parent="MarginContainer/VBoxContainer/Sensi" unique_id=565224524]
+[node name="Slider" type="HSlider" parent="MarginContainer/VBoxContainer/Sensi" unique_id=1369361812]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 4
-value = 50.0
+value = 100.0
 script = ExtResource("4_j2dne")
 
 [node name="Value" type="Label" parent="MarginContainer/VBoxContainer/Sensi" unique_id=1318545333]
 custom_minimum_size = Vector2(44, 11)
 layout_mode = 2
 text = "50%"
-label_settings = ExtResource("2_aaqfp")
 horizontal_alignment = 2
 
-[node name="Customize" type="Button" parent="MarginContainer/VBoxContainer" unique_id=121919854]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 2
-theme_override_colors/font_color = Color(0.53333336, 0.53333336, 0.53333336, 1)
-theme_override_fonts/font = ExtResource("3_j2dne")
-theme_override_font_sizes/font_size = 12
-theme_override_styles/normal = SubResource("StyleBoxFlat_6vr2p")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_f60ng")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_bismi")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_rgw85")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_l7vst")
-text = "CUSTOMIZE BUTTONS"
-
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=2144981533]
-layout_mode = 2
-size_flags_vertical = 2
-
-[node name="Save" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1718653825]
-layout_mode = 2
-size_flags_horizontal = 6
-theme_override_colors/font_color = Color(0.53333336, 0.53333336, 0.53333336, 1)
-theme_override_fonts/font = ExtResource("3_j2dne")
-theme_override_font_sizes/font_size = 12
-theme_override_styles/normal = SubResource("StyleBoxFlat_6vr2p")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_f60ng")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_bismi")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_rgw85")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_l7vst")
-text = "SAVE"
-
-[node name="Default" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1978306001]
-layout_mode = 2
-size_flags_horizontal = 6
-theme_override_colors/font_color = Color(0.53333336, 0.53333336, 0.53333336, 1)
-theme_override_fonts/font = ExtResource("3_j2dne")
-theme_override_font_sizes/font_size = 12
-theme_override_styles/normal = SubResource("StyleBoxFlat_6vr2p")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_f60ng")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_bismi")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_rgw85")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_l7vst")
-text = "DEFAULT"
-
-[node name="Cancel" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1992275504]
-layout_mode = 2
-size_flags_horizontal = 6
-theme_override_colors/font_color = Color(0.53333336, 0.53333336, 0.53333336, 1)
-theme_override_fonts/font = ExtResource("3_j2dne")
-theme_override_font_sizes/font_size = 12
-theme_override_styles/normal = SubResource("StyleBoxFlat_6vr2p")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_f60ng")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_bismi")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_rgw85")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_l7vst")
-text = "CANCEL
-"
-
-[connection signal="value_changed" from="MarginContainer/VBoxContainer/SoundOptions/Music/Slider" to="MarginContainer/VBoxContainer/SoundOptions/Music/Slider" method="_on_value_changed"]
-[connection signal="value_changed" from="MarginContainer/VBoxContainer/SoundOptions/Sfx/Slider" to="MarginContainer/VBoxContainer/SoundOptions/Sfx/Slider" method="_on_value_changed"]
-[connection signal="value_changed" from="MarginContainer/VBoxContainer/Sensi/Slider" to="MarginContainer/VBoxContainer/Sensi/Slider" method="_on_value_changed"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/Customize" to="." method="_on_customize_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/Save" to="." method="_on_save_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/Default" to="." method="_on_default_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/Cancel" to="." method="_on_cancel_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Customize" to="." method="_on_customize_pressed"]
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/SoundOptions/Music/Slider" to="MarginContainer/VBoxContainer/SoundOptions/Music/Slider" method="_on_value_changed"]
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/SoundOptions/Sfx/Slider" to="MarginContainer/VBoxContainer/SoundOptions/Sfx/Slider" method="_on_value_changed"]
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/Sensi/Slider" to="MarginContainer/VBoxContainer/Sensi/Slider" method="_on_value_changed"]
