@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://b4qpa14uumv3i" path="res://Scenes/sniper.tscn" id="7_m7dlx"]
 [ext_resource type="PackedScene" uid="uid://bqh6b7exuf2tg" path="res://Scenes/acuba.tscn" id="8_f7u0g"]
 [ext_resource type="PackedScene" uid="uid://cn62r1u0khavl" path="res://Scenes/dogra.tscn" id="9_nqapq"]
-[ext_resource type="Script" uid="uid://v4lrtcjjpjbb" path="res://Scenes/guldaf.gd" id="11_hwtnm"]
+[ext_resource type="Script" uid="uid://v4lrtcjjpjbb" path="res://Scripts/guldaf.gd" id="11_hwtnm"]
 [ext_resource type="Texture2D" uid="uid://dogavxe2o04be" path="res://Images/223816.png" id="11_nqapq"]
 [ext_resource type="AudioStream" uid="uid://dtpk38ehjkogl" path="res://Sounds/enemy-hit.mp3" id="13_frdq4"]
 
@@ -197,12 +197,6 @@ b = Vector2(10, 272)
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_hwtnm"]
 b = Vector2(0, 240)
 
-[sub_resource type="SegmentShape2D" id="SegmentShape2D_wq0kw"]
-b = Vector2(0, 176)
-
-[sub_resource type="SegmentShape2D" id="SegmentShape2D_frdq4"]
-b = Vector2(0, 240)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_hwtnm"]
 atlas = ExtResource("11_nqapq")
 region = Rect2(118, 46, 58, 45)
@@ -307,6 +301,12 @@ animations = [{
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wq0kw"]
 radius = 27.0
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_wq0kw"]
+b = Vector2(0, 176)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_frdq4"]
+b = Vector2(0, 240)
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_j3oe0"]
 b = Vector2(0, 57)
@@ -447,6 +447,46 @@ position = Vector2(3618, 145)
 [node name="VisibleOnScreenEnabler2D3" type="VisibleOnScreenEnabler2D" parent="Enemies/Dogra2" unique_id=832318750]
 rect = Rect2(-48, -32, 96, 64)
 
+[node name="Guldaf" type="Area2D" parent="Enemies" unique_id=69836893]
+position = Vector2(4890, 112)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("11_hwtnm")
+metadata/_custom_type_script = "uid://beds71hq2la8b"
+
+[node name="Body" type="Node2D" parent="Enemies/Guldaf" unique_id=1232053229]
+visible = false
+
+[node name="Upper" type="AnimatedSprite2D" parent="Enemies/Guldaf/Body" unique_id=183067436]
+position = Vector2(0, 14)
+sprite_frames = SubResource("SpriteFrames_j3oe0")
+animation = &"Open"
+autoplay = "Fade"
+centered = false
+offset = Vector2(-29, -45)
+
+[node name="Lower" type="AnimatedSprite2D" parent="Enemies/Guldaf/Body" unique_id=2010302354]
+position = Vector2(0, 14)
+sprite_frames = SubResource("SpriteFrames_wq0kw")
+animation = &"fade"
+centered = false
+offset = Vector2(-23.5, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/Guldaf" unique_id=1975707089]
+shape = SubResource("CircleShape2D_wq0kw")
+
+[node name="Marker2D" type="Marker2D" parent="Enemies/Guldaf" unique_id=1156701221]
+position = Vector2(-21.811035, -12.06665)
+
+[node name="Marker2D2" type="Marker2D" parent="Enemies/Guldaf" unique_id=1186381667]
+position = Vector2(22.188965, -12.06665)
+
+[node name="ShootTimer" type="Timer" parent="Enemies/Guldaf" unique_id=1039264617]
+wait_time = 0.5
+
+[node name="DmgSnd" type="AudioStreamPlayer2D" parent="Enemies/Guldaf" unique_id=615656160]
+stream = ExtResource("13_frdq4")
+
 [node name="Bill" parent="." unique_id=248395669 instance=ExtResource("5_v0aqd")]
 position = Vector2(4635, 95)
 
@@ -467,48 +507,6 @@ collision_mask = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BossTrigger" unique_id=1288693325]
 shape = SubResource("SegmentShape2D_frdq4")
-
-[node name="Guldaf" type="Area2D" parent="." unique_id=1536599345]
-position = Vector2(4890, 112)
-collision_layer = 0
-collision_mask = 0
-script = ExtResource("11_hwtnm")
-
-[node name="Body" type="Node2D" parent="Guldaf" unique_id=1232053229]
-visible = false
-
-[node name="Upper" type="AnimatedSprite2D" parent="Guldaf/Body" unique_id=183067436]
-position = Vector2(0, 14)
-sprite_frames = SubResource("SpriteFrames_j3oe0")
-animation = &"Open"
-autoplay = "Fade"
-centered = false
-offset = Vector2(-29, -45)
-
-[node name="Lower" type="AnimatedSprite2D" parent="Guldaf/Body" unique_id=2010302354]
-position = Vector2(0, 14)
-sprite_frames = SubResource("SpriteFrames_wq0kw")
-animation = &"fade"
-centered = false
-offset = Vector2(-23.5, 0)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Guldaf" unique_id=1975707089]
-shape = SubResource("CircleShape2D_wq0kw")
-
-[node name="Marker2D" type="Marker2D" parent="Guldaf" unique_id=1156701221]
-position = Vector2(-21.811035, -12.06665)
-
-[node name="Marker2D2" type="Marker2D" parent="Guldaf" unique_id=1186381667]
-position = Vector2(22.188965, -12.06665)
-
-[node name="ShootTimer" type="Timer" parent="Guldaf" unique_id=1039264617]
-wait_time = 0.5
-
-[node name="UFOs" type="Node2D" parent="Guldaf" unique_id=1579968330]
-position = Vector2(0, -9)
-
-[node name="DmgSnd" type="AudioStreamPlayer2D" parent="Guldaf" unique_id=615656160]
-stream = ExtResource("13_frdq4")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=498392660]
 z_index = 2
@@ -532,6 +530,6 @@ shape = SubResource("SegmentShape2D_j3oe0")
 [connection signal="body_entered" from="CapsuleTriggers/CapsuleTrigger2" to="." method="_on_capsule_trigger_2_body_entered"]
 [connection signal="screen_entered" from="Enemies/Dogra/VisibleOnScreenEnabler2D2" to="." method="_on_visible_on_screen_enabler_2d_2_screen_entered"]
 [connection signal="screen_entered" from="Enemies/Dogra2/VisibleOnScreenEnabler2D3" to="." method="_on_visible_on_screen_enabler_2d_3_screen_entered"]
+[connection signal="timeout" from="Enemies/Guldaf/ShootTimer" to="Enemies/Guldaf" method="_on_shoot_timer_timeout"]
 [connection signal="body_entered" from="BossTrigger" to="." method="_on_boss_trigger_body_entered"]
-[connection signal="timeout" from="Guldaf/ShootTimer" to="Guldaf" method="_on_shoot_timer_timeout"]
 [connection signal="body_entered" from="Stop" to="." method="_on_stop_body_entered"]

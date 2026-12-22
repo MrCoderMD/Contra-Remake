@@ -39,5 +39,5 @@ var cheats_index={ #A dict consists of an index checking correctness of a cheat.
 
 func _ready() -> void:
 	var play=Config.load_play_settings()
-	level=0
+	level=1
 	hiscore=play["hiscore"]

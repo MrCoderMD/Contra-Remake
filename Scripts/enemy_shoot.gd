@@ -24,7 +24,7 @@ func enter():
 	var bullet_dir=-1 if parent.anim.flip_h else 1
 	parent.direction=0
 	await parent.anim.animation_finished
-	var bullet=parent.level.bullet.instantiate()
+	var bullet=parent.level.Bullet.instantiate()
 	parent.level.call_deferred("add_child",bullet)
 	bullet.global_position=parent.marker.global_position
 	bullet.dir=Vector2(bullet_dir,0)

@@ -1,6 +1,5 @@
 class_name State
 extends Node
-
 @onready var parent=self.get_parent().get_parent()
 
 func enter():

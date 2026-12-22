@@ -1,13 +1,12 @@
 extends State
-@onready var level=self.get_parent().get_parent()
 
 func enter():
-	$"../../AnimatedSprite2D". play("to_crouch")
-	await $"../../AnimatedSprite2D".animation_finished
+	parent.anim. play("to_crouch")
+	await parent.anim.animation_finished
 	parent.state=self
-	$"../../Marker2D".position=Vector2(-12,4.5)
-	var bullet=load("res://Scenes/bullet_5.tscn").instantiate()
+	parent.marker.position=Vector2(-12,4.5)
+	var bullet=parent.level.Bullet.instantiate()
 	bullet.dir=Vector2(-1,0)
-	level.get_node("Enemies").call_deferred("add_child",bullet)
-	bullet.global_position=$"../../Marker2D".global_position
+	parent.level.call_deferred("add_child",bullet)
+	bullet.global_position=parent.marker.global_position
 	$"../../CollisionShape2D".shape.size.y=15

@@ -1,0 +1,315 @@
+[gd_scene format=4 uid="uid://bgd1ljy3f42ym"]
+
+[ext_resource type="Texture2D" uid="uid://chaytrb6a00kj" path="res://Images/ending_water.png" id="1_5jm55"]
+[ext_resource type="Script" uid="uid://b353iqdqy88gh" path="res://Scripts/ending.gd" id="1_kdtd2"]
+[ext_resource type="Texture2D" uid="uid://dsxppltxe4fgw" path="res://Images/ending_island.png" id="2_ox17v"]
+[ext_resource type="Texture2D" uid="uid://dfluyx4xj1sp5" path="res://Images/ending_copter_1.png" id="3_3cjuw"]
+[ext_resource type="Texture2D" uid="uid://djbnhlbcndhkt" path="res://Images/ending_copter_6.png" id="4_ewxmf"]
+[ext_resource type="Texture2D" uid="uid://dvp58n5fuv0lp" path="res://Images/ending_copter_62.png" id="5_ktkvr"]
+[ext_resource type="Texture2D" uid="uid://cqwcy8c4el0so" path="res://Images/ending_copter_63.png" id="6_kdtd2"]
+[ext_resource type="Texture2D" uid="uid://dfn3p0he2v8xj" path="res://Images/ending_copter_2.png" id="7_m56lo"]
+[ext_resource type="Texture2D" uid="uid://jthsqlyj7r0c" path="res://Images/ending_copter_3.png" id="8_5atky"]
+[ext_resource type="Texture2D" uid="uid://bog1qx6pqf787" path="res://Images/ending_copter_4.png" id="9_5wpom"]
+[ext_resource type="Texture2D" uid="uid://16vikf1lhv4f" path="res://Images/ending_copter_5.png" id="10_rbgva"]
+[ext_resource type="Texture2D" uid="uid://bhd2aceyaewn2" path="res://Images/ending_island_ruined.png" id="12_m56lo"]
+[ext_resource type="Shader" uid="uid://dy688qlvylwiw" path="res://Scripts/shine_palette.gdshader" id="13_5atky"]
+[ext_resource type="Texture2D" uid="uid://caq0qhhi2c44i" path="res://Images/defence_wall_palette.png" id="14_5wpom"]
+[ext_resource type="AudioStream" uid="uid://bttw0y6utj0lm" path="res://Sounds/Ending Copter.wav" id="15_m56lo"]
+[ext_resource type="AudioStream" uid="uid://bcbt36rsnhr1v" path="res://Sounds/base-explosion.mp3" id="16_5atky"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kg0jb"]
+texture = ExtResource("1_5jm55")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_wq0kw"]
+sources/0 = SubResource("TileSetAtlasSource_kg0jb")
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wq0kw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_ewxmf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ktkvr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_kdtd2")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 9.0
+}]
+
+[sub_resource type="Animation" id="Animation_40x87"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Copter:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(182, 105)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Copter:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_3cjuw")]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimatedSprite2D:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(401, -15)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AnimatedSprite2D:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Copter:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Island:texture")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_ox17v")]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Island:material")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [null]
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3cjuw"]
+shader = ExtResource("13_5atky")
+shader_parameter/palette = ExtResource("14_5wpom")
+shader_parameter/target_color = Color(0.8784314, 0.3137255, 0, 1)
+shader_parameter/swap_speed = 5.0
+shader_parameter/palette_size = 3.0
+
+[sub_resource type="Animation" id="Animation_avhfo"]
+resource_name = "cutscene"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Copter:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 1.1, 1.3, 1.75, 2.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(196, 132), Vector2(182, 105), Vector2(182, 103), Vector2(184, 101), Vector2(187, 98), Vector2(196, 95)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Copter:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 1.1, 1.3, 1.75, 2.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("3_3cjuw"), ExtResource("7_m56lo"), ExtResource("8_5atky"), ExtResource("9_5wpom"), ExtResource("10_rbgva"), ExtResource("4_ewxmf")]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimatedSprite2D:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 2.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Copter:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 2.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("AnimatedSprite2D:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(2.3, 4.5, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(192, 96), Vector2(406, -20), Vector2(404, -18)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Island:texture")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 2.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("2_ox17v"), ExtResource("12_m56lo")]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Island:material")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 2.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [null, SubResource("ShaderMaterial_3cjuw")]
+}
+tracks/7/type = "method"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath(".")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.8, 1, 1.3, 1.4, 2, 2.3333333, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"values": [{
+"args": [Vector2(188, 151)],
+"method": &"explode"
+}, {
+"args": [Vector2(170, 154)],
+"method": &"explode"
+}, {
+"args": [Vector2(214, 158)],
+"method": &"explode"
+}, {
+"args": [Vector2(243, 153)],
+"method": &"explode"
+}, {
+"args": [Vector2(194, 147)],
+"method": &"explode"
+}, {
+"args": [Vector2(179, 156)],
+"method": &"explode"
+}, {
+"args": [Vector2(210, 163)],
+"method": &"explode"
+}]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("BaseExplosion:playing")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(2.5),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kkvlj"]
+_data = {
+&"RESET": SubResource("Animation_40x87"),
+&"cutscene": SubResource("Animation_avhfo")
+}
+
+[node name="Ending" type="Node2D" unique_id=985536446]
+script = ExtResource("1_kdtd2")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=2038277889]
+position = Vector2(53, 0)
+tile_map_data = PackedByteArray("AAAAAAoAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA4AAAAAAAAAAAABAAoAAAAAAAAAAAABAAsAAAAAAAAAAAABAAwAAAAAAAAAAAABAA0AAAAAAAAAAAABAA4AAAAAAAAAAAACAAoAAAAAAAAAAAACAAsAAAAAAAAAAAACAAwAAAAAAAAAAAACAA0AAAAAAAAAAAACAA4AAAAAAAAAAAADAAoAAAAAAAAAAAADAAsAAAAAAAAAAAADAAwAAAAAAAAAAAADAA0AAAAAAAAAAAADAA4AAAAAAAAAAAAEAAsAAAAAAAAAAAAEAAwAAAAAAAAAAAAEAA0AAAAAAAAAAAAEAA4AAAAAAAAAAAAFAAsAAAAAAAAAAAAFAAwAAAAAAAAAAAAFAA0AAAAAAAAAAAAFAA4AAAAAAAAAAAAGAAsAAAAAAAAAAAAGAAwAAAAAAAAAAAAGAA0AAAAAAAAAAAAGAA4AAAAAAAAAAAAHAAoAAAACAAAAAAAHAAsAAAAAAAAAAAAHAAwAAAAAAAAAAAAHAA0AAAAAAAAAAAAHAA4AAAAAAAAAAAAIAAoAAAACAAAAAAAIAAsAAAAAAAAAAAAIAAwAAAAAAAAAAAAIAA0AAAAAAAAAAAAIAA4AAAAAAAAAAAAJAAoAAAACAAAAAAAJAAsAAAAAAAAAAAAJAAwAAAAAAAAAAAAJAA0AAAAAAAAAAAAJAA4AAAAAAAAAAAAKAAoAAAADAAAAAAAKAAsAAAAAAAAAAAAKAAwAAAAAAAAAAAAKAA0AAAAAAAAAAAAKAA4AAAAAAAAAAAALAAoAAAAEAAAAAAALAAsAAAAAAAAAAAALAAwAAAAAAAAAAAALAA0AAAAAAAAAAAALAA4AAAAAAAAAAAAMAAoAAAAFAAAAAAAMAAsAAAAAAAAAAAAMAAwAAAAAAAAAAAAMAA0AAAAAAAAAAAAMAA4AAAAAAAAAAAANAAoAAAAGAAAAAAANAAsAAAAAAAAAAAANAAwAAAAAAAAAAAANAA0AAAAAAAAAAAANAA4AAAAAAAAAAAAOAAoAAAAAAAAAAAAOAAsAAAAAAAAAAAAOAAwAAAAAAAAAAAAOAA0AAAAAAAAAAAAOAA4AAAAAAAAAAAAPAAoAAAAAAAAAAAAPAAsAAAAAAAAAAAAPAAwAAAAAAAAAAAAPAA0AAAAAAAAAAAAPAA4AAAAAAAAAAAAQAAoAAAAAAAAAAAAQAAsAAAAAAAAAAAAQAAwAAAAAAAAAAAAQAA0AAAAAAAAAAAAQAA4AAAAAAAAAAAARAAoAAAAAAAAAAAARAAsAAAAAAAAAAAARAAwAAAAAAAAAAAARAA0AAAAAAAAAAAARAA4AAAAAAAAAAAASAAoAAAAAAAAAAAASAAsAAAAAAAAAAAASAAwAAAAAAAAAAAASAA0AAAAAAAAAAAASAA4AAAAAAAAAAAATAAoAAAAAAAAAAAATAAsAAAAAAAAAAAATAAwAAAAAAAAAAAATAA0AAAAAAAAAAAATAA4AAAAAAAAAAAAUAAoAAAAAAAAAAAAUAAsAAAAAAAAAAAAUAAwAAAAAAAAAAAAUAA0AAAAAAAAAAAAUAA4AAAAAAAAAAAAFAAoAAAAAAAAAAAAEAAoAAAAAAAAAAAAGAAoAAAABAAAAAAA=")
+tile_set = SubResource("TileSet_wq0kw")
+
+[node name="Island" type="Sprite2D" parent="." unique_id=1748797552]
+position = Vector2(213, 150)
+texture = ExtResource("2_ox17v")
+
+[node name="Copter" type="Sprite2D" parent="." unique_id=2042828106]
+position = Vector2(182, 105)
+texture = ExtResource("3_3cjuw")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1173094373]
+visible = false
+position = Vector2(401, -15)
+sprite_frames = SubResource("SpriteFrames_wq0kw")
+autoplay = "default"
+frame_progress = 0.35393396
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1391264361]
+libraries/ = SubResource("AnimationLibrary_kkvlj")
+autoplay = &"cutscene"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=141050829]
+stream = ExtResource("15_m56lo")
+autoplay = true
+max_distance = 426.0
+
+[node name="BaseExplosion" type="AudioStreamPlayer" parent="." unique_id=1154350275]
+stream = ExtResource("16_5atky")

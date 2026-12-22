@@ -80,3 +80,12 @@ func _on_capsule_trigger_body_entered(body: Node2D) -> void:
 			spawn_capsule(self.capsule_y[self.trigger_idx],self.capsules[self.trigger_idx])
 		self.trigger_idx+=1
 		$CapsuleTrigger.global_position.x=self.capsule_triggers[self.trigger_idx]
+
+func finish_stage():
+	if Global.level!=8:
+		bill.direction.x=1
+	$CameraFollower/BgMusic.stream=load("res://Sounds/area-clear.mp3")
+	$CameraFollower/BgMusic.play()
+	await $CameraFollower/BgMusic.finished
+	await get_tree().create_timer(1.0).timeout
+	get_tree().change_scene_to_file("res://Scenes/stage_transition.tscn")

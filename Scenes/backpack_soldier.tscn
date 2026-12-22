@@ -117,7 +117,7 @@ script = ExtResource("1_grrey")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1578371351]
 sprite_frames = SubResource("SpriteFrames_8imb8")
-animation = &"prone"
+animation = &"shoot"
 autoplay = "run"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=504420922]

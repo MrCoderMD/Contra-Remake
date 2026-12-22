@@ -12,6 +12,7 @@ func enter() -> void:
 	parent.velocity.x=0
 	if parent.player_type==1:
 		parent.base_y=104
+	parent.upper.offset.y=-32
 	parent.state=self
 	parent.timer_stop.emit()
 

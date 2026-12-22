@@ -1,7 +1,7 @@
 extends RigidBody2D
 
-@onready var bill=self.get_parent().get_node("Bill")
-@onready var level=self.get_parent()
+@onready var level=self.get_parent().get_parent()
+@onready var bill=level.get_node("Bill")
 
 var init_x:=32
 var final_x:int

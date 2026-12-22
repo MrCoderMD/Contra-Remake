@@ -83,14 +83,8 @@ func damage():
 	super()
 
 func death():
-	await super()
 	set_collision_layer_value(5,false)
 	set_physics_process(false)
-	get_parent().get_node("Enemies").queue_free()
-	get_parent().get_node("CameraFollower/BgMusic").stop()
-	$DmgSnd.stream=load("res://Sounds/base-explosion.mp3")
-	$DmgSnd.play()
-	get_parent().bill.has_control=false
 	anim.stop()
 	anim.visible=false
 	var blast=get_parent().blast.instantiate()
@@ -101,7 +95,7 @@ func death():
 			blast=get_parent().blast.instantiate()
 			blast.position=$CollisionShape2D.position+Vector2(i*32,j*32)
 			add_child(blast)
-	await $DmgSnd.finished
+	await super()
 	stage_clear.emit()
 	queue_free()
 			

@@ -49,6 +49,7 @@ func death():
 	level.bill.get_node("StateMachine/Run").enter()
 	music.stream=load("res://Sounds/area-clear.mp3")
 	music.connect("finished",func():
-		music.queue_free())
+		music.queue_free()
+		get_tree().change_scene_to_file("res://Scenes/stage_transition.tscn"))
 	music.play()
 	

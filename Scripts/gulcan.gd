@@ -14,7 +14,6 @@ var dir
 func _ready() -> void:
 	base_hp=16
 	await get_tree().process_frame
-	print("gulcan")
 	$Sprite2D.visible=true
 	var height=[8,16,24,32]
 	var offsety=[12,8,4,0]

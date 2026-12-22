@@ -2,7 +2,7 @@ extends Level
 class_name Pseudo3d
 
 var base_cleared:=false
-var level=6
+var level=1
 var action:int
 var steps:=0
 const mine_x:=8
@@ -28,7 +28,6 @@ func _ready() -> void:
 		obj.global_position=self.wall_coords[level-1][i]
 		$Enemies.add_child(obj)
 		if !self.is_base1:
-			obj.anim.material.set_shader_parameter("isbase2",true)
 			obj.anim.material.set_shader_parameter("pallete",load("res://Images/wall_core_color_pallete_2.png"))
 	$BaseSpace/ColorRect.modulate.a=1.0
 	await get_tree().process_frame

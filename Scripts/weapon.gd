@@ -7,7 +7,7 @@ var anims=["f","m","l","s","r","b","bomb"]
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	anim.play(anims[weapon-1]) # Replace with function body.
-	velocity=Vector2(50,-200)
+	velocity=Vector2(25,-100)*(1 if get_parent() is Pseudo3d else 2.5)
 	
 func _physics_process(delta: float) -> void:
 	velocity.y+=Global.GRAVITY*delta

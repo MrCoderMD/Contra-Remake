@@ -1,19 +1,17 @@
 [gd_scene format=3 uid="uid://tfrcy2xghdsc"]
 
 [ext_resource type="Script" uid="uid://bdotn3hqh4btf" path="res://Scripts/wall_big_core.gd" id="1_cl16j"]
-[ext_resource type="Shader" uid="uid://bxl8ec1yqbiy0" path="res://wall_core_shader.gdshader" id="2_b8dou"]
+[ext_resource type="Shader" uid="uid://dy688qlvylwiw" path="res://Scripts/shine_palette.gdshader" id="2_b8dou"]
 [ext_resource type="Texture2D" uid="uid://dhmb5u53mwmc4" path="res://Images/base_core_turrets.png" id="2_ct0wo"]
 [ext_resource type="Texture2D" uid="uid://3cjsoi05tes7" path="res://Images/wall_core_color_pallete.png" id="3_a0yqv"]
 [ext_resource type="AudioStream" uid="uid://dtpk38ehjkogl" path="res://Sounds/enemy-hit.mp3" id="3_b8dou"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xlvwi"]
 shader = ExtResource("2_b8dou")
-shader_parameter/pallete = ExtResource("3_a0yqv")
+shader_parameter/palette = ExtResource("3_a0yqv")
 shader_parameter/target_color = Color(0, 0, 0.65882355, 1)
-shader_parameter/cover_color = Color(0, 0, 0, 1)
-shader_parameter/swap_speed = 6.0
-shader_parameter/palette_size = 0.0
-shader_parameter/isbase2 = false
+shader_parameter/swap_speed = 4.0
+shader_parameter/palette_size = 4.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_a0yqv"]
 radius = 4.0

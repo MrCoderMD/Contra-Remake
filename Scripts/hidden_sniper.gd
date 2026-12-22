@@ -4,9 +4,11 @@ enum Type{CROUCH,STAND}
 
 @export var type:Type
 @onready var anim=$AnimatedSprite2D
+@onready var marker: Marker2D = $Marker2D
 @onready var state=$StateMachine/Hidden
 var final_state:State
 var base_hp=1
+var points:=500
 
 func _ready() -> void:
 	final_state=$StateMachine/Crouch if type==Type.CROUCH else $StateMachine/Stand

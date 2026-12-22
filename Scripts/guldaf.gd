@@ -1,10 +1,8 @@
-extends AreaEnemy
+extends AreaBoss
 @onready var upper: AnimatedSprite2D = $Body/Upper
 @onready var lower: AnimatedSprite2D = $Body/Lower
 @onready var marker: Marker2D = $Marker2D
 @onready var marker2: Marker2D = $Marker2D2
-@onready var bg_music: AudioStreamPlayer2D = $"../CameraFollower/BgMusic"
-
 
 signal stage_clear
 
@@ -46,9 +44,9 @@ func launch_ufos():
 		for i in 8:
 			if self.hp>0:
 				var ufo=UFO.instantiate()
-				ufo.position=$UFOs.to_local(markers[int(mark)])
+				ufo.position=self.to_local(markers[int(mark)])
 				ufo.direction=sign(markers[int(mark)].x-self.global_position.x)
-				$UFOs.add_child(ufo)
+				level.get_node("Enemies").add_child(ufo)
 				mark=!mark
 				await get_tree().create_timer(0.5).timeout
 		await get_tree().create_timer(1.0).timeout
@@ -61,16 +59,8 @@ func launch_ufos():
 			activate()
 	
 func death():
-	super()
-	bg_music.stop()
-	$DmgSnd.stream=load("res://Sounds/major-explosion.mp3")
 	$Body.process_mode=Node.PROCESS_MODE_DISABLED
-	$DmgSnd.play()
-	get_parent().bill.direction.x=0
-	level.bill.has_control=false
-	$UFOs.queue_free()
 	$ShootTimer.stop()
-	self.set_collision_layer_value(6,false)
 	for y in 2:
 		for x in 2:
 			var blast=level.blast.instantiate()
@@ -78,4 +68,5 @@ func death():
 			self.add_child(blast)
 			await get_tree().create_timer(0.5).timeout
 	$Body.visible=false
+	await super()
 	stage_clear.emit()

@@ -1,4 +1,4 @@
-extends AreaEnemy
+extends AreaBoss
 @onready var door: AnimatedSprite2D = $Door
 @onready var timer: Timer = $Timer
 
@@ -8,8 +8,8 @@ var points:=15000
 signal stage_clear
 
 func activate():
-	$Destroi.shoot_timer.start(3.0)
-	$Destroi2.shoot_timer.start(5.0)
+	$"../Destroi1".shoot_timer.start(3.0)
+	$"../Destroi2".shoot_timer.start(5.0)
 	$Timer.start(3.0)
 	set_collision_layer_value(6,true)
 
@@ -30,9 +30,6 @@ func _on_timer_timeout() -> void:
 	timer.start(5.0)
 
 func death():
-	await super()
-	get_parent().get_node("CameraFollower/BgMusic").stop()
-	level.bill.has_control=false
 	$Timer.stop()
 	$Soldiers.queue_free()
 	for i in 2:
@@ -46,7 +43,4 @@ func death():
 		var blast=level.blast.instantiate()
 		blast.position=Vector2(-48,117+i*32)
 		add_child(blast)
-	$DmgSnd.stream=load("res://Sounds/base-explosion.mp3")
-	$DmgSnd.play()
-	await $DmgSnd.finished
-	stage_clear.emit()
+	await super()

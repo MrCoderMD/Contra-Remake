@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://dplqbnqwodlsg"]
 
-[ext_resource type="Script" uid="uid://djp0say8q22bs" path="res://Scenes/stage_6.gd" id="1_ifpy3"]
+[ext_resource type="Script" uid="uid://djp0say8q22bs" path="res://Scripts/stage_6.gd" id="1_ifpy3"]
 [ext_resource type="Texture2D" uid="uid://cn7bbiwfbllj3" path="res://Images/NES - Contra - Tilesets - Stage 6.png" id="2_i5a65"]
 [ext_resource type="Shader" uid="uid://bcsh55rkbqhat" path="res://Scripts/stage_6.gdshader" id="2_pbj14"]
 [ext_resource type="PackedScene" uid="uid://c54ysp7yey4rv" path="res://Scenes/wall_capsule.tscn" id="4_ifpy3"]
@@ -317,12 +317,6 @@ b = Vector2(10, 272)
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_wq0kw"]
 b = Vector2(0, 240)
 
-[sub_resource type="SegmentShape2D" id="SegmentShape2D_gog47"]
-b = Vector2(0, 176)
-
-[sub_resource type="SegmentShape2D" id="SegmentShape2D_kcstn"]
-b = Vector2(0, 240)
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_63l4u"]
 shader = ExtResource("11_vshi0")
 shader_parameter/boss_hp = 1.0
@@ -391,6 +385,12 @@ height = 54.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_klefl"]
 size = Vector2(60, 63)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_gog47"]
+b = Vector2(0, 176)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_kcstn"]
+b = Vector2(0, 240)
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_c205g"]
 b = Vector2(0, 57)
@@ -629,6 +629,42 @@ position = Vector2(2376, 181)
 [node name="Gunner10" parent="Enemies" unique_id=2106082518 instance=ExtResource("8_vshi0")]
 position = Vector2(2536, 133)
 
+[node name="Gordea" type="CharacterBody2D" parent="Enemies" unique_id=1781315193]
+position = Vector2(3100, 164)
+collision_layer = 16
+collision_mask = 9
+script = ExtResource("8_klefl")
+metadata/_custom_type_script = "uid://dicaf2p0ylgxv"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Enemies/Gordea" unique_id=913966383]
+material = SubResource("ShaderMaterial_63l4u")
+position = Vector2(1, 0)
+sprite_frames = SubResource("SpriteFrames_wq0kw")
+animation = &"idle"
+autoplay = "idle"
+centered = false
+offset = Vector2(-26, -63)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/Gordea" unique_id=287831858]
+visible = false
+position = Vector2(3, -27)
+shape = SubResource("CapsuleShape2D_wq0kw")
+
+[node name="WallChecker" type="Area2D" parent="Enemies/Gordea" unique_id=1688137742]
+visible = false
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/Gordea/WallChecker" unique_id=2031125802]
+position = Vector2(3, -28)
+shape = SubResource("RectangleShape2D_klefl")
+
+[node name="Marker2D" type="Marker2D" parent="Enemies/Gordea" unique_id=1748824625]
+position = Vector2(-20, -38)
+
+[node name="DmgSnd" type="AudioStreamPlayer2D" parent="Enemies/Gordea" unique_id=1688511565]
+stream = ExtResource("10_3j2q3")
+
 [node name="BackPackTimer" type="Timer" parent="." unique_id=105749050]
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1638116059]
@@ -665,42 +701,6 @@ color = Color(0, 0, 0, 1)
 
 [node name="Bill" parent="." unique_id=248395669 instance=ExtResource("5_fwgcq")]
 position = Vector2(2734, 76)
-
-[node name="Gordea" type="CharacterBody2D" parent="." unique_id=1781315193]
-position = Vector2(3100, 164)
-collision_layer = 16
-collision_mask = 9
-script = ExtResource("8_klefl")
-metadata/_custom_type_script = "uid://dicaf2p0ylgxv"
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Gordea" unique_id=913966383]
-material = SubResource("ShaderMaterial_63l4u")
-position = Vector2(1, 0)
-sprite_frames = SubResource("SpriteFrames_wq0kw")
-animation = &"idle"
-autoplay = "idle"
-centered = false
-offset = Vector2(-26, -63)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Gordea" unique_id=287831858]
-visible = false
-position = Vector2(3, -27)
-shape = SubResource("CapsuleShape2D_wq0kw")
-
-[node name="WallChecker" type="Area2D" parent="Gordea" unique_id=1688137742]
-visible = false
-collision_layer = 0
-collision_mask = 8
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Gordea/WallChecker" unique_id=2031125802]
-position = Vector2(3, -28)
-shape = SubResource("RectangleShape2D_klefl")
-
-[node name="Marker2D" type="Marker2D" parent="Gordea" unique_id=1748824625]
-position = Vector2(-20, -38)
-
-[node name="DmgSnd" type="AudioStreamPlayer2D" parent="Gordea" unique_id=1688511565]
-stream = ExtResource("10_3j2q3")
 
 [node name="Stop" type="Area2D" parent="." unique_id=987154608]
 position = Vector2(3184, 128)
@@ -749,8 +749,8 @@ shape = SubResource("RectangleShape2D_wq0kw")
 [connection signal="body_entered" from="CameraFollower/KillZone" to="." method="_on_kill_zone_body_entered"]
 [connection signal="area_entered" from="CameraFollower/FrontKillZone" to="." method="_on_front_kill_zone_area_entered"]
 [connection signal="body_entered" from="Firetrigger1" to="." method="_on_firetrigger_1_body_entered"]
+[connection signal="body_entered" from="Enemies/Gordea/WallChecker" to="Enemies/Gordea" method="_on_wall_checker_body_entered"]
 [connection signal="body_entered" from="BossTrigger" to="." method="_on_boss_trigger_body_entered"]
 [connection signal="body_entered" from="ChangeColor" to="." method="_on_change_color_body_entered"]
-[connection signal="body_entered" from="Gordea/WallChecker" to="Gordea" method="_on_wall_checker_body_entered"]
 [connection signal="body_entered" from="Stop" to="." method="_on_stop_body_entered"]
 [connection signal="area_entered" from="BulletKillZone" to="." method="_on_bullet_kill_zone_area_entered"]

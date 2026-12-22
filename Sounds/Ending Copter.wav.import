@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bttw0y6utj0lm"
+path="res://.godot/imported/Ending Copter.wav-972a7ac9d670bd1baf83ebb4ca057e44.sample"
+
+[deps]
+
+source_file="res://Sounds/Ending Copter.wav"
+dest_files=["res://.godot/imported/Ending Copter.wav-972a7ac9d670bd1baf83ebb4ca057e44.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

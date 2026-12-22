@@ -10,12 +10,9 @@ extends SolidEnemy
 
 enum Action{RUN,SHOOT,CLONE}
 @onready var Action_Probability={
-	#Action.RUN:(20*pow(Global.level-7,2)/9)-20,
-	#Action.SHOOT:80-(20*pow(Global.level-7,2)/9.0)-max(0,40*log(float(Global.level-3))/log(4.0)),
-	#Action.CLONE:max(0,40*log(float(Global.level-3))/log(4.0))
-	Action.RUN:0,
-	Action.SHOOT:100,
-	Action.CLONE:0
+	Action.RUN:(20*pow(Global.level-7,2)/9)-20,
+	Action.SHOOT:80-(20*pow(Global.level-7,2)/9.0)-max(0,40*log(float(Global.level-3))/log(4.0)),
+	Action.CLONE:max(0,40*log(float(Global.level-3))/log(4.0))
 }
 
 var action:Action

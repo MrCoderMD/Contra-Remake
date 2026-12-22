@@ -8,16 +8,15 @@
 [ext_resource type="AudioStream" uid="uid://ckepijjlvjprb" path="res://Sounds/explode-2.mp3" id="5_37gc6"]
 [ext_resource type="Texture2D" uid="uid://b1h7isd3b3lqs" path="res://Images/blast_12.png" id="5_ejxu4"]
 [ext_resource type="PackedScene" uid="uid://b4qpa14uumv3i" path="res://Scenes/sniper.tscn" id="5_j221e"]
-[ext_resource type="Shader" uid="uid://skeujass54at" path="res://Scripts/stage_1.gdshader" id="6_knpwr"]
 [ext_resource type="PackedScene" uid="uid://c54ysp7yey4rv" path="res://Scenes/wall_capsule.tscn" id="6_sfwwm"]
 [ext_resource type="PackedScene" uid="uid://dna0krk0epxdj" path="res://Scenes/wall_turret.tscn" id="6_vy6i2"]
 [ext_resource type="PackedScene" uid="uid://cl81tas5kbbyc" path="res://Scenes/hidden_sniper.tscn" id="6_wp4it"]
 [ext_resource type="Script" uid="uid://cy1ole4ena6y" path="res://Scripts/defence_wall.gd" id="7_rjeum"]
 [ext_resource type="Texture2D" uid="uid://cta0wm8cosyeh" path="res://Images/223820.png" id="8_5w8o0"]
 [ext_resource type="Script" uid="uid://3n8nr407f8i0" path="res://Scripts/cannon.gd" id="9_37gc6"]
-[ext_resource type="Script" uid="uid://d4iwb15virodv" path="res://Scripts/sprite_2d1.gd" id="12_o04gq"]
-[ext_resource type="Script" uid="uid://buhkmms56m6od" path="res://Scripts/sprite_2d2.gd" id="13_ydlij"]
 [ext_resource type="AudioStream" uid="uid://dtpk38ehjkogl" path="res://Sounds/enemy-hit.mp3" id="14_ejxu4"]
+[ext_resource type="Shader" uid="uid://dy688qlvylwiw" path="res://Scripts/shine_palette.gdshader" id="14_o04gq"]
+[ext_resource type="Texture2D" uid="uid://caq0qhhi2c44i" path="res://Images/defence_wall_palette.png" id="15_ydlij"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_us22l"]
 texture = ExtResource("2_us22l")
@@ -156,50 +155,107 @@ b = Vector2(426, 272)
 a = Vector2(-32, -32)
 b = Vector2(-32, 272)
 
-[sub_resource type="SegmentShape2D" id="SegmentShape2D_j221e"]
-a = Vector2(0, -32)
-b = Vector2(0, 272)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6j5ir"]
+size = Vector2(4, 240)
 
-[sub_resource type="SegmentShape2D" id="SegmentShape2D_ejxu4"]
-a = Vector2(10, -32)
-b = Vector2(10, 272)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ydlij"]
-shader = ExtResource("6_knpwr")
-shader_parameter/target_color = Color(0, 0, 0, 1)
-shader_parameter/replace_color = Color(0, 0, 0, 1)
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ejxu4"]
+load_path = "res://.godot/imported/223820.png-a9db2677fb0606eaf28952ef42269fd5.ctex"
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_v1wpk"]
 radius = 4.0
 height = 14.666992
 
-[sub_resource type="Shader" id="Shader_ghn5e"]
-code = "shader_type canvas_item;
-
-uniform vec4 target_color : source_color;
-uniform vec4 replace_color : source_color;
-
-void fragment() {
-    vec4 tex = texture(TEXTURE, UV);
-
-    if (distance(tex.rgb, target_color.rgb) < 0.25) {
-        tex.rgb = replace_color.rgb;
-    }
-
-    COLOR = tex;
+[sub_resource type="Animation" id="Animation_v1wpk"]
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(21, 81, 27, 9)]
 }
 
+[sub_resource type="Animation" id="Animation_ghn5e"]
+resource_name = "cannon_move"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Rect2(0, 81, 21, 9), Rect2(115, 75, 21, 9)]
+}
 
-//void light() {
-//	// Called for every pixel for every light affecting the CanvasItem.
-//	// Uncomment to replace the default light processing function with this one.
-//}
-"
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tkcff"]
+_data = {
+&"RESET": SubResource("Animation_v1wpk"),
+&"cannon_move2": SubResource("Animation_ghn5e")
+}
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_o04gq"]
+load_path = "res://.godot/imported/223820.png-a9db2677fb0606eaf28952ef42269fd5.ctex"
+
+[sub_resource type="Animation" id="Animation_ejxu4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(21, 81, 27, 9)]
+}
+
+[sub_resource type="Animation" id="Animation_o04gq"]
+resource_name = "canon_move2"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Rect2(21, 81, 27, 9), Rect2(137, 75, 27, 9)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ydlij"]
+_data = {
+&"RESET": SubResource("Animation_ejxu4"),
+&"canon_move2": SubResource("Animation_o04gq")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ydlij"]
+shader = ExtResource("14_o04gq")
+shader_parameter/palette = ExtResource("15_ydlij")
+shader_parameter/target_color = Color(0.70980394, 0.19215687, 0.1254902, 1)
+shader_parameter/swap_speed = 4.0
+shader_parameter/palette_size = 3.0
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_v1wpk"]
+b = Vector2(10, 0)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_ghn5e"]
+b = Vector2(48, 0)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tkcff"]
-shader = SubResource("Shader_ghn5e")
-shader_parameter/target_color = Color(0.99607843, 0.5058824, 0.4392157, 1)
-shader_parameter/replace_color = Color(0.70980394, 0.19215687, 0.1254902, 1)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6dyre"]
 texture = ExtResource("8_5w8o0")
@@ -349,152 +405,6 @@ height = 12.0
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_juk0c"]
 b = Vector2(0, 192)
 
-[sub_resource type="Animation" id="Animation_b3cyl"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Cannon1/Sprite2D:region_rect")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Rect2(0, 80, 20, 10)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Cannon2/Sprite2D:region_rect")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Rect2(20, 80, 28, 10)]
-}
-
-[sub_resource type="Animation" id="Animation_ae6c3"]
-resource_name = "animate_cannon"
-loop_mode = 1
-markers = [{
-"color": Color(1, 1, 1, 1),
-"name": &"half_time",
-"time": 0.51
-}]
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Cannon1/Sprite2D:region_rect")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [Rect2(0, 80, 20, 10), Rect2(115, 75, 20, 10)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Cannon2/Sprite2D:region_rect")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [Rect2(20, 80, 28, 10), Rect2(136, 75, 28, 10)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_juif3"]
-_data = {
-&"RESET": SubResource("Animation_b3cyl"),
-&"animate_cannon": SubResource("Animation_ae6c3")
-}
-
-[sub_resource type="Animation" id="Animation_skxhi"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Lower:material")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [SubResource("ShaderMaterial_tkcff")]
-}
-
-[sub_resource type="Shader" id="Shader_qfbfo"]
-code = "shader_type canvas_item;
-
-uniform vec4 target_color : source_color;
-uniform vec4 replace_color : source_color;
-
-void fragment() {
-    vec4 tex = texture(TEXTURE, UV);
-
-    if (distance(tex.rgb, target_color.rgb) < 0.25) {
-        tex.rgb = replace_color.rgb;
-    }
-
-    COLOR = tex;
-}
-
-
-//void light() {
-//	// Called for every pixel for every light affecting the CanvasItem.
-//	// Uncomment to replace the default light processing function with this one.
-//}
-"
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_7q210"]
-shader = SubResource("Shader_qfbfo")
-shader_parameter/target_color = Color(0.99607843, 0.5058824, 0.4392157, 1)
-shader_parameter/replace_color = Color(0.42352942, 0.023529412, 0, 1)
-
-[sub_resource type="Animation" id="Animation_cayte"]
-resource_name = "color_change"
-loop_mode = 1
-markers = [{
-"color": Color(1, 1, 1, 1),
-"name": &"trivide2",
-"time": 0.66
-}, {
-"color": Color(1, 1, 1, 1),
-"name": &"trivide1",
-"time": 0.33
-}]
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Lower:material")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.33, 0.66),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 1,
-"values": [null, SubResource("ShaderMaterial_tkcff"), SubResource("ShaderMaterial_7q210")]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_k6xwg"]
-_data = {
-&"RESET": SubResource("Animation_skxhi"),
-&"color_change": SubResource("Animation_cayte")
-}
-
-[sub_resource type="SegmentShape2D" id="SegmentShape2D_v1wpk"]
-b = Vector2(10, 0)
-
-[sub_resource type="SegmentShape2D" id="SegmentShape2D_ghn5e"]
-b = Vector2(48, 0)
-
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_tkcff"]
 b = Vector2(0, 48)
 
@@ -629,10 +539,8 @@ collision_layer = 0
 collision_mask = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CameraFollower/FrontKillZone" unique_id=1344880439]
-shape = SubResource("SegmentShape2D_j221e")
-
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="CameraFollower/FrontKillZone" unique_id=1433268134]
-shape = SubResource("SegmentShape2D_ejxu4")
+position = Vector2(0, 120)
+shape = SubResource("RectangleShape2D_6j5ir")
 
 [node name="BgMusic" type="AudioStreamPlayer2D" parent="CameraFollower" unique_id=97462116]
 stream = ExtResource("4_rjeum")
@@ -647,7 +555,7 @@ weapon = 2
 
 [node name="WallCapsule2" parent="." unique_id=745318880 instance=ExtResource("6_sfwwm")]
 position = Vector2(1584, 160)
-weapon = 4
+weapon = 1
 
 [node name="WallCapsule3" parent="." unique_id=1169075822 instance=ExtResource("6_sfwwm")]
 position = Vector2(2288, 191)
@@ -655,10 +563,7 @@ weapon = 3
 
 [node name="WallCapsule4" parent="." unique_id=1647190268 instance=ExtResource("6_sfwwm")]
 position = Vector2(2416, 192)
-weapon = 2
-
-[node name="Bill" parent="." unique_id=22432630 instance=ExtResource("3_us22l")]
-position = Vector2(88, 70)
+weapon = 4
 
 [node name="Enemies" type="Node2D" parent="." unique_id=1505279633]
 
@@ -689,12 +594,68 @@ position = Vector2(1329, 89)
 [node name="HiddenSniper2" parent="Enemies" unique_id=473292953 instance=ExtResource("6_wp4it")]
 position = Vector2(1579, 64)
 
-[node name="HiddenSniper3" parent="Enemies" unique_id=875841880 instance=ExtResource("6_wp4it")]
-position = Vector2(3362, 70)
-type = 1
-
 [node name="Sniper2" parent="Enemies" unique_id=47882280 instance=ExtResource("5_j221e")]
 position = Vector2(2486, 189)
+
+[node name="Canon1" type="Area2D" parent="Enemies" unique_id=572889178]
+position = Vector2(3344, 127)
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("9_37gc6")
+ruin_rect = Rect2(125, 85, 9, 9)
+ruin_pos = Vector2(11, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="Enemies/Canon1" unique_id=658435727]
+position = Vector2(0, 2)
+texture = SubResource("CompressedTexture2D_ejxu4")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 81, 27, 9)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/Canon1" unique_id=1262505050]
+position = Vector2(8.999919, 5.999995)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_v1wpk")
+
+[node name="Marker2D" type="Marker2D" parent="Enemies/Canon1" unique_id=700881723]
+position = Vector2(-0.6666667, 4.666667)
+
+[node name="CanonTimer" type="Timer" parent="Enemies/Canon1" unique_id=1981455688]
+wait_time = 2.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Enemies/Canon1" unique_id=783322687]
+libraries/ = SubResource("AnimationLibrary_tkcff")
+autoplay = &"cannon_move2"
+
+[node name="Canon2" type="Area2D" parent="Enemies" unique_id=2103057572]
+position = Vector2(3364, 127)
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("9_37gc6")
+ruin_rect = Rect2(135, 86, 27, 9)
+ruin_pos = Vector2(1, 2)
+
+[node name="Sprite2D" type="Sprite2D" parent="Enemies/Canon2" unique_id=1407169123]
+position = Vector2(1, 2)
+texture = SubResource("CompressedTexture2D_o04gq")
+centered = false
+region_enabled = true
+region_rect = Rect2(21, 81, 27, 9)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/Canon2" unique_id=797470342]
+position = Vector2(12, 6)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_v1wpk")
+
+[node name="Marker2D" type="Marker2D" parent="Enemies/Canon2" unique_id=422640956]
+position = Vector2(2.666586, 4.6666718)
+
+[node name="CanonTimer" type="Timer" parent="Enemies/Canon2" unique_id=1762766542]
+wait_time = 2.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Enemies/Canon2" unique_id=804691998]
+libraries/ = SubResource("AnimationLibrary_ydlij")
+autoplay = &"canon_move2"
 
 [node name="DefenseWall" type="Area2D" parent="Enemies" unique_id=1466435226]
 material = SubResource("ShaderMaterial_ydlij")
@@ -702,96 +663,6 @@ position = Vector2(3344, 48)
 collision_layer = 32
 collision_mask = 0
 script = ExtResource("7_rjeum")
-
-[node name="Upper" type="Sprite2D" parent="Enemies/DefenseWall" unique_id=146869508]
-texture = ExtResource("8_5w8o0")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 112, 80)
-
-[node name="BackMid" type="Sprite2D" parent="Enemies/DefenseWall" unique_id=243579620]
-position = Vector2(48, 80)
-texture = ExtResource("8_5w8o0")
-centered = false
-region_enabled = true
-region_rect = Rect2(48, 80, 64, 16)
-
-[node name="Cannon1" type="Area2D" parent="Enemies/DefenseWall" unique_id=572889178]
-position = Vector2(0, 79)
-collision_layer = 32
-collision_mask = 0
-script = ExtResource("9_37gc6")
-
-[node name="Sprite2D" type="Sprite2D" parent="Enemies/DefenseWall/Cannon1" unique_id=658435727]
-texture = ExtResource("8_5w8o0")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 80, 20, 10)
-script = ExtResource("12_o04gq")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/DefenseWall/Cannon1" unique_id=1262505050]
-position = Vector2(8.666667, 4.666667)
-rotation = 1.5707964
-shape = SubResource("CapsuleShape2D_v1wpk")
-
-[node name="Marker2D" type="Marker2D" parent="Enemies/DefenseWall/Cannon1" unique_id=700881723]
-position = Vector2(-0.6666667, 4.666667)
-
-[node name="CanonTimer" type="Timer" parent="Enemies/DefenseWall/Cannon1" unique_id=1981455688]
-
-[node name="Cannon2" type="Area2D" parent="Enemies/DefenseWall" unique_id=2103057572]
-position = Vector2(20, 79)
-collision_layer = 32
-collision_mask = 0
-script = ExtResource("9_37gc6")
-
-[node name="Sprite2D" type="Sprite2D" parent="Enemies/DefenseWall/Cannon2" unique_id=1407169123]
-texture = ExtResource("8_5w8o0")
-centered = false
-region_enabled = true
-region_rect = Rect2(20, 80, 28, 10)
-script = ExtResource("13_ydlij")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/DefenseWall/Cannon2" unique_id=797470342]
-position = Vector2(11.33374, 4.666992)
-rotation = 1.5707964
-shape = SubResource("CapsuleShape2D_v1wpk")
-
-[node name="Marker2D" type="Marker2D" parent="Enemies/DefenseWall/Cannon2" unique_id=422640956]
-position = Vector2(2.666586, 4.6666718)
-
-[node name="CanonTimer" type="Timer" parent="Enemies/DefenseWall/Cannon2" unique_id=1762766542]
-
-[node name="FrontMid" type="Sprite2D" parent="Enemies/DefenseWall" unique_id=146094496]
-position = Vector2(0, 89)
-texture = ExtResource("8_5w8o0")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 90, 48, 6)
-
-[node name="Lower" type="TileMapLayer" parent="Enemies/DefenseWall" unique_id=1121351767]
-material = SubResource("ShaderMaterial_tkcff")
-position = Vector2(0, 96)
-tile_map_data = PackedByteArray("AAAAAAAAAAAAAAYAAAAAAAEAAAAAAAcAAAAAAAIAAAAAAAgAAAAAAAMAAAAAAAkAAAABAAAAAAABAAYAAAABAAEAAAABAAcAAAABAAIAAAABAAgAAAABAAMAAAABAAkAAAACAAAAAAACAAYAAAACAAEAAAACAAcAAAACAAIAAAACAAgAAAACAAMAAAACAAkAAAADAAAAAAADAAYAAAADAAEAAAADAAcAAAADAAIAAAADAAgAAAADAAMAAAADAAkAAAAEAAAAAAAEAAYAAAAEAAEAAAAEAAcAAAAEAAIAAAAEAAgAAAAEAAMAAAAEAAkAAAAFAAAAAAAFAAYAAAAFAAEAAAAFAAcAAAAFAAIAAAAFAAgAAAAFAAMAAAAFAAkAAAAGAAAAAAAGAAYAAAAGAAEAAAAGAAcAAAAGAAIAAAAGAAgAAAAGAAMAAAAGAAkAAAACAAQAAAACAAoAAAACAAUAAAACAAsAAAADAAQAAAADAAoAAAADAAUAAAADAAsAAAAEAAQAAAAEAAoAAAAEAAUAAAAEAAsAAAAFAAQAAAAFAAoAAAAFAAUAAAAFAAsAAAAGAAQAAAAGAAoAAAAGAAUAAAAGAAsAAAA=")
-tile_set = SubResource("TileSet_13h6m")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/DefenseWall" unique_id=143919062]
-position = Vector2(17, 130)
-shape = SubResource("CapsuleShape2D_c7jl7")
-
-[node name="StaticBody2D" type="StaticBody2D" parent="Enemies/DefenseWall" unique_id=1889771661]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/DefenseWall/StaticBody2D" unique_id=1778490782]
-shape = SubResource("SegmentShape2D_juk0c")
-
-[node name="CannonAnimate" type="AnimationPlayer" parent="Enemies/DefenseWall" unique_id=1460392209]
-libraries/ = SubResource("AnimationLibrary_juif3")
-
-[node name="ColorChange" type="AnimationPlayer" parent="Enemies/DefenseWall" unique_id=2006769963]
-libraries/ = SubResource("AnimationLibrary_k6xwg")
-
-[node name="DmgSnd" type="AudioStreamPlayer2D" parent="Enemies/DefenseWall" unique_id=487916978]
-stream = ExtResource("14_ejxu4")
 
 [node name="JumpPoint" type="Area2D" parent="Enemies/DefenseWall" unique_id=1353841947]
 position = Vector2(-11, 159)
@@ -811,13 +682,60 @@ collision_mask = 8
 position = Vector2(2.9868164, -0.20336914)
 shape = SubResource("SegmentShape2D_ghn5e")
 
-[node name="EndPoint" type="Area2D" parent="Enemies/DefenseWall" unique_id=1689155095]
-position = Vector2(128, 105)
+[node name="Upper" type="Sprite2D" parent="Enemies/DefenseWall" unique_id=146869508]
+texture = ExtResource("8_5w8o0")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 112, 81)
+
+[node name="BackMid" type="Sprite2D" parent="Enemies/DefenseWall" unique_id=243579620]
+position = Vector2(48, 80)
+texture = ExtResource("8_5w8o0")
+centered = false
+region_enabled = true
+region_rect = Rect2(48, 80, 64, 16)
+
+[node name="FrontMid" type="Sprite2D" parent="Enemies/DefenseWall" unique_id=146094496]
+position = Vector2(0, 90)
+texture = ExtResource("8_5w8o0")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 90, 48, 6)
+
+[node name="Lower" type="TileMapLayer" parent="Enemies/DefenseWall" unique_id=1121351767]
+material = SubResource("ShaderMaterial_tkcff")
+use_parent_material = true
+position = Vector2(0, 96)
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAYAAAAAAAEAAAAAAAcAAAAAAAIAAAAAAAgAAAAAAAMAAAAAAAkAAAABAAAAAAABAAYAAAABAAEAAAABAAcAAAABAAIAAAABAAgAAAABAAMAAAABAAkAAAACAAAAAAACAAYAAAACAAEAAAACAAcAAAACAAIAAAACAAgAAAACAAMAAAACAAkAAAADAAAAAAADAAYAAAADAAEAAAADAAcAAAADAAIAAAADAAgAAAADAAMAAAADAAkAAAAEAAAAAAAEAAYAAAAEAAEAAAAEAAcAAAAEAAIAAAAEAAgAAAAEAAMAAAAEAAkAAAAFAAAAAAAFAAYAAAAFAAEAAAAFAAcAAAAFAAIAAAAFAAgAAAAFAAMAAAAFAAkAAAAGAAAAAAAGAAYAAAAGAAEAAAAGAAcAAAAGAAIAAAAGAAgAAAAGAAMAAAAGAAkAAAACAAQAAAACAAoAAAACAAUAAAACAAsAAAADAAQAAAADAAoAAAADAAUAAAADAAsAAAAEAAQAAAAEAAoAAAAEAAUAAAAEAAsAAAAFAAQAAAAFAAoAAAAFAAUAAAAFAAsAAAAGAAQAAAAGAAoAAAAGAAUAAAAGAAsAAAA=")
+tile_set = SubResource("TileSet_13h6m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/DefenseWall" unique_id=143919062]
+visible = false
+position = Vector2(17, 130)
+shape = SubResource("CapsuleShape2D_c7jl7")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Enemies/DefenseWall" unique_id=1889771661]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/DefenseWall/StaticBody2D" unique_id=1778490782]
+shape = SubResource("SegmentShape2D_juk0c")
+
+[node name="DmgSnd" type="AudioStreamPlayer2D" parent="Enemies/DefenseWall" unique_id=487916978]
+stream = ExtResource("14_ejxu4")
+
+[node name="HiddenSniper3" parent="Enemies" unique_id=875841880 instance=ExtResource("6_wp4it")]
+position = Vector2(3362, 70)
+type = 1
+
+[node name="Stop" type="Area2D" parent="." unique_id=1689155095]
+position = Vector2(3472, 153)
 collision_layer = 0
 collision_mask = 8
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/DefenseWall/EndPoint" unique_id=1751748234]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Stop" unique_id=1751748234]
 shape = SubResource("SegmentShape2D_tkcff")
+
+[node name="Bill" parent="." unique_id=22432630 instance=ExtResource("3_us22l")]
+position = Vector2(90, 58)
 
 [node name="BackPackTimer" type="Timer" parent="." unique_id=1444916665]
 
@@ -833,9 +751,9 @@ shape = SubResource("SegmentShape2D_tkcff")
 [connection signal="area_entered" from="CameraFollower/KillZone" to="." method="_on_kill_zone_area_entered"]
 [connection signal="body_entered" from="CameraFollower/KillZone" to="." method="_on_kill_zone_body_entered"]
 [connection signal="area_entered" from="CameraFollower/FrontKillZone" to="." method="_on_front_kill_zone_area_entered"]
-[connection signal="timeout" from="Enemies/DefenseWall/Cannon1/CanonTimer" to="Enemies/DefenseWall" method="_on_canon1_timer_timeout"]
-[connection signal="timeout" from="Enemies/DefenseWall/Cannon2/CanonTimer" to="Enemies/DefenseWall" method="_on_canon2_timer_timeout"]
+[connection signal="timeout" from="Enemies/Canon1/CanonTimer" to="Enemies/Canon1" method="_on_canon_timer_timeout"]
+[connection signal="timeout" from="Enemies/Canon2/CanonTimer" to="Enemies/Canon2" method="_on_canon_timer_timeout"]
 [connection signal="body_entered" from="Enemies/DefenseWall/JumpPoint" to="Enemies/DefenseWall" method="_on_jump_point_body_entered"]
 [connection signal="body_entered" from="Enemies/DefenseWall/GroundPoint" to="Enemies/DefenseWall" method="_on_ground_point_body_entered"]
-[connection signal="body_entered" from="Enemies/DefenseWall/EndPoint" to="Enemies/DefenseWall" method="_on_end_point_body_entered"]
+[connection signal="body_entered" from="Stop" to="." method="_on_stop_body_entered"]
 [connection signal="timeout" from="BackPackTimer" to="." method="_on_back_pack_timer_timeout"]
