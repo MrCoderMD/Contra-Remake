@@ -3,8 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://d1rml5kfeo43r" path="res://Images/bullet_4.png" id="1_5sb6d"]
 [ext_resource type="Script" uid="uid://cnu1lfvk5bpyy" path="res://Scripts/bullet_4.gd" id="1_nevbr"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_wq0kw"]
-size = Vector2(4, 4)
+[sub_resource type="CircleShape2D" id="CircleShape2D_ejxu4"]
+radius = 8.0
 
 [node name="Bullet4" type="Area2D" unique_id=1111353092]
 collision_layer = 12
@@ -16,7 +16,7 @@ metadata/_custom_type_script = "uid://cvenb3msistlg"
 texture = ExtResource("1_5sb6d")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1480559084]
-shape = SubResource("RectangleShape2D_wq0kw")
+shape = SubResource("CircleShape2D_ejxu4")
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

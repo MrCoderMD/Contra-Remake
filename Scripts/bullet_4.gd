@@ -9,7 +9,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
-	bull_dir-=120
+	bull_dir-=60
 	if bull_dir==-390:
 		bull_dir=-30
 	$Sprite2D.position=12*Vector2(cos(deg_to_rad(bull_dir)),sin(deg_to_rad(bull_dir)))

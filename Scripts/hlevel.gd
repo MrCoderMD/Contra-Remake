@@ -5,8 +5,15 @@ var BackPack:=preload("res://Scenes/backpack_soldier.tscn")
 var max_lvl_x:int
 var time:=5.0
 
+func _ready() -> void:
+	if self.has_node("BackPackTimer"):
+		self.get_node("BackPackTimer").start(time)
+	resume_music()
+	bill.connect("timer_start",on_start_timer)
+	bill.connect("timer_stop",on_stop_timer)
+	self.boss.connect("stage_clear",finish_stage)
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if bill.global_position.y>self.get_node("CameraFollower/Camera2D").global_position.y+120:
 		if !bill.fell:
 			bill.fell=true
@@ -16,12 +23,13 @@ func _process(delta: float) -> void:
 		self.get_node("CameraFollower").global_position.x=bill.global_position.x+53
 
 func on_start_timer():
-	if self.has_node("BackPackTimer"):
+	if self.has_node("BackPackTimer") and bill.global_position.x<self.max_lvl_x:
 		self.get_node("BackPackTimer").start(time)
 	
 func on_stop_timer():
-	time=self.get_node("BackPackTimer").time_left
-	self.get_node("BackPackTimer").stop()
+	if self.has_node("BackPackTimer") and bill.global_position.x<self.max_lvl_x:
+		time=self.get_node("BackPackTimer").time_left
+		self.get_node("BackPackTimer").stop()
 
 func spawn_capsule(y,weapon):
 	var capsule=load("res://Scenes/weapon_capsule.tscn").instantiate()
@@ -88,4 +96,8 @@ func finish_stage():
 	$CameraFollower/BgMusic.play()
 	await $CameraFollower/BgMusic.finished
 	await get_tree().create_timer(1.0).timeout
-	get_tree().change_scene_to_file("res://Scenes/stage_transition.tscn")
+	if Global.level<8:
+		get_tree().change_scene_to_file("res://Scenes/stage_transition.tscn")
+	else:
+		get_tree().change_scene_to_file("res://Scenes/ending.tscn")
+		

@@ -8,8 +8,8 @@ func process_physics(_delta:float):
 	if parent.is_on_floor():
 		parent.collisionStand.disabled=false
 		parent.collisionJump.disabled=true
-		parent.upper.offset.y=-16
 		parent.lower.visible=true
+		parent.global_position.y-=16
 		$"../Idle".enter()
 		
 	if parent.direction.x==0:

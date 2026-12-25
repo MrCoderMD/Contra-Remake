@@ -1,6 +1,7 @@
 extends SolidEnemy
 
 @export var stationary:bool=false
+@onready var anim=$AnimatedSprite2D
 
 var base_hp:=1
 var points:=500

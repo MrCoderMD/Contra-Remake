@@ -8,17 +8,13 @@ func _ready() -> void:
 	max_lvl_x=3296
 	super() # Replace with function body.
 	$Enemies/HiddenSniper3.set_process(false)
-	resume_music()
-	bill.connect("timer_start",on_start_timer)
-	bill.connect("timer_stop",on_stop_timer)
 	$Enemies/Canon1.connect("bullet_spawn",spawn_bullet)
 	$Enemies/Canon2.connect("bullet_spawn",spawn_bullet)
-	boss.connect("stage_clear",finish_stage)
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	super(delta)
-	if (bill.global_position.y>=324 and bill.global_position.x<2720) and bill.state!=bill.get_node("StateMachine/Death"):
-		bill.global_position.y=323
+	if (bill.global_position.y>=224 and bill.global_position.x<2720) and bill.state!=bill.get_node("StateMachine/Death"):
+		bill.global_position.y=223
 		bill.get_node("StateMachine/SwimIdle").enter()
 
 func destroy_bridge(start):

@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b4udmukqoypwa" path="res://Images/NES - Contra - Tilesets - Stage 5.png" id="2_un631"]
 [ext_resource type="AudioStream" uid="uid://buefphr6bplhe" path="res://Sounds/6 - Snowfield (Stage 5).mp3" id="3_v0aqd"]
 [ext_resource type="PackedScene" uid="uid://c54ysp7yey4rv" path="res://Scenes/wall_capsule.tscn" id="4_v0aqd"]
+[ext_resource type="Script" uid="uid://bjaeiev142tj5" path="res://Scripts/launcher.gd" id="5_hwtnm"]
 [ext_resource type="PackedScene" uid="uid://cxpyehovc1wl4" path="res://Scenes/bill.tscn" id="5_v0aqd"]
 [ext_resource type="PackedScene" uid="uid://duur5j076q5mh" path="res://Scenes/gunner.tscn" id="6_ikv61"]
 [ext_resource type="PackedScene" uid="uid://b4qpa14uumv3i" path="res://Scenes/sniper.tscn" id="7_m7dlx"]
@@ -395,7 +396,146 @@ collision_mask = 8
 shape = SubResource("SegmentShape2D_hwtnm")
 
 [node name="Launchers" type="Node2D" parent="." unique_id=1535689827]
-position = Vector2(1999.5925, 218.60406)
+
+[node name="Launcher" type="VisibleOnScreenNotifier2D" parent="Launchers" unique_id=2030847259]
+position = Vector2(320, 0)
+rect = Rect2(0, 0, 1, 240)
+script = ExtResource("5_hwtnm")
+
+[node name="Marker2D" type="Marker2D" parent="Launchers/Launcher" unique_id=1391246608]
+position = Vector2(-48, 80)
+
+[node name="Timer" type="Timer" parent="Launchers/Launcher" unique_id=135207102]
+
+[node name="Launcher2" type="VisibleOnScreenNotifier2D" parent="Launchers" unique_id=1127934884]
+position = Vector2(368, 0)
+rect = Rect2(0, 0, 1, 240)
+script = ExtResource("5_hwtnm")
+
+[node name="Marker2D" type="Marker2D" parent="Launchers/Launcher2" unique_id=1700039139]
+position = Vector2(-48, 80)
+
+[node name="Timer" type="Timer" parent="Launchers/Launcher2" unique_id=424667539]
+
+[node name="Launcher3" type="VisibleOnScreenNotifier2D" parent="Launchers" unique_id=2001077065]
+position = Vector2(480, 0)
+rect = Rect2(0, 0, 1, 240)
+script = ExtResource("5_hwtnm")
+
+[node name="Marker2D" type="Marker2D" parent="Launchers/Launcher3" unique_id=1793886346]
+position = Vector2(-48, 80)
+
+[node name="Timer" type="Timer" parent="Launchers/Launcher3" unique_id=2081957739]
+
+[node name="Launcher4" type="VisibleOnScreenNotifier2D" parent="Launchers" unique_id=1076726993]
+position = Vector2(544, 0)
+rect = Rect2(0, 0, 1, 240)
+script = ExtResource("5_hwtnm")
+
+[node name="Marker2D" type="Marker2D" parent="Launchers/Launcher4" unique_id=400848003]
+position = Vector2(-48, 80)
+
+[node name="Timer" type="Timer" parent="Launchers/Launcher4" unique_id=1275295764]
+
+[node name="Launcher5" type="VisibleOnScreenNotifier2D" parent="Launchers" unique_id=206012700]
+position = Vector2(1272, 0)
+rect = Rect2(0, 0, 1, 240)
+script = ExtResource("5_hwtnm")
+
+[node name="Marker2D" type="Marker2D" parent="Launchers/Launcher5" unique_id=424937279]
+position = Vector2(-48, 61)
+
+[node name="Timer" type="Timer" parent="Launchers/Launcher5" unique_id=1553204955]
+
+[node name="Launcher6" type="VisibleOnScreenNotifier2D" parent="Launchers" unique_id=2139515870]
+position = Vector2(1304, 0)
+rect = Rect2(0, 0, 1, 240)
+script = ExtResource("5_hwtnm")
+
+[node name="Marker2D" type="Marker2D" parent="Launchers/Launcher6" unique_id=539624966]
+position = Vector2(-48, 61)
+
+[node name="Timer" type="Timer" parent="Launchers/Launcher6" unique_id=533541600]
+
+[node name="Launcher7" type="VisibleOnScreenNotifier2D" parent="Launchers" unique_id=1435552406]
+position = Vector2(1440, 0)
+rect = Rect2(0, 0, 1, 240)
+script = ExtResource("5_hwtnm")
+
+[node name="Marker2D" type="Marker2D" parent="Launchers/Launcher7" unique_id=1067094163]
+position = Vector2(-48, 60)
+
+[node name="Timer" type="Timer" parent="Launchers/Launcher7" unique_id=967962449]
+
+[node name="Launcher8" type="VisibleOnScreenNotifier2D" parent="Launchers" unique_id=2001732548]
+position = Vector2(1504, 0)
+rect = Rect2(0, 0, 1, 240)
+script = ExtResource("5_hwtnm")
+
+[node name="Marker2D" type="Marker2D" parent="Launchers/Launcher8" unique_id=1109138697]
+position = Vector2(-48, 60)
+
+[node name="Timer" type="Timer" parent="Launchers/Launcher8" unique_id=1258800521]
+
+[node name="Launcher9" type="VisibleOnScreenNotifier2D" parent="Launchers" unique_id=903920363]
+position = Vector2(3944, 0)
+rect = Rect2(0, 0, 1, 240)
+script = ExtResource("5_hwtnm")
+
+[node name="Marker2D" type="Marker2D" parent="Launchers/Launcher9" unique_id=672187599]
+position = Vector2(-48, 80)
+
+[node name="Timer" type="Timer" parent="Launchers/Launcher9" unique_id=1105397266]
+
+[node name="Launcher10" type="VisibleOnScreenNotifier2D" parent="Launchers" unique_id=1663732473]
+position = Vector2(4048, 0)
+rect = Rect2(0, 0, 1, 240)
+script = ExtResource("5_hwtnm")
+
+[node name="Marker2D" type="Marker2D" parent="Launchers/Launcher10" unique_id=1579226580]
+position = Vector2(-48, 80)
+
+[node name="Timer" type="Timer" parent="Launchers/Launcher10" unique_id=1102401384]
+
+[node name="Launcher11" type="VisibleOnScreenNotifier2D" parent="Launchers" unique_id=833198117]
+position = Vector2(4088, 0)
+rect = Rect2(0, 0, 1, 240)
+script = ExtResource("5_hwtnm")
+
+[node name="Marker2D" type="Marker2D" parent="Launchers/Launcher11" unique_id=505383720]
+position = Vector2(-48, 80)
+
+[node name="Timer" type="Timer" parent="Launchers/Launcher11" unique_id=334383390]
+
+[node name="Launcher12" type="VisibleOnScreenNotifier2D" parent="Launchers" unique_id=930825098]
+position = Vector2(4352, 0)
+rect = Rect2(0, 0, 1, 240)
+script = ExtResource("5_hwtnm")
+
+[node name="Marker2D" type="Marker2D" parent="Launchers/Launcher12" unique_id=862576224]
+position = Vector2(-48, 152)
+
+[node name="Timer" type="Timer" parent="Launchers/Launcher12" unique_id=202770668]
+
+[node name="Launcher13" type="VisibleOnScreenNotifier2D" parent="Launchers" unique_id=381350069]
+position = Vector2(4448, 0)
+rect = Rect2(0, 0, 1, 240)
+script = ExtResource("5_hwtnm")
+
+[node name="Marker2D" type="Marker2D" parent="Launchers/Launcher13" unique_id=971145011]
+position = Vector2(-48, 152)
+
+[node name="Timer" type="Timer" parent="Launchers/Launcher13" unique_id=1670764775]
+
+[node name="Launcher14" type="VisibleOnScreenNotifier2D" parent="Launchers" unique_id=2107432540]
+position = Vector2(4560, 0)
+rect = Rect2(0, 0, 1, 240)
+script = ExtResource("5_hwtnm")
+
+[node name="Marker2D" type="Marker2D" parent="Launchers/Launcher14" unique_id=1768215645]
+position = Vector2(-48, 152)
+
+[node name="Timer" type="Timer" parent="Launchers/Launcher14" unique_id=16986564]
 
 [node name="Enemies" type="Node2D" parent="." unique_id=1293961617]
 
@@ -427,7 +567,7 @@ position = Vector2(3745, 161)
 position = Vector2(4472, 130)
 
 [node name="Sniper" parent="Enemies" unique_id=1623619760 instance=ExtResource("7_m7dlx")]
-position = Vector2(2229.6675, 144.22826)
+position = Vector2(2229, 128)
 
 [node name="Acuba" parent="Enemies" unique_id=327391238 instance=ExtResource("8_f7u0g")]
 position = Vector2(2045, 218)
@@ -482,23 +622,19 @@ position = Vector2(-21.811035, -12.06665)
 position = Vector2(22.188965, -12.06665)
 
 [node name="ShootTimer" type="Timer" parent="Enemies/Guldaf" unique_id=1039264617]
-wait_time = 0.5
 
 [node name="DmgSnd" type="AudioStreamPlayer2D" parent="Enemies/Guldaf" unique_id=615656160]
 stream = ExtResource("13_frdq4")
 
-[node name="Bill" parent="." unique_id=248395669 instance=ExtResource("5_v0aqd")]
-position = Vector2(4635, 95)
-
-[node name="BackPackTimer" type="Timer" parent="." unique_id=91626436]
-
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1690143389]
-position = Vector2(5008, 0)
+[node name="StaticBody2D" type="StaticBody2D" parent="Enemies/Guldaf" unique_id=1690143389]
+position = Vector2(118, -112)
 collision_layer = 8
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1553441171]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/Guldaf/StaticBody2D" unique_id=1553441171]
 shape = SubResource("SegmentShape2D_wq0kw")
+
+[node name="BackPackTimer" type="Timer" parent="." unique_id=91626436]
 
 [node name="BossTrigger" type="Area2D" parent="." unique_id=1717433099]
 position = Vector2(4816, 0)
@@ -523,11 +659,56 @@ collision_mask = 8
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Stop" unique_id=1851064160]
 shape = SubResource("SegmentShape2D_j3oe0")
 
+[node name="Bill" parent="." unique_id=646882302 instance=ExtResource("5_v0aqd")]
+position = Vector2(110, 45)
+
 [connection signal="area_entered" from="CameraFollower/KillZone" to="." method="_on_kill_zone_area_entered"]
 [connection signal="body_entered" from="CameraFollower/KillZone" to="." method="_on_kill_zone_body_entered"]
 [connection signal="area_entered" from="CameraFollower/FrontKillZone" to="." method="_on_front_kill_zone_area_entered"]
 [connection signal="body_entered" from="CapsuleTriggers/CapsuleTrigger1" to="." method="_on_capsule_trigger_1_body_entered"]
 [connection signal="body_entered" from="CapsuleTriggers/CapsuleTrigger2" to="." method="_on_capsule_trigger_2_body_entered"]
+[connection signal="screen_entered" from="Launchers/Launcher" to="Launchers/Launcher" method="_on_screen_entered"]
+[connection signal="screen_exited" from="Launchers/Launcher" to="Launchers/Launcher" method="_on_screen_exited"]
+[connection signal="timeout" from="Launchers/Launcher/Timer" to="Launchers/Launcher" method="_on_timer_timeout"]
+[connection signal="screen_entered" from="Launchers/Launcher2" to="Launchers/Launcher2" method="_on_screen_entered"]
+[connection signal="screen_exited" from="Launchers/Launcher2" to="Launchers/Launcher2" method="_on_screen_exited"]
+[connection signal="timeout" from="Launchers/Launcher2/Timer" to="Launchers/Launcher2" method="_on_timer_timeout"]
+[connection signal="screen_entered" from="Launchers/Launcher3" to="Launchers/Launcher3" method="_on_screen_entered"]
+[connection signal="screen_exited" from="Launchers/Launcher3" to="Launchers/Launcher3" method="_on_screen_exited"]
+[connection signal="timeout" from="Launchers/Launcher3/Timer" to="Launchers/Launcher3" method="_on_timer_timeout"]
+[connection signal="screen_entered" from="Launchers/Launcher4" to="Launchers/Launcher4" method="_on_screen_entered"]
+[connection signal="screen_exited" from="Launchers/Launcher4" to="Launchers/Launcher4" method="_on_screen_exited"]
+[connection signal="timeout" from="Launchers/Launcher4/Timer" to="Launchers/Launcher4" method="_on_timer_timeout"]
+[connection signal="screen_entered" from="Launchers/Launcher5" to="Launchers/Launcher5" method="_on_screen_entered"]
+[connection signal="screen_exited" from="Launchers/Launcher5" to="Launchers/Launcher5" method="_on_screen_exited"]
+[connection signal="timeout" from="Launchers/Launcher5/Timer" to="Launchers/Launcher5" method="_on_timer_timeout"]
+[connection signal="screen_entered" from="Launchers/Launcher6" to="Launchers/Launcher6" method="_on_screen_entered"]
+[connection signal="screen_exited" from="Launchers/Launcher6" to="Launchers/Launcher6" method="_on_screen_exited"]
+[connection signal="timeout" from="Launchers/Launcher6/Timer" to="Launchers/Launcher6" method="_on_timer_timeout"]
+[connection signal="screen_entered" from="Launchers/Launcher7" to="Launchers/Launcher7" method="_on_screen_entered"]
+[connection signal="screen_exited" from="Launchers/Launcher7" to="Launchers/Launcher7" method="_on_screen_exited"]
+[connection signal="timeout" from="Launchers/Launcher7/Timer" to="Launchers/Launcher7" method="_on_timer_timeout"]
+[connection signal="screen_entered" from="Launchers/Launcher8" to="Launchers/Launcher8" method="_on_screen_entered"]
+[connection signal="screen_exited" from="Launchers/Launcher8" to="Launchers/Launcher8" method="_on_screen_exited"]
+[connection signal="timeout" from="Launchers/Launcher8/Timer" to="Launchers/Launcher8" method="_on_timer_timeout"]
+[connection signal="screen_entered" from="Launchers/Launcher9" to="Launchers/Launcher9" method="_on_screen_entered"]
+[connection signal="screen_exited" from="Launchers/Launcher9" to="Launchers/Launcher9" method="_on_screen_exited"]
+[connection signal="timeout" from="Launchers/Launcher9/Timer" to="Launchers/Launcher9" method="_on_timer_timeout"]
+[connection signal="screen_entered" from="Launchers/Launcher10" to="Launchers/Launcher10" method="_on_screen_entered"]
+[connection signal="screen_exited" from="Launchers/Launcher10" to="Launchers/Launcher10" method="_on_screen_exited"]
+[connection signal="timeout" from="Launchers/Launcher10/Timer" to="Launchers/Launcher10" method="_on_timer_timeout"]
+[connection signal="screen_entered" from="Launchers/Launcher11" to="Launchers/Launcher11" method="_on_screen_entered"]
+[connection signal="screen_exited" from="Launchers/Launcher11" to="Launchers/Launcher11" method="_on_screen_exited"]
+[connection signal="timeout" from="Launchers/Launcher11/Timer" to="Launchers/Launcher11" method="_on_timer_timeout"]
+[connection signal="screen_entered" from="Launchers/Launcher12" to="Launchers/Launcher12" method="_on_screen_entered"]
+[connection signal="screen_exited" from="Launchers/Launcher12" to="Launchers/Launcher12" method="_on_screen_exited"]
+[connection signal="timeout" from="Launchers/Launcher12/Timer" to="Launchers/Launcher12" method="_on_timer_timeout"]
+[connection signal="screen_entered" from="Launchers/Launcher13" to="Launchers/Launcher13" method="_on_screen_entered"]
+[connection signal="screen_exited" from="Launchers/Launcher13" to="Launchers/Launcher13" method="_on_screen_exited"]
+[connection signal="timeout" from="Launchers/Launcher13/Timer" to="Launchers/Launcher13" method="_on_timer_timeout"]
+[connection signal="screen_entered" from="Launchers/Launcher14" to="Launchers/Launcher14" method="_on_screen_entered"]
+[connection signal="screen_exited" from="Launchers/Launcher14" to="Launchers/Launcher14" method="_on_screen_exited"]
+[connection signal="timeout" from="Launchers/Launcher14/Timer" to="Launchers/Launcher14" method="_on_timer_timeout"]
 [connection signal="screen_entered" from="Enemies/Dogra/VisibleOnScreenEnabler2D2" to="." method="_on_visible_on_screen_enabler_2d_2_screen_entered"]
 [connection signal="screen_entered" from="Enemies/Dogra2/VisibleOnScreenEnabler2D3" to="." method="_on_visible_on_screen_enabler_2d_3_screen_entered"]
 [connection signal="timeout" from="Enemies/Guldaf/ShootTimer" to="Enemies/Guldaf" method="_on_shoot_timer_timeout"]

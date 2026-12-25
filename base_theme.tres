@@ -964,5 +964,4 @@ Label/font_sizes/font_size = 8
 Label/fonts/font = SubResource("FontFile_rohj4")
 Label/styles/focus = SubResource("StyleBoxFlat_qe7yt")
 Label/styles/normal = SubResource("StyleBoxEmpty_1bwxx")
-RichTextLabel/colors/default_color = Color(0.84705883, 0.15686275, 0, 1)
-RichTextLabel/font_sizes/normal_font_size = 12
+RichTextLabel/font_sizes/normal_font_size = 8

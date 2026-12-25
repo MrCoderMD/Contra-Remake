@@ -16,7 +16,8 @@ func _on_timer_timeout() -> void:
 		for i in aliens:
 			var bundle=Bundle.instantiate()
 			bundle.position=$Marker2D.position
-			add_child(bundle)
+			get_parent().add_child(bundle)
+			bundle.global_position=$Marker2D.global_position
 			await get_tree().create_timer(0.5).timeout
 		$Timer.start(aliens)
 
@@ -26,8 +27,8 @@ func death():
 	$Timer.stop()
 	for i in randi_range(5,8):
 		var blast=level.blast.instantiate()
-		blast.position=Vector2(-randf_range(0,128),randf_range(0,96))
-		add_child(blast)
+		blast.global_position=self.global_position+Vector2(-randf_range(0,128),randf_range(0,96))
+		level.add_child(blast)
 		await get_tree().create_timer(0.25).timeout
 	$AnimatedSprite2D.play("dead")
 	remove_child($AlienBlock)

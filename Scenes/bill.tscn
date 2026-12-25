@@ -112,6 +112,14 @@ region = Rect2(391, 9, 64, 32)
 atlas = ExtResource("1_338ui")
 region = Rect2(326, 204, 64, 32)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_kbo81"]
+atlas = ExtResource("1_338ui")
+region = Rect2(66, 143, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kbfjw"]
+atlas = ExtResource("1_338ui")
+region = Rect2(131, 143, 64, 32)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_njrdl"]
 atlas = ExtResource("1_338ui")
 region = Rect2(263, 141, 64, 32)
@@ -132,13 +140,13 @@ region = Rect2(456, 141, 64, 32)
 atlas = ExtResource("1_338ui")
 region = Rect2(521, 141, 64, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_kbo81"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_hf58q"]
 atlas = ExtResource("1_338ui")
-region = Rect2(261, 74, 64, 32)
+region = Rect2(326, 74, 64, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_kbfjw"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_dtuma"]
 atlas = ExtResource("1_338ui")
-region = Rect2(846, 9, 64, 32)
+region = Rect2(781, 8, 64, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_v5ma1"]
 animations = [{
@@ -289,6 +297,17 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_kbo81")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kbfjw")
+}],
+"loop": 1,
+"name": &"swim_idle",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_njrdl")
 }],
 "loop": 1,
@@ -319,7 +338,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_kbo81")
+"texture": SubResource("AtlasTexture_hf58q")
 }],
 "loop": 1,
 "name": &"udshoot",
@@ -327,7 +346,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_kbfjw")
+"texture": SubResource("AtlasTexture_dtuma")
 }],
 "loop": 1,
 "name": &"ushoot",
@@ -454,7 +473,7 @@ metadata/_custom_type_script = "uid://dj8e4asum2l7p"
 
 [node name="Upper" type="AnimatedSprite2D" parent="." unique_id=902894417]
 sprite_frames = SubResource("SpriteFrames_v5ma1")
-animation = &"run_3d"
+animation = &"udshoot"
 autoplay = "jump"
 centered = false
 offset = Vector2(-32, -32)
@@ -462,7 +481,7 @@ offset = Vector2(-32, -32)
 [node name="Lower" type="AnimatedSprite2D" parent="." unique_id=539149993]
 visible = false
 sprite_frames = SubResource("SpriteFrames_nt1e0")
-animation = &"prone3d"
+animation = &"prone"
 autoplay = "idle3d"
 centered = false
 offset = Vector2(-32, 0)
@@ -539,7 +558,7 @@ script = ExtResource("13_eq724")
 [node name="HurtBox" type="Area2D" parent="." unique_id=1144244224]
 visible = false
 collision_layer = 0
-collision_mask = 16
+collision_mask = 0
 
 [node name="CollisionJump" type="CollisionShape2D" parent="HurtBox" unique_id=646117760]
 position = Vector2(0, -15)

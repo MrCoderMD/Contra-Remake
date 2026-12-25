@@ -86,8 +86,7 @@ func advance():
 
 func spawn_green_soldier():
 	@warning_ignore("narrowing_conversion")
-	#action=clampi(roundi(randfn(1.5,1.02)),0,3) #will pick an integer which will be mapped to Actions enum
-	action=[1,2].pick_random()
+	action=clampi(roundi(randfn(1.5,1.02)),0,3) #will pick an integer which will be mapped to Actions enum
 	match action:
 		1,2: #For HOP and WALK
 			var soldier=Soldier.instantiate()

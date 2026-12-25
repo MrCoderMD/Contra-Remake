@@ -235,6 +235,9 @@ terrain_set_1/terrain_0/name = "BackBox"
 terrain_set_1/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
 sources/1 = SubResource("TileSetAtlasSource_dndvs")
 
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_j3oe0"]
+b = Vector2(0, 240)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ujlcv"]
 size = Vector2(97, 8)
 
@@ -354,9 +357,6 @@ b = Vector2(0, 240)
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_03jpw"]
 b = Vector2(0, 57)
 
-[sub_resource type="SegmentShape2D" id="SegmentShape2D_j3oe0"]
-b = Vector2(0, 240)
-
 [node name="Stage7" type="Node2D" unique_id=1288820862]
 script = ExtResource("1_xikv0")
 metadata/_edit_vertical_guides_ = [944.0]
@@ -423,6 +423,14 @@ collision_mask = 0
 script = ExtResource("15_m0fvd")
 metadata/_custom_type_script = "uid://cqcxf6hn1aq66"
 
+[node name="StaticBody2D" type="StaticBody2D" parent="Enemies/FinalGate" unique_id=315135469]
+position = Vector2(-87.41016, 0.6237736)
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/FinalGate/StaticBody2D" unique_id=2005118848]
+shape = SubResource("SegmentShape2D_j3oe0")
+
 [node name="Body" type="Sprite2D" parent="Enemies/FinalGate" unique_id=99423907]
 position = Vector2(-126.41016, 0.6237736)
 texture = ExtResource("16_m0fvd")
@@ -438,12 +446,12 @@ centered = false
 region_enabled = true
 region_rect = Rect2(195, 0, 32, 224)
 
-[node name="StaticBody2D" type="StaticBody2D" parent="Enemies/FinalGate" unique_id=1225858860]
+[node name="StaticBody2D2" type="StaticBody2D" parent="Enemies/FinalGate" unique_id=1225858860]
 position = Vector2(-48.410156, 168.62378)
 collision_layer = 3
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/FinalGate/StaticBody2D" unique_id=1754384144]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/FinalGate/StaticBody2D2" unique_id=1754384144]
 position = Vector2(41.5, 4)
 shape = SubResource("RectangleShape2D_ujlcv")
 
@@ -902,16 +910,8 @@ collision_mask = 8
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Stop" unique_id=233384363]
 shape = SubResource("SegmentShape2D_03jpw")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=315135469]
-position = Vector2(3752, 0)
-collision_layer = 8
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=2005118848]
-shape = SubResource("SegmentShape2D_j3oe0")
-
 [node name="Bill" parent="." unique_id=248395669 instance=ExtResource("5_2c278")]
-position = Vector2(1239, 57)
+position = Vector2(63, 60)
 
 [connection signal="timeout" from="Enemies/FinalGate/Timer" to="Enemies/FinalGate" method="_on_timer_timeout"]
 [connection signal="timeout" from="Enemies/Destroi1/ShootTimer" to="Enemies/Destroi1" method="_on_shoot_timer_timeout"]

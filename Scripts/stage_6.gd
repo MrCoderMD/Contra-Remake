@@ -1,11 +1,11 @@
 extends HLevel
 
-const bullet=preload("res://Scenes/bullet_6.tscn")
+const Bullet=preload("res://Scenes/bullet_6.tscn")
 
 const purifirex=[1056,1184,1280,1344,1512,1664,1776,1904,2064,2104,2160,2232,2336,2480,2616,0]
 @onready var purifires=$FireTriggers.get_children()
-@onready var boss: SolidEnemy = $Gordea
-@onready var shader:ShaderMaterial=$TileMapLayer.material
+@onready var boss: SolidEnemy = $Enemies/Gordea
+@onready var shader:ShaderMaterial=$ForegroundTile.material
 
 
 var cur_fire:=0
@@ -13,9 +13,6 @@ var cur_fire:=0
 func _ready() -> void:
 	max_lvl_x=3040
 	super()
-	bill.connect("timer_start",on_start_timer)
-	bill.connect("timer_stop",on_stop_timer)
-	$Gordea.connect("stage_clear",finish_stage)
 		
 func _on_firetrigger_1_body_entered(_body: Node2D) -> void:
 	if purifires[cur_fire] is Area2D:
@@ -32,10 +29,8 @@ func finish_stage():
 	tween.tween_property($ColorRect,"size:y",73,0.75)
 	await tween.finished
 	tween.kill()
-	$CameraFollower/BgMusic.stream=load("res://Sounds/area-clear.mp3")
-	$CameraFollower/BgMusic.play()
 	$StaticBody2D.queue_free()
-	bill.direction.x=1
+	super()
 
 func _on_bullet_kill_zone_area_entered(area: Area2D) -> void:
 	if area is EnemyBullet or area is PlayerBullet:

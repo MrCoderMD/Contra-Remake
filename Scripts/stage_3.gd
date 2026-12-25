@@ -4,10 +4,11 @@ extends Level
 @onready var float_pos2=$Floated2.global_position.x
 @onready var flamepos=$Flame1.global_position.x
 
-const bullet=preload("res://Scenes/bullet_5.tscn")
+const Bullet=preload("res://Scenes/bullet_5.tscn")
 const abb:=preload("res://Scenes/acuba_big_bullet.tscn")
 const asb:=preload("res://Scenes/acuba_smol_bullet.tscn")
 const boulder:=preload("res://Scenes/boulder.tscn")
+const Projectile:=preload("res://Scenes/boss_3_projectile.tscn")
 
 var time:=5.0
 var max_lvl_y:=4000
@@ -20,9 +21,10 @@ func _ready() -> void:
 	resume_music()
 	bill.connect("timer_start",on_start_timer)
 	bill.connect("timer_stop",on_stop_timer)
+	$Enemies/Boss.connect("stage_clear",finish_stage)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if bill.global_position.y>self.get_node("CameraFollower/Camera2D").global_position.y+120:
 		if !bill.fell:
 			bill.fell=true
@@ -65,11 +67,11 @@ func _on_boss_entrance_body_entered(_body: Node2D) -> void:
 	$BackPackTimer.stop()
 	var tween=get_tree().create_tween()
 	tween.tween_property($CameraFollower,"position:y",-1824,1.0)
-	tween.tween_property($Boss/Gromaides,"modulate:a",1.0,0.75)
+	tween.tween_property($Enemies/Boss/Gromaides,"modulate:a",1.0,0.75)
 	await tween.finished
-	$Boss/Arm1.initialize()
-	$Boss/Arm2.initialize()
-	$Boss/Shoot.start(5.0)
+	$Enemies/Arm1.initialize()
+	$Enemies/Arm2.initialize()
+	$Enemies/Boss/Shoot.start(5.0)
 
 
 func _on_jump_pos_body_entered(body: Node2D) -> void:
@@ -122,3 +124,12 @@ func spawn_capsule(x,weapon):
 	capsule.weapon=weapon
 	capsule.horiz=false
 	call_deferred("add_child",capsule)
+
+func finish_stage():
+	bill.direction.x=sign(get_viewport().get_camera_2d().global_position.x-bill.global_position.x)
+	$CameraFollower/BgMusic.stream=load("res://Sounds/area-clear.mp3")
+	$CameraFollower/BgMusic.connect("finished",func():
+		$CameraFollower/BgMusic.queue_free()
+		get_tree().change_scene_to_file("res://Scenes/stage_transition.tscn"))
+	$CameraFollower/BgMusic.play()
+	

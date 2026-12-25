@@ -1,5 +1,5 @@
 extends AreaEnemy
-
+@onready var anim=$AnimatedSprite2D
 var base_hp=2
 var direction:=Vector2.LEFT
 const SPEED:=50

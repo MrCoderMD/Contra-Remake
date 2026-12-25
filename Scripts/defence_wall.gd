@@ -2,22 +2,15 @@ extends AreaBoss
 @onready var canon1=level.get_node("Enemies/Canon1/CanonTimer")
 @onready var canon2=level.get_node("Enemies/Canon2/CanonTimer")
 
-signal stage_clear
-
 var base_hp=32
 var points=10000
 
 func activate():
 	canon1.start(3.0)
 	canon2.start(4.0)
-
-func death():
-	set_tile()
-	await super()
-	$JumpPoint.set_collision_mask_value(4,true)
-	stage_clear.emit()
 	
-func set_tile():
+func death_function():
+	$JumpPoint.set_collision_mask_value(4,true)
 	var u=7
 	var v=6
 	for x in range(0,7,2):

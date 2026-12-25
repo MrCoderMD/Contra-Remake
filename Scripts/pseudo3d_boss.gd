@@ -20,15 +20,6 @@ func _on_ascend_body_entered(body: Node2D) -> void:
 	tween.kill()
 		
 func finish_stage():
-	for turret in $Enemies.get_children():
-		if turret is AreaEnemy or turret is SolidEnemy:
-			if turret.get_collision_layer_value(6):
-				turret.death()
-			elif turret.has_node("AnimatedSprite2D"):
-				if turret.anim.sprite_frames.has_animation("dead") and turret.anim.animation!="dead":
-					turret.death()
-		else:
-			turret.queue_free()
 	bill.has_control=false
 	bill.direction.x=0
 	$CameraFollower/BgMusic.stream=load("res://Sounds/explode.mp3")
@@ -38,3 +29,6 @@ func finish_stage():
 	bill.direction.x=-1
 	$CameraFollower/BgMusic.stream=load("res://Sounds/area-clear.mp3")
 	$CameraFollower/BgMusic.play()
+	await $CameraFollower/BgMusic.finished
+	await get_tree().create_timer(3.0).timeout
+	get_tree().change_scene_to_file("res://Scenes/stage_transition.tscn")

@@ -25,6 +25,7 @@ func enter():
 		else:
 			parent.global_position-=Vector2(48*int(parent.player_type==parent.PlayerType.NORMAL),24)
 		await get_tree().create_timer(0.1).timeout
+		$"../../Controls".old_dir=0
 		$"../Jump".enter()
 	
 func process_physics(delta:float):

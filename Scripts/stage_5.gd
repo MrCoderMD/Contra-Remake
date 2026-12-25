@@ -1,18 +1,16 @@
 extends HLevel
 
-const bullet=preload("res://Scenes/bullet_6.tscn")
+const Bullet=preload("res://Scenes/bullet_6.tscn")
+const Mortar=preload("res://Scenes/mortar.tscn")
 const abb:=preload("res://Scenes/acuba_big_bullet.tscn")
 const asb:=preload("res://Scenes/acuba_smol_bullet.tscn")
 
-@onready var boss=$Guldaf
+@onready var boss=$Enemies/Guldaf
 
 func _ready() -> void:
 	max_lvl_x=4944
-	super() # Replace with function body.
-	resume_music()
-	bill.connect("timer_start",on_start_timer)
-	bill.connect("timer_stop",on_stop_timer)
-	$Guldaf.connect("stage_clear",finish_stage)
+	boss.connect("open_door",open_door)
+	super()
 	
 func _process(delta: float) -> void:
 	super(delta)
@@ -38,7 +36,7 @@ func _on_capsule_trigger_2_body_entered(body: Node2D) -> void:
 		spawn_capsule(200,Global.Weapons.S)
 		$CapsuleTriggers/CapsuleTrigger2.call_deferred("queue_free")
 
-func finish_stage():
+func open_door():
 	for x in 2:
 		for y in 4:
 			$ForegroundTile.set_cell(Vector2i(314+x,7+y),0,Vector2i(18+x,y))
@@ -46,8 +44,4 @@ func finish_stage():
 		var boom=blast.instantiate()
 		boom.global_position=to_global($ForegroundTile.map_to_local(Vector2i(315,8+i)))
 		add_child(boom)
-	await get_tree().create_timer(2.0).timeout
-	$CameraFollower/BgMusic.stream=load("res://Sounds/area-clear.mp3")
-	$CameraFollower/BgMusic.play()
-	$StaticBody2D.queue_free()
-	bill.direction.x=1
+	

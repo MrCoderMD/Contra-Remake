@@ -6,6 +6,7 @@ enum PlayerType{NORMAL,PSEUDO3D,BOSS3D}
 @onready var upper=$Upper
 @onready var lower=$Lower
 @onready var marker=$Marker2D
+@onready var collision=$CollisionStand
 @onready var collisionStand=$HurtBox/CollisionStand
 @onready var collisionProne=$HurtBox/CollisionProne
 @onready var collisionJump=$HurtBox/CollisionJump
@@ -74,7 +75,7 @@ func _physics_process(delta: float) -> void:
 						marker.position=Vector2(0,-25)
 				elif state==$StateMachine/Prone:
 					if player_type==PlayerType.NORMAL:
-						marker.position=Vector2(18,9)
+						marker.position=Vector2(18*Global.bool_to_dir(!upper.flip_h),9)
 					else:
 						marker.position=Vector2.ZERO
 			else:
@@ -160,9 +161,9 @@ func _physics_process(delta: float) -> void:
 								level.get_node("Enemies").call_deferred("add_child",bullet)
 								bullet.z_index=1
 								bullet.dir=bull_vel
-								bullet.SPEED=400
+								bullet.SPEED=30
 								bullet.rotation_degrees=atan2(bull_vel.y,bull_vel.x)*180/PI
-								bullet.global_position=$Marker2D.global_position+(dis*3-i*dis)*bullet.dir
+								bullet.global_position=$Marker2D.global_position+(dis*3-i*dis)*bull_vel
 							$BulletSound.play()
 			elif Input.is_action_just_released("ui_shoot"):
 				if Global.weapon in [Global.Weapons.M,Global.Weapons.L]:

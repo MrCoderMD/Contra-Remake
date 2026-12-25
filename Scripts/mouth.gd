@@ -5,9 +5,9 @@ var base_hp:=5+Global.weapon
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 
 func _on_timer_timeout() -> void:
-	var ball=level.Ball.instantiate()
+	var ball=level.get_parent().Ball.instantiate()
 	ball.global_position=self.global_position
-	self.get_parent().add_child(ball)
+	level.add_child(ball)
 
 func death():
 	anim.play("blast")

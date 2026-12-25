@@ -700,7 +700,7 @@ rotation = 3.1415927
 color = Color(0, 0, 0, 1)
 
 [node name="Bill" parent="." unique_id=248395669 instance=ExtResource("5_fwgcq")]
-position = Vector2(2734, 76)
+position = Vector2(2681, 87)
 
 [node name="Stop" type="Area2D" parent="." unique_id=987154608]
 position = Vector2(3184, 128)

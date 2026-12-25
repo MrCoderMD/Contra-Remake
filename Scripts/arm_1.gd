@@ -4,12 +4,12 @@ extends AreaEnemy
 @onready var joint:=$Boss3Joint/Boss3Joint2/Boss3Joint3/Boss3Joint4/Boss3End
 var base_hp:=16
 var points:=2000
-# Called when the node enters the scene tree for the first time.
+
 func initialize() -> void:
 	self.visible=true
 	var tween=get_tree().create_tween()
 	while joint!=$Boss3Joint:
-		tween.tween_property(joint,"position",11.312*Vector2(-1 if left_side else 1,-1),0.325).as_relative()
+		tween.tween_property(joint,"position:x",16,0.325)
 		joint=joint.get_parent()
 	if self.hp>0:
 		jiggle(tween)
@@ -17,7 +17,7 @@ func initialize() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	if self.hp>0:
-		$CollisionShape2D.position=$Boss3Joint/Boss3Joint2/Boss3Joint3/Boss3Joint4/Boss3End.position
+		$CollisionShape2D.global_position=$Boss3Joint/Boss3Joint2/Boss3Joint3/Boss3Joint4/Boss3End.global_position
 
 func jiggle(tween):
 	if self.hp>0:
@@ -29,13 +29,17 @@ func jiggle(tween):
 			arm_rotate(tween,1)
 			tween.tween_property($Boss3Joint,"rotation_degrees",(-1 if left_side else 1)*180,0.65).as_relative()
 			arm_rotate(tween,-1)
-		arm_spin(tween)
+		await tween.finished
+		tween.kill()
+		shoot_projectile()
+		arm_spin()
 
-func arm_spin(tween):
+func arm_spin():
+	var tween=get_tree().create_tween()
 	if self.hp>0:
 		tween.tween_property($Boss3Joint,"rotation_degrees",540 if left_side else -540,1.125).as_relative()
 		var cur=$Boss3Joint/Boss3Joint2
-		while cur:
+		for i in 3:
 			tween.tween_property(cur,"rotation_degrees",0,0.325)
 			tween.parallel()
 			cur=cur.get_child(0)
@@ -45,10 +49,9 @@ func arm_spin(tween):
 		tween.tween_property($Boss3Joint,"rotation_degrees",-90 if left_side else 90,0.325).as_relative()
 		await tween.finished
 		tween.kill()
+		shoot_projectile()
 		await get_tree().create_timer(1.0).timeout
-		$Boss3Joint.rotation_degrees=abs($Boss3Joint.rotation_degrees)
-		print($Boss3Joint.rotation_degrees)
-		aim()	
+		aim()
 		
 func arm_rotate(tween:Tween,dir:int):
 	if self.hp>0:
@@ -62,25 +65,25 @@ func arm_rotate(tween:Tween,dir:int):
 
 func aim():
 	if self.hp>0:
-		var dir=(bill.global_position-self.global_position).normalized()
-		var angle=atan2(dir.y,dir.x) #calculating the angle b/w bill and arm
-		var cur=$Boss3Joint/Boss3Joint2
-		var tween=get_tree().create_tween()
-		tween.tween_property($Boss3Joint,"rotation",angle+(3 if left_side else 1)*PI/4,1.0)
-		while cur:
-			tween.parallel()
-			tween.tween_property(cur,"rotation_degrees",0,1.0)
-			cur=cur.get_child(0)
+		var tween
+		var dir
+		for j in 3:
+			tween=get_tree().create_tween()
+			dir=Vector2.RIGHT.rotated($Boss3Joint.rotation)
+			var target=(level.bill.global_position-$Boss3Joint.global_position).normalized()
+			var angle=abs(dir.angle_to(target)) #calculating the angle b/w bill and arm
+			var cur=$Boss3Joint/Boss3Joint2
+			tween.tween_property($Boss3Joint,"rotation",(-1 if self.left_side else 1)*angle,1.0 if j==0 else 0.5).as_relative()
+			for i in 3:
+				tween.parallel()
+				tween.tween_property(cur,"rotation_degrees",0,1.0)
+				cur=cur.get_child(0)
+			await get_tree().create_timer(0.5).timeout
 		await get_tree().create_timer(0.5).timeout
-		await tween.finished
 		tween.kill()
-		var projectile=load("res://Scenes/boss_3_projectile.tscn").instantiate()
-		projectile.dir=dir
-		self.get_parent().add_child(projectile)
-		projectile.global_position=$Boss3Joint/Boss3Joint2/Boss3Joint3/Boss3Joint4/Boss3End.global_position
+		shoot_projectile()
 		tween=get_tree().create_tween()
-		tween.tween_property($Boss3Joint,"rotation_degrees",90*(-1 if left_side else 1),1.125)
-		arm_rotate(tween,-1)
+		tween.tween_property($Boss3Joint,"rotation_degrees",225 if left_side else 315,1.125)
 		jiggle(tween)
 	
 func death():
@@ -93,3 +96,9 @@ func death():
 	await joint.animation_finished
 	self.queue_free()
 	
+func shoot_projectile():
+	var dir=(level.bill.global_position-self.global_position).normalized()
+	var projectile=level.Projectile.instantiate()
+	projectile.dir=dir
+	self.get_parent().add_child(projectile)
+	projectile.global_position=$Boss3Joint/Boss3Joint2/Boss3Joint3/Boss3Joint4/Boss3End.global_position

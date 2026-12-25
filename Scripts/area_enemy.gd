@@ -22,9 +22,6 @@ func death():
 	if Global.score>Global.hiscore:
 		Global.hiscore=Global.score
 	self.set_collision_layer_value(6,false)
-	if self.has_node("DmgSnd"):
-		$DmgSnd.stream=load("res://Sounds/enemy_death.wav")
-		$DmgSnd.play()
 	if self.has_node("AnimatedSprite2D"):
 		if self.anim.sprite_frames.has_animation("blast"):
 			self.anim.play("blast")

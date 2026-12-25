@@ -1,6 +1,7 @@
 extends AreaEnemy
 
 var base_hp:=16
+var points:=500
 
 func _on_trigger_body_entered(body: Node2D) -> void:
 	if body is CharacterBody2D:

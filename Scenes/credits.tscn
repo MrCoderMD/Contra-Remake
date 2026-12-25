@@ -1,63 +1,101 @@
 [gd_scene format=3 uid="uid://bs2rp7doiorv8"]
 
 [ext_resource type="Script" uid="uid://copyhv1axc5ro" path="res://Scripts/credits.gd" id="1_ccovl"]
-[ext_resource type="LabelSettings" uid="uid://cdnem6pgnaa70" path="res://header_label.tres" id="1_gryuy"]
-[ext_resource type="FontFile" uid="uid://dsbpnw1b1xb15" path="res://PressStart2P.ttf" id="2_ccovl"]
+[ext_resource type="Theme" uid="uid://bqeuk3nr0ue80" path="res://base_theme.tres" id="2_ccovl"]
+[ext_resource type="AudioStream" uid="uid://c6r3k7jf1lbno" path="res://Sounds/10 - Ending.mp3" id="3_1bamb"]
 
 [node name="Credits" type="CanvasLayer" unique_id=2042977871]
 script = ExtResource("1_ccovl")
 
-[node name="Label" type="Label" parent="." unique_id=799111111]
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -341.0
-offset_top = 12.0
-offset_right = 347.0
-offset_bottom = 158.0
-grow_horizontal = 2
-text = "THANK YOU FOR PLAYING THIS DEMO.
-THIS DEMO CONTAINS ONLY THE FIRST STAGE
- OF THE GAME TO CHECK FOR MECHANICS.
-IF YOU FIND ANY ISSUES, YOU CAN TELL ME
-ABOUT IT ON THE LINK GIVEN BELOW.
-THANK YOU FOR PLAYING!!!"
-label_settings = ExtResource("1_gryuy")
-horizontal_alignment = 1
-autowrap_mode = 1
-
-[node name="Button" type="Button" parent="." unique_id=1291423462]
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=973272143]
+anchors_preset = 15
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -79.0
-offset_top = -88.0
-offset_right = 79.0
-offset_bottom = -57.0
 grow_horizontal = 2
-grow_vertical = 0
-theme_override_colors/font_color = Color(0.53333336, 0.53333336, 0.53333336, 1)
-theme_override_fonts/font = ExtResource("2_ccovl")
-text = "GO TO MAIN MENU"
+grow_vertical = 2
+vertical_scroll_mode = 3
 
-[node name="LinkButton" type="LinkButton" parent="." unique_id=531133980]
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -146.0
-offset_top = -40.0
-offset_right = 146.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_colors/font_color = Color(0.53333336, 0.53333336, 0.53333336, 1)
-theme_override_fonts/font = ExtResource("2_ccovl")
-theme_override_font_sizes/font_size = 11
-text = "Click here to access my other projects"
-underline = 2
-uri = "https://www.github.com/MrCoderMD"
+[node name="RichTextLabel" type="RichTextLabel" parent="ScrollContainer" unique_id=1156338156]
+custom_minimum_size = Vector2(0, 250)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 2
+theme = ExtResource("2_ccovl")
+theme_override_constants/line_separation = 8
+bbcode_enabled = true
+text = "
 
-[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+
+
+
+
+
+
+
+
+
+
+
+
+
+[left]CONGRATULATIONS!
+YOU DEFEATED THE VILE RED
+FALCON AND SAVED THE WORLD.
+CONSIDER YOURSELF AS A HERO.
+
+
+
+
+[center]C R E D I T S 
+
+
+
+PROGRAMMERS
+MOHD SAIF ALI (MR.MD)
+
+SPRITES
+THE SPRITERS RESOURCE
+
+SOUND
+THE SOUND RESOURCE
+
+ENGINE
+GODOT
+
+LANGUAGES
+GDSCRIPT
+GDSHADER
+
+SPRITE TOOL
+KRITA
+MSPAINT
+
+REFERENCES
+ORIGINAL CONTRA
+CONTRA SPEEDRUN WIKI
+YOUTUBE
+
+
+
+
+
+
+
+
+[url=https://www.github.com/MrCoderMD]CHECK OUT MY OTHER PROJECTS[/url]
+
+
+
+
+
+
+
+"
+fit_content = true
+scroll_active = false
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=622969592]
+stream = ExtResource("3_1bamb")
+autoplay = true
+
+[connection signal="meta_clicked" from="ScrollContainer/RichTextLabel" to="." method="_on_rich_text_label_meta_clicked"]

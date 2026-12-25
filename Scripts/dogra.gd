@@ -35,7 +35,7 @@ func _on_aim_interval_timeout() -> void:
 		gun.offset.y=offsety[index]
 		for i in 3:
 			await get_tree().create_timer(0.5).timeout
-			var bullet=level.bullet.instantiate()
+			var bullet=level.Bullet.instantiate()
 			bullet.global_position=$Marker2D.global_position
 			level.call_deferred("add_child",bullet)
 			bullet.dir=Vector2(cos(angle),-sin(angle))
@@ -68,11 +68,10 @@ func death():
 	$DmgSnd.play()
 	if tween:
 		tween.kill()
-	self.set_collision_layer_value(6,false)
 	for y in 2:
 		for x in 2:
 			var blast=level.blast.instantiate()
 			blast.position=Vector2(-24+x*48,-16+y*32)
-			self.add_child(blast)
+			level.add_child(blast)
 			await get_tree().create_timer(0.5).timeout
 	self.queue_free()

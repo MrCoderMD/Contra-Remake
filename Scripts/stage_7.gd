@@ -1,18 +1,15 @@
 extends HLevel
-@onready var boss: AreaEnemy = $FinalGate
+@onready var boss: AreaEnemy = $Enemies/FinalGate
 const abb:=preload("res://Scenes/acuba_big_bullet.tscn")
 const asb:=preload("res://Scenes/acuba_smol_bullet.tscn")
 
-const bullet=preload("res://Scenes/bullet_6.tscn")
+const Bullet=preload("res://Scenes/bullet_6.tscn")
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	super()
 	max_lvl_x=3680
-	bill.connect("timer_start",on_start_timer)
-	bill.connect("timer_stop",on_stop_timer)
-	boss.connect("stage_clear",finish_stage)
 
 @warning_ignore("unused_parameter")
 func _on_capsule_trigger_1_body_entered(body: Node2D) -> void:
@@ -107,9 +104,3 @@ func _on_claw_trigger_9_body_entered(body: Node2D) -> void:
 				var claw=$Claws/ClawSet9.get_child(2*i+j)
 				claw.activate()
 			await get_tree().create_timer(0.9).timeout
-
-func finish_stage():
-	bill.direction.x=1
-	$CameraFollower/BgMusic.stream=load("res://Sounds/area-clear.mp3")
-	$CameraFollower/BgMusic.play()
-	$StaticBody2D.queue_free()

@@ -4,15 +4,14 @@ extends AreaBoss
 @onready var marker: Marker2D = $Marker2D
 @onready var marker2: Marker2D = $Marker2D2
 
-signal stage_clear
-
 const UFO:=preload("res://Scenes/ufo.tscn")
 const bossbullet:=preload("res://Scenes/bullet_7.tscn")
 var mark:=false
 var base_hp:=32
 var points:=15000
-
 var bullets:=0
+
+signal open_door
 
 func activate():
 	await get_tree().create_timer(1.5).timeout
@@ -26,13 +25,14 @@ func activate():
 		lower.play("default"))
 	await upper.animation_finished
 	self.set_collision_layer_value(6,true)
-	$ShootTimer.start(0.5)
+	$ShootTimer.start(1.0)
 
 
 func _on_shoot_timer_timeout() -> void:
 	var bullet=bossbullet.instantiate()
 	bullet.dir=Vector2.DOWN
-	$UFOs.call_deferred("add_child",bullet)
+	get_parent().call_deferred("add_child",bullet)
+	bullet.global_position=self.global_position
 	bullets+=1
 	if bullets>=8:
 		bullets=0
@@ -44,7 +44,7 @@ func launch_ufos():
 		for i in 8:
 			if self.hp>0:
 				var ufo=UFO.instantiate()
-				ufo.position=self.to_local(markers[int(mark)])
+				ufo.global_position=markers[int(mark)]
 				ufo.direction=sign(markers[int(mark)].x-self.global_position.x)
 				level.get_node("Enemies").add_child(ufo)
 				mark=!mark
@@ -58,15 +58,14 @@ func launch_ufos():
 		if self.hp>0:
 			activate()
 	
-func death():
+func death_function():
 	$Body.process_mode=Node.PROCESS_MODE_DISABLED
 	$ShootTimer.stop()
+	await super()
 	for y in 2:
 		for x in 2:
 			var blast=level.blast.instantiate()
 			blast.position=Vector2(-13.25+x*40.25,-13.25+y*40.25)
 			self.add_child(blast)
-			await get_tree().create_timer(0.5).timeout
 	$Body.visible=false
-	await super()
-	stage_clear.emit()
+	open_door.emit()

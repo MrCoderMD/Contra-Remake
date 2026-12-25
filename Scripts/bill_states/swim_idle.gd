@@ -7,9 +7,10 @@ func enter():
 		parent.upper.play("dip")
 		await get_tree().create_timer(0.25).timeout
 	parent.upper.play("swim_idle")
-	parent.upper.offset.y=0
 	parent.timer_stop.emit()
 	parent.velocity.y=0
+	parent.collision.shape.size.y=12
+	parent.collision.position.y=-6
 	parent.state=self
 
 func process_physics(_delta:float):
@@ -25,3 +26,6 @@ func process_physics(_delta:float):
 		
 	if parent.direction.x!=0:
 		$"../SwimMove".enter()
+		
+	if parent.is_on_floor():
+		$"../Run".enter()

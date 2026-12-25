@@ -5,8 +5,6 @@ extends AreaBoss
 var base_hp:=1
 var points:=15000
 
-signal stage_clear
-
 func activate():
 	$"../Destroi1".shoot_timer.start(3.0)
 	$"../Destroi2".shoot_timer.start(5.0)
@@ -29,13 +27,9 @@ func _on_timer_timeout() -> void:
 	door.visible=false
 	timer.start(5.0)
 
-func death():
+func death_function():
 	$Timer.stop()
 	$Soldiers.queue_free()
-	for i in 2:
-		var destroi=level.get_node("Enemies").get_node("Destroi"+str(i+1))
-		if !destroi.get_collision_layer_value(6):
-			destroi.death()
 	$Door.play("dead")
 	$Door.visible=true
 	$Door.position=Vector2(-48,133)
@@ -43,4 +37,3 @@ func death():
 		var blast=level.blast.instantiate()
 		blast.position=Vector2(-48,117+i*32)
 		add_child(blast)
-	await super()

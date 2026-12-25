@@ -39,7 +39,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_7fo4t")
 }],
-"loop": false,
+"loop": 0,
 "name": &"blast",
 "speed": 6.0
 }, {
@@ -47,7 +47,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_3j6ly")
 }],
-"loop": false,
+"loop": 0,
 "name": &"default",
 "speed": 0.0
 }]
@@ -55,10 +55,10 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_b4pe4"]
 radius = 3.0
 
-[node name="WallBullet" type="RigidBody2D" unique_id=571347137]
-collision_mask = 17
-linear_velocity = Vector2(0, -32)
+[node name="WallBullet" type="Area2D" unique_id=594122402]
+collision_layer = 16
 script = ExtResource("1_c647q")
+metadata/_custom_type_script = "uid://dqwv8s6bbgn3j"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=725187494]
 sprite_frames = SubResource("SpriteFrames_4u1gy")
@@ -66,3 +66,5 @@ autoplay = "default"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=349259981]
 shape = SubResource("CircleShape2D_b4pe4")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -62,7 +62,7 @@ func handle_jump_state(delta):
 func enter_shoot_state():
 	anim.play("shoot")
 	var disk=Disk.instantiate()
-	get_parent().get_node("Enemies").add_child(disk)
+	get_parent().add_child(disk)
 	disk.global_position=marker.global_position
 	disk.linear_velocity.x=150 if anim.flip_h else -150
 	await get_tree().create_timer(0.75).timeout
@@ -85,17 +85,22 @@ func damage():
 func death():
 	set_collision_layer_value(5,false)
 	set_physics_process(false)
+	level.bill.has_control=false
+	level.bill.direction.x=0
 	anim.stop()
 	anim.visible=false
-	var blast=get_parent().blast.instantiate()
+	var blast=level.blast.instantiate()
 	blast.position=$CollisionShape2D.position
 	add_child(blast)
 	for i in range(-1,2,2):
 		for j in range(-1,2,2):
-			blast=get_parent().blast.instantiate()
+			blast=level.blast.instantiate()
 			blast.position=$CollisionShape2D.position+Vector2(i*32,j*32)
 			add_child(blast)
 	await super()
+	$DmgSnd.stream=load("res://Sounds/base-explosion.mp3")
+	$DmgSnd.play()
+	await $DmgSnd.finished
 	stage_clear.emit()
 	queue_free()
 			

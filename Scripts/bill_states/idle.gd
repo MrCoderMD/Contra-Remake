@@ -7,8 +7,9 @@ func enter() -> void:
 	else:
 		parent.upper.play("idle")
 		parent.lower.play("idle3d")
-	#if parent.player_type==1:
-		#parent.base_y
+	if parent.state==$"../SwimMove":
+		parent.collision.shape.size.y=30
+		parent.collision.position.y=0
 	parent.velocity.x=0
 	if parent.player_type==1:
 		parent.base_y=104
@@ -46,8 +47,7 @@ func process_physics(delta:float):
 				else:
 					$"../Shocked".enter()
 		else:
-			if !parent.shoot_anim:
-				if parent.player_type==parent.PlayerType.NORMAL:
-					parent.upper.play("shoot")
-				else:
-					parent.upper.play("idle")
+			if parent.player_type==parent.PlayerType.NORMAL:
+				parent.upper.play("shoot")
+			else:
+				parent.upper.play("idle")

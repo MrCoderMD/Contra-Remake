@@ -21,10 +21,10 @@
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_us22l"]
 texture = ExtResource("2_us22l")
 0:0/0 = 0
-0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -4, 8, -4, 8, 8, -8, 8)
 0:0/0/physics_layer_0/polygon_0/one_way = true
 1:0/0 = 0
-1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -4, 8, -4, 8, 8, -8, 8)
 1:0/0/physics_layer_0/polygon_0/one_way = true
 2:0/0 = 0
 3:0/0 = 0
@@ -103,9 +103,11 @@ texture = ExtResource("2_us22l")
 resource_name = "Inclined"
 texture = ExtResource("4_5w8o0")
 0:0/0 = 0
-0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 8, 8, -8, 8)
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, -4, 8, 8, -8, 8)
+0:0/0/physics_layer_0/polygon_0/one_way = true
 1:0/0 = 0
-1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, -8, 8, 8, 8)
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -4, 8, 8, 8, 8, -8, 8)
+1:0/0/physics_layer_0/polygon_0/one_way = true
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_o04gq"]
 texture = ExtResource("5_ejxu4")
@@ -493,7 +495,7 @@ collision_mask = 8
 shape = SubResource("SegmentShape2D_37gc6")
 
 [node name="CapsuleTrigger3" type="Area2D" parent="CapsuleTriggers" unique_id=2119144291]
-position = Vector2(2336, 0)
+position = Vector2(2592, 0)
 collision_layer = 0
 collision_mask = 8
 
@@ -584,6 +586,9 @@ position = Vector2(3248, 192)
 
 [node name="Sniper" parent="Enemies" unique_id=1026529840 instance=ExtResource("5_j221e")]
 position = Vector2(337, 189)
+
+[node name="Sniper4" parent="Enemies" unique_id=1623619760 instance=ExtResource("5_j221e")]
+position = Vector2(1267, 98)
 
 [node name="Sniper3" parent="Enemies" unique_id=1532172980 instance=ExtResource("5_j221e")]
 position = Vector2(661, 188)
@@ -735,7 +740,7 @@ collision_mask = 8
 shape = SubResource("SegmentShape2D_tkcff")
 
 [node name="Bill" parent="." unique_id=22432630 instance=ExtResource("3_us22l")]
-position = Vector2(90, 58)
+position = Vector2(110, 48)
 
 [node name="BackPackTimer" type="Timer" parent="." unique_id=1444916665]
 

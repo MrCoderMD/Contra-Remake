@@ -1,5 +1,5 @@
 extends SolidEnemy
-
+@onready var anim=$AnimatedSprite2D
 var base_hp:=1
 var speed:=100
 var points:=0	
