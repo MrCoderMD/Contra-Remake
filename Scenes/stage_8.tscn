@@ -549,7 +549,7 @@ shape = SubResource("SegmentShape2D_ujlcv")
 stream = ExtResource("9_qhw5u")
 
 [node name="Bill" parent="." unique_id=248395669 instance=ExtResource("6_qhw5u")]
-position = Vector2(62, 128)
+position = Vector2(58, 49)
 
 [connection signal="body_entered" from="CapsuleTrigger" to="." method="_on_capsule_trigger_body_entered"]
 [connection signal="body_entered" from="BossTrigger" to="." method="_on_boss_trigger_body_entered"]

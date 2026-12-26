@@ -4,7 +4,6 @@
 [ext_resource type="Texture2D" uid="uid://by6dtfwqmy86m" path="res://Images/title_screen.png" id="1_p3fck"]
 [ext_resource type="FontFile" uid="uid://dsbpnw1b1xb15" path="res://PressStart2P.ttf" id="2_p3fck"]
 [ext_resource type="AudioStream" uid="uid://bv0cc7vjciugc" path="res://Sounds/1 - Title Screen.mp3" id="4_twnyg"]
-[ext_resource type="Texture2D" uid="uid://nl3accjwgwql" path="res://Images/cursor.png" id="5_55kwv"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_twnyg"]
 font = ExtResource("2_p3fck")
@@ -86,7 +85,7 @@ theme_override_styles/pressed = SubResource("StyleBoxEmpty_55kwv")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_8rlcf")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_ekwfx")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_4vmgb")
-text = "PLAY DEMO"
+text = "PLAY"
 
 [node name="Settings" type="Button" parent="Control/VBoxContainer" unique_id=257975249]
 layout_mode = 2
@@ -112,11 +111,6 @@ text = "QUIT"
 
 [node name="BgMusic" type="AudioStreamPlayer2D" parent="." unique_id=437535446]
 stream = ExtResource("4_twnyg")
-
-[node name="Cursor" type="Sprite2D" parent="." unique_id=1123800528]
-visible = false
-position = Vector2(100, 153)
-texture = ExtResource("5_55kwv")
 
 [connection signal="pressed" from="Control/VBoxContainer/Play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="Control/VBoxContainer/Settings" to="." method="_on_settings_pressed"]

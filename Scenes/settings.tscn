@@ -16,15 +16,6 @@ grow_vertical = 2
 theme = ExtResource("1_6kysc")
 script = ExtResource("1_aaqfp")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1268583474]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 1)
-
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=294237206]
 layout_mode = 1
 anchors_preset = 15
@@ -133,25 +124,46 @@ scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Sensi" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1574429615]
+[node name="GameplayOptions" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1220994082]
 layout_mode = 2
-size_flags_vertical = 6
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/Sensi" unique_id=1606773791]
+[node name="Sensi" type="HBoxContainer" parent="MarginContainer/VBoxContainer/GameplayOptions" unique_id=1574429615]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/GameplayOptions/Sensi" unique_id=1606773791]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "SENSITIVITY"
 
-[node name="Slider" type="HSlider" parent="MarginContainer/VBoxContainer/Sensi" unique_id=1369361812]
+[node name="Slider" type="HSlider" parent="MarginContainer/VBoxContainer/GameplayOptions/Sensi" unique_id=1369361812]
 layout_mode = 2
 size_flags_horizontal = 3
 value = 100.0
 script = ExtResource("4_j2dne")
 
-[node name="Value" type="Label" parent="MarginContainer/VBoxContainer/Sensi" unique_id=1318545333]
+[node name="Value" type="Label" parent="MarginContainer/VBoxContainer/GameplayOptions/Sensi" unique_id=1318545333]
 custom_minimum_size = Vector2(44, 11)
 layout_mode = 2
 text = "50%"
+horizontal_alignment = 2
+
+[node name="FPS" type="HBoxContainer" parent="MarginContainer/VBoxContainer/GameplayOptions" unique_id=1352392336]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/GameplayOptions/FPS" unique_id=774190376]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "SHOW FPS"
+
+[node name="CheckButton" type="CheckButton" parent="MarginContainer/VBoxContainer/GameplayOptions/FPS" unique_id=1103050190]
+layout_mode = 2
+size_flags_vertical = 4
+button_pressed = true
+
+[node name="Value" type="Label" parent="MarginContainer/VBoxContainer/GameplayOptions/FPS" unique_id=1770922759]
+custom_minimum_size = Vector2(44, 11)
+layout_mode = 2
+text = "ON"
 horizontal_alignment = 2
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/Save" to="." method="_on_save_pressed"]
@@ -160,4 +172,5 @@ horizontal_alignment = 2
 [connection signal="pressed" from="MarginContainer/VBoxContainer/Customize" to="." method="_on_customize_pressed"]
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/SoundOptions/Music/Slider" to="MarginContainer/VBoxContainer/SoundOptions/Music/Slider" method="_on_value_changed"]
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/SoundOptions/Sfx/Slider" to="MarginContainer/VBoxContainer/SoundOptions/Sfx/Slider" method="_on_value_changed"]
-[connection signal="value_changed" from="MarginContainer/VBoxContainer/Sensi/Slider" to="MarginContainer/VBoxContainer/Sensi/Slider" method="_on_value_changed"]
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/GameplayOptions/Sensi/Slider" to="MarginContainer/VBoxContainer/GameplayOptions/Sensi/Slider" method="_on_value_changed"]
+[connection signal="toggled" from="MarginContainer/VBoxContainer/GameplayOptions/FPS/CheckButton" to="." method="_on_check_button_toggled"]

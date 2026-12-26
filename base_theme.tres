@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bm5rr25w0se66" path="res://Images/bullet_laser.png" id="1_6qegq"]
 [ext_resource type="Texture2D" uid="uid://b437ed6alqgsq" path="res://Images/slider_icon.png" id="1_ju8y4"]
+[ext_resource type="Texture2D" uid="uid://nl3accjwgwql" path="res://Images/cursor.png" id="3_4luo7"]
 [ext_resource type="FontFile" uid="uid://dsbpnw1b1xb15" path="res://PressStart2P.ttf" id="3_11awm"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ju8y4"]
@@ -31,6 +32,38 @@ border_width_right = 3
 border_width_bottom = 3
 border_color = Color(0.972549, 0.72156864, 0, 1)
 border_blend = true
+
+[sub_resource type="DPITexture" id="DPITexture_11awm"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"32\" height=\"16\"><rect width=\"30\" height=\"14\" x=\"1\" y=\"1\" fill=\"#fff\" fill-opacity=\".37\" rx=\"7\"/><circle cx=\"24\" cy=\"8\" r=\"5\" fill=\"#1a1a1a\" fill-opacity=\".5\"/></svg>
+"
+
+[sub_resource type="DPITexture" id="DPITexture_4luo7"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"32\" height=\"16\"><rect width=\"30\" height=\"14\" x=\"1\" y=\"1\" fill=\"#fff\" fill-opacity=\".37\" rx=\"7\"/><circle cx=\"8\" cy=\"8\" r=\"5\" fill=\"#1a1a1a\" fill-opacity=\".5\"/></svg>
+"
+
+[sub_resource type="DPITexture" id="DPITexture_ugfru"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"32\" height=\"16\"><rect width=\"30\" height=\"14\" x=\"1\" y=\"1\" fill=\"#fff\" fill-opacity=\".75\" rx=\"7\"/><circle cx=\"8\" cy=\"8\" r=\"5\" fill=\"#1a1a1a\"/></svg>
+"
+
+[sub_resource type="DPITexture" id="DPITexture_qe7yt"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"32\" height=\"16\"><g fill-opacity=\".25\"><rect width=\"30\" height=\"14\" x=\"1\" y=\"1\" fill=\"#1a1a1a\" rx=\"7\"/><circle cx=\"8\" cy=\"8\" r=\"5\" fill=\"#fff\"/></g></svg>
+"
+
+[sub_resource type="DPITexture" id="DPITexture_1bwxx"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"32\" height=\"16\"><g fill-opacity=\".25\"><rect width=\"30\" height=\"14\" x=\"1\" y=\"1\" fill=\"#1a1a1a\" rx=\"7\"/><circle cx=\"24\" cy=\"8\" r=\"5\" fill=\"#fff\"/></g></svg>
+"
+
+[sub_resource type="DPITexture" id="DPITexture_rohj4"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"32\" height=\"16\"><g fill-opacity=\".5\"><rect width=\"30\" height=\"14\" x=\"1\" y=\"1\" fill=\"#1a1a1a\" rx=\"7\"/><circle cx=\"24\" cy=\"8\" r=\"5\" fill=\"#fff\"/></g></svg>
+"
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bynpe"]
+content_margin_left = 6.0
+content_margin_top = 4.0
+content_margin_right = 6.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ugfru"]
 
 [sub_resource type="DPITexture" id="DPITexture_mqrkw"]
 _source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"4\" height=\"8\"><path fill=\"#fff\" fill-opacity=\".25\" d=\"M1 0h2v16H1z\"/></svg>
@@ -943,6 +976,32 @@ Button/fonts/font = ExtResource("3_11awm")
 Button/styles/hover = SubResource("StyleBoxFlat_ju8y4")
 Button/styles/normal = SubResource("StyleBoxFlat_0061g")
 Button/styles/pressed = SubResource("StyleBoxFlat_11awm")
+CheckButton/colors/button_checked_color = Color(1, 1, 1, 1)
+CheckButton/colors/button_unchecked_color = Color(1, 1, 1, 1)
+CheckButton/colors/font_color = Color(0.875, 0.875, 0.875, 1)
+CheckButton/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
+CheckButton/colors/font_focus_color = Color(0.95, 0.95, 0.95, 1)
+CheckButton/colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
+CheckButton/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+CheckButton/colors/font_outline_color = Color(0, 0, 0, 1)
+CheckButton/colors/font_pressed_color = Color(1, 1, 1, 1)
+CheckButton/constants/check_v_offset = 0
+CheckButton/constants/h_separation = 4
+CheckButton/constants/outline_size = 0
+CheckButton/icons/checked = ExtResource("1_ju8y4")
+CheckButton/icons/checked_disabled = SubResource("DPITexture_11awm")
+CheckButton/icons/checked_disabled_mirrored = SubResource("DPITexture_4luo7")
+CheckButton/icons/checked_mirrored = SubResource("DPITexture_ugfru")
+CheckButton/icons/unchecked = ExtResource("3_4luo7")
+CheckButton/icons/unchecked_disabled = SubResource("DPITexture_qe7yt")
+CheckButton/icons/unchecked_disabled_mirrored = SubResource("DPITexture_1bwxx")
+CheckButton/icons/unchecked_mirrored = SubResource("DPITexture_rohj4")
+CheckButton/styles/disabled = SubResource("StyleBoxEmpty_bynpe")
+CheckButton/styles/focus = SubResource("StyleBoxEmpty_ugfru")
+CheckButton/styles/hover = SubResource("StyleBoxEmpty_bynpe")
+CheckButton/styles/hover_pressed = SubResource("StyleBoxEmpty_bynpe")
+CheckButton/styles/normal = SubResource("StyleBoxEmpty_bynpe")
+CheckButton/styles/pressed = SubResource("StyleBoxEmpty_bynpe")
 HSlider/constants/center_grabber = 0
 HSlider/constants/grabber_offset = 0
 HSlider/constants/tick_offset = 0

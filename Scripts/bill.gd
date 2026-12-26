@@ -203,10 +203,12 @@ func death():
 
 func invincibility():
 	$HurtBox.set_collision_mask_value(5,false)
-	for i in 40:
-		self.visible=!self.visible
-		await get_tree().create_timer(0.125).timeout
-	self.visible=true
+	var shader = load("res://Scripts/bill.gdshader")
+	var shader_mat = ShaderMaterial.new()
+	shader_mat.shader = shader
+	material = shader_mat
+	await get_tree().create_timer(10.0).timeout
+	material=null
 	$HurtBox.set_collision_mask_value(5,true)
 
 func set_sfx():

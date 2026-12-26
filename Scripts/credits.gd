@@ -9,4 +9,7 @@ func _ready() -> void:
 
 
 func _on_rich_text_label_meta_clicked(meta: Variant) -> void:
-	OS.shell_open(str(meta))
+	if meta=="main_menu":
+		get_tree().change_scene_to_file("res://Scenes/title_screen.tscn")
+	else:
+		OS.shell_open(str(meta))

@@ -8,6 +8,7 @@ func _ready() -> void:
 		config.set_value("game","music_volume",100)
 		config.set_value("game","sfx_volume",100)
 		config.set_value("game","sensi",50)
+		config.set_value("game","fps",true)
 		
 		config.set_value("controls","jump",[Vector2(393,133),1.0,1.0])
 		config.set_value("controls","shoot",[Vector2(375,196),1.0,1.0])
