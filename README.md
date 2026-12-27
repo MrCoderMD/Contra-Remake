@@ -1,4 +1,10 @@
-# Contra Remake
+# Contra Remake (Unofficial fan recreation)
+
+This is an unofficial, non-commercial fan project. It is not affiliated with, endorsed by, sponsored by, or associated with KONAMI or any of its subsidiaries.
+Contra, its characters, names, trademarks, and associated intellectual property belong to their respective owners.
+Any third-party copyrighted materials included in this project remain the property of their respective copyright holders. No ownership of such materials is claimed.
+The original game and its intellectual property are not owned by the developer of this project.
+This project is provided for personal, non-commercial purposes. No official association or authorization is implied.
 
 ## 🎮 Features
 1. Classic run-and-gun gameplay
@@ -9,8 +15,8 @@
 6. Customizable controls
 
 ## 🛠️ Built With
-+ Engine: Godot
-+ Language: GDScript
++ Engine: Godot 4.x
++ Language: GDScript,GDShader
   
 ## 🚀 Getting Started
 ### Prerequisites:
@@ -31,7 +37,7 @@
 
 ## 📌 Current Status
 
-This project is actively in development. Features and systems are being added and refined continuously.
+The project is currently completed. This project is only for learning.
 
 ## 🛣️ Future Plans
 + Creating a WiFi CO-OP system
@@ -47,7 +53,9 @@ Contributions are welcome. If you want to improve the project:
 4. Submit a pull request
 
 ## 📜 License
-This project is for educational purposes. Assets and references belong to their respective owners.
+The source code and original contributions created specifically for this project should not be interpreted as granting permission to use, reproduce, or redistribute third-party copyrighted materials included in the project.
+
+Third-party materials remain subject to their respective licenses and copyright restrictions.
 
 ## 🙌 Acknowledgements
 Inspired by the original Contra game
