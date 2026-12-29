@@ -1,19 +1,17 @@
 [gd_scene format=3 uid="uid://br3phfqig6hsh"]
 
 [ext_resource type="Script" uid="uid://b5cgn3sgdd67h" path="res://Scripts/wall_canon.gd" id="1_01sua"]
-[ext_resource type="Shader" uid="uid://bxl8ec1yqbiy0" path="res://wall_core_shader.gdshader" id="2_alqwn"]
+[ext_resource type="Shader" uid="uid://dy688qlvylwiw" path="res://Scripts/shine_palette.gdshader" id="2_01sua"]
 [ext_resource type="Texture2D" uid="uid://3cjsoi05tes7" path="res://Images/wall_core_color_pallete.png" id="3_p6xnk"]
 [ext_resource type="Texture2D" uid="uid://dhmb5u53mwmc4" path="res://Images/base_core_turrets.png" id="4_qyj00"]
 [ext_resource type="AudioStream" uid="uid://dtpk38ehjkogl" path="res://Sounds/enemy-hit.mp3" id="5_xs4v8"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_0mt65"]
-shader = ExtResource("2_alqwn")
-shader_parameter/pallete = ExtResource("3_p6xnk")
+shader = ExtResource("2_01sua")
+shader_parameter/palette = ExtResource("3_p6xnk")
 shader_parameter/target_color = Color(0, 0, 0.65882355, 1)
-shader_parameter/cover_color = Color(0.627451, 0.1882353, 0, 1)
 shader_parameter/swap_speed = 6.0
 shader_parameter/palette_size = 4.0
-shader_parameter/isbase2 = false
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5d6fb"]
 atlas = ExtResource("4_qyj00")
@@ -67,13 +65,6 @@ animations = [{
 radius = 4.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_01sua"]
-shader = ExtResource("2_alqwn")
-shader_parameter/pallete = ExtResource("3_p6xnk")
-shader_parameter/target_color = Color(0, 0, 0, 1)
-shader_parameter/cover_color = Color(0, 0, 0, 1)
-shader_parameter/swap_speed = 0.0
-shader_parameter/palette_size = 0.0
-shader_parameter/isbase2 = false
 
 [node name="WallCanon" type="Area2D" unique_id=352628605]
 collision_layer = 0
@@ -84,6 +75,8 @@ metadata/_custom_type_script = "uid://diaana2gkiavb"
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=323879716]
 material = SubResource("ShaderMaterial_0mt65")
 sprite_frames = SubResource("SpriteFrames_6no7x")
+frame = 3
+frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1544452166]
 shape = SubResource("CircleShape2D_8q8c7")
