@@ -162,6 +162,12 @@ shape = SubResource("SegmentShape2D_m6j64")
 [node name="Blast" type="AudioStreamPlayer2D" parent="CameraFollower" unique_id=2079392602]
 stream = ExtResource("5_i2od2")
 
+[node name="LifeBar" type="HBoxContainer" parent="CameraFollower" unique_id=1584740880]
+offset_left = -213.0
+offset_top = -120.0
+offset_right = -169.0
+offset_bottom = -104.0
+
 [node name="Enemies" type="Node2D" parent="." unique_id=622925449]
 
 [node name="BaseSpace" type="Sprite2D" parent="." unique_id=512941209]

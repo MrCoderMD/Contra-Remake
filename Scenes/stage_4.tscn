@@ -12,8 +12,6 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1s06m"]
 shader = ExtResource("2_tthb6")
-shader_parameter/target_color = Color(0.6431373, 0, 0, 1)
-shader_parameter/replace_color = Color(0, 0.26666668, 0, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5mmix"]
 size = Vector2(128, 3)
@@ -169,6 +167,12 @@ shape = SubResource("SegmentShape2D_2lenn")
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="CameraFollower/SoldierFloor/KillZone" unique_id=1213291811]
 position = Vector2(48, 0)
 shape = SubResource("SegmentShape2D_s6b3l")
+
+[node name="LifeBar" type="HBoxContainer" parent="CameraFollower" unique_id=246590288]
+offset_left = -213.0
+offset_top = -120.0
+offset_right = -169.0
+offset_bottom = -104.0
 
 [node name="Enemies" type="Node2D" parent="." unique_id=1684864670]
 

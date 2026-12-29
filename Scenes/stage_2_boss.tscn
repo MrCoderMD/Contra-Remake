@@ -2,9 +2,7 @@
 
 [ext_resource type="Script" uid="uid://jcqym4wtynu6" path="res://Scripts/stage_2_boss.gd" id="1_wl0ol"]
 [ext_resource type="Texture2D" uid="uid://ddwmsl6n2koqn" path="res://Images/NES - Contra - Stages - Stage 2 & 4.png" id="2_kp31u"]
-[ext_resource type="Shader" uid="uid://bxl8ec1yqbiy0" path="res://wall_core_shader.gdshader" id="2_wl0ol"]
 [ext_resource type="PackedScene" uid="uid://dugf1p6b38e1t" path="res://Scenes/boss_core.tscn" id="3_danav"]
-[ext_resource type="Texture2D" uid="uid://dbl42xhsjoayn" path="res://Images/boss_flashing_palette.png" id="3_ksn2j"]
 [ext_resource type="PackedScene" uid="uid://c3je3xxocjq3p" path="res://Scenes/boss_turret.tscn" id="4_ad5la"]
 [ext_resource type="AudioStream" uid="uid://dq0sjij7genns" path="res://Sounds/4 - Base Boss.mp3" id="5_1mow8"]
 [ext_resource type="Texture2D" uid="uid://dgv7lwm2qijvs" path="res://Images/192883.png" id="6_wqx16"]
@@ -14,11 +12,6 @@
 [ext_resource type="PackedScene" uid="uid://cxpyehovc1wl4" path="res://Scenes/bill.tscn" id="12_s6c45"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_e2aqw"]
-shader = ExtResource("2_wl0ol")
-shader_parameter/pallete = ExtResource("3_ksn2j")
-shader_parameter/target_color = Color(0.6431373, 0, 0, 1)
-shader_parameter/swap_speed = 5.0
-shader_parameter/palette_size = 3.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ksn2j"]
 size = Vector2(320, 4)
@@ -148,6 +141,12 @@ shape = SubResource("SegmentShape2D_wq0kw")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="CameraFollower/StaticBody2D" unique_id=27543452]
 shape = SubResource("SegmentShape2D_ksn2j")
+
+[node name="LifeBar" type="HBoxContainer" parent="CameraFollower" unique_id=137233255]
+offset_left = -213.0
+offset_top = -120.0
+offset_right = -169.0
+offset_bottom = -104.0
 
 [node name="Enemies" type="Node2D" parent="." unique_id=2024463700]
 

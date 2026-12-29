@@ -1,6 +1,8 @@
+HBoxContainer
+TextureRect
+Control
 VBoxContainer
 CheckButton
-HBoxContainer
 Button
 Timer
 Node2D
@@ -10,6 +12,3 @@ Area2D
 AreaBoss
 EnemyBullet
 RichTextLabel
-AudioStreamPlayer2D
-ScrollContainer
-AnimationPlayer

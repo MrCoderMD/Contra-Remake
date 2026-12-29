@@ -555,6 +555,12 @@ autoplay = true
 offset = Vector2(-53, 0)
 position_smoothing_speed = 2.5
 
+[node name="LifeBar" type="HBoxContainer" parent="CameraFollower" unique_id=1483518893]
+offset_left = -213.0
+offset_top = -120.0
+offset_right = -169.0
+offset_bottom = -104.0
+
 [node name="CapsuleTriggers" type="Node2D" parent="." unique_id=1401434977]
 
 [node name="CapsuleTrigger1" type="Area2D" parent="CapsuleTriggers" unique_id=678226746]

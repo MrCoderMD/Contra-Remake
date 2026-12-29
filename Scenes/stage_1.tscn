@@ -551,6 +551,12 @@ autoplay = true
 [node name="Camera2D" type="Camera2D" parent="CameraFollower" unique_id=1352789572]
 offset = Vector2(-53.333, 0)
 
+[node name="LifeBar" type="HBoxContainer" parent="CameraFollower" unique_id=407390337]
+offset_left = -213.0
+offset_top = -120.0
+offset_right = -169.0
+offset_bottom = -104.0
+
 [node name="WallCapsule" parent="." unique_id=1559421857 instance=ExtResource("6_sfwwm")]
 position = Vector2(335, 159)
 weapon = 2

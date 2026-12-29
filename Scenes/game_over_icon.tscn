@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://blt1xw7vs68xf"]
+
+[ext_resource type="Texture2D" uid="uid://xaqucb64j2vd" path="res://Images/game_over.png" id="1_nu0y8"]
+
+[node name="GameOverIcon" type="TextureRect" unique_id=560740166]
+offset_right = 44.0
+offset_bottom = 16.0
+texture = ExtResource("1_nu0y8")

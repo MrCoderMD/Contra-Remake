@@ -363,6 +363,12 @@ autoplay = true
 offset = Vector2(-53, 0)
 position_smoothing_speed = 2.5
 
+[node name="LifeBar" type="HBoxContainer" parent="CameraFollower" unique_id=28531724]
+offset_left = -213.0
+offset_top = -120.0
+offset_right = -169.0
+offset_bottom = -104.0
+
 [node name="Capsules" type="Node2D" parent="." unique_id=117183916]
 
 [node name="WallCapsule" parent="Capsules" unique_id=1305337911 instance=ExtResource("4_v0aqd")]

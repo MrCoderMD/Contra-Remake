@@ -12,9 +12,9 @@
 [ext_resource type="Script" uid="uid://clx1xdw0xvnc1" path="res://Scripts/bill_states/swim_move.gd" id="10_yt3bv"]
 [ext_resource type="Script" uid="uid://fx70ugfm3no5" path="res://Scripts/bill_states/drowned.gd" id="11_34ugo"]
 [ext_resource type="Script" uid="uid://lgx61atnk8es" path="res://Scripts/bill_states/death.gd" id="12_eq724"]
-[ext_resource type="Script" uid="uid://debfs8ob38srd" path="res://Scripts/pc_controls.gd" id="13_eq724"]
 [ext_resource type="Script" uid="uid://boj5r1cj6ijl1" path="res://Scripts/bill_states/shocked.gd" id="13_v5ma1"]
 [ext_resource type="Script" uid="uid://l41gpi7gvkq0" path="res://Scripts/bill_states/run_3d.gd" id="14_5yroq"]
+[ext_resource type="Script" uid="uid://cjlhlx8vqykqg" path="res://Scripts/touch_controls.gd" id="15_5yroq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ipbxj"]
 atlas = ExtResource("1_338ui")
@@ -556,7 +556,7 @@ script = ExtResource("14_5yroq")
 metadata/_custom_type_script = "uid://bls2tscpjgl6k"
 
 [node name="Controls" type="Node2D" parent="." unique_id=634117876]
-script = ExtResource("13_eq724")
+script = ExtResource("15_5yroq")
 
 [node name="HurtBox" type="Area2D" parent="." unique_id=1144244224]
 visible = false

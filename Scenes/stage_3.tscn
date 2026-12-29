@@ -587,6 +587,12 @@ offset_right = 160.0
 offset_bottom = 120.0
 color = Color(0, 0, 0, 1)
 
+[node name="LifeBar" type="HBoxContainer" parent="CameraFollower" unique_id=348558979]
+offset_left = -213.0
+offset_top = -120.0
+offset_right = -169.0
+offset_bottom = -104.0
+
 [node name="Capsules" type="Node2D" parent="." unique_id=655698928]
 
 [node name="WallCapsule" parent="Capsules" unique_id=1305981124 instance=ExtResource("4_ohfg2")]
