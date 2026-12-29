@@ -1,19 +1,17 @@
 [gd_scene format=3 uid="uid://bmfnd1ipfjbhk"]
 
 [ext_resource type="Script" uid="uid://diaana2gkiavb" path="res://Scripts/wall_core.gd" id="1_yjly5"]
-[ext_resource type="Shader" uid="uid://bxl8ec1yqbiy0" path="res://wall_core_shader.gdshader" id="2_5d6fb"]
+[ext_resource type="Shader" uid="uid://dy688qlvylwiw" path="res://Scripts/shine_palette.gdshader" id="2_yjly5"]
 [ext_resource type="Texture2D" uid="uid://3cjsoi05tes7" path="res://Images/wall_core_color_pallete.png" id="3_qdrau"]
 [ext_resource type="Texture2D" uid="uid://dhmb5u53mwmc4" path="res://Images/base_core_turrets.png" id="4_1wkwf"]
 [ext_resource type="AudioStream" uid="uid://dtpk38ehjkogl" path="res://Sounds/enemy-hit.mp3" id="5_uix6i"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_yjly5"]
-shader = ExtResource("2_5d6fb")
-shader_parameter/pallete = ExtResource("3_qdrau")
+shader = ExtResource("2_yjly5")
+shader_parameter/palette = ExtResource("3_qdrau")
 shader_parameter/target_color = Color(0, 0, 0.65882355, 1)
-shader_parameter/cover_color = Color(0.627451, 0.1882353, 0, 1)
 shader_parameter/swap_speed = 6.0
 shader_parameter/palette_size = 4.0
-shader_parameter/isbase2 = false
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5d6fb"]
 atlas = ExtResource("4_1wkwf")
@@ -75,6 +73,8 @@ metadata/_custom_type_script = "uid://cqcxf6hn1aq66"
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=414687532]
 material = SubResource("ShaderMaterial_yjly5")
 sprite_frames = SubResource("SpriteFrames_wq0kw")
+frame = 3
+frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1337667191]
 shape = SubResource("CircleShape2D_wq0kw")
