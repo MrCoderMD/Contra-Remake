@@ -11,13 +11,14 @@ func enter():
 	await parent.upper.animation_finished
 	Global.weapon=Global.Weapons.D
 	parent.fire_interval=Global.FireInterval[Global.weapon]
+	Global.lives-=1
+	parent.life_count_update.emit()
 	await get_tree().create_timer(2.0).timeout
 	parent.set_physics_process(true)
-	Global.lives-=1
-	if Global.lives<0:
+	if Global.lives==0:
 		get_tree().change_scene_to_file("res://Scenes/game_over.tscn")
 	else:
-		parent.invincibility()
+		parent.respawn()
 		if parent.fell:
 			parent.global_position=parent.jump-Vector2(0,48)
 			parent.fell=false

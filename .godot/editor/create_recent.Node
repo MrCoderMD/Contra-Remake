@@ -1,9 +1,9 @@
+Button
 HBoxContainer
 TextureRect
 Control
 VBoxContainer
 CheckButton
-Button
 Timer
 Node2D
 CollisionShape2D

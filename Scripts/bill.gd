@@ -171,8 +171,10 @@ func _physics_process(delta: float) -> void:
 				if Global.weapon in [Global.Weapons.M,Global.Weapons.L]:
 					_on_anim_timer_timeout()
 	#Checking direction to move except PRONE state as there will be no movement in PRONE state
-	if direction and state not in [$StateMachine/Prone,$StateMachine/Death,$StateMachine/Shocked,$StateMachine/Run3D,$StateMachine/Drowned]:
-		velocity.x = sign(direction.x) * SPEED
+	if direction and state not in [$StateMachine/Prone,$StateMachine/Death,$StateMachine/Shocked,$StateMachine/Run3D,$StateMachine/Drowned,$StateMachine/Jump]:
+		velocity.x = direction.x * SPEED
+	elif state==$StateMachine/Jump:
+		velocity.x = $Controls.old_dir * SPEED
 	else: #To stop movement
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 	if direction.x!=0:
@@ -202,6 +204,13 @@ func _on_anim_timer_timeout() -> void:
 func death():
 	$HurtBox.set_collision_mask_value(5,false)
 	$StateMachine/Death.enter()
+	
+func respawn():
+	$HurtBox.set_collision_mask_value(5,false)
+	for i in 40:
+		self.visible=!self.visible
+		await get_tree().create_timer(0.25).timeout
+	$HurtBox.set_collision_mask_value(5,true)
 
 func invincibility():
 	$HurtBox.set_collision_mask_value(5,false)

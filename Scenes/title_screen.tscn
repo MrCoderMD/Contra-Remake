@@ -9,6 +9,16 @@
 font = ExtResource("2_p3fck")
 font_size = 8
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_twnyg"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_12m1t"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6vd4x"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_n82rj"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0061g"]
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_68vmj"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_55kwv"]
@@ -58,6 +68,18 @@ grow_vertical = 0
 text = "A REMAKE PROJECT BY MR.MD"
 label_settings = SubResource("LabelSettings_twnyg")
 horizontal_alignment = 1
+
+[node name="CheatButton" type="Button" parent="Title" unique_id=1954358317]
+offset_left = -96.0
+offset_top = -62.0
+offset_right = -18.0
+offset_bottom = 17.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_twnyg")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_12m1t")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_6vd4x")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_n82rj")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_0061g")
+disabled = true
 
 [node name="Control" type="Control" parent="." unique_id=1787036814]
 visible = false
@@ -112,6 +134,7 @@ text = "QUIT"
 [node name="BgMusic" type="AudioStreamPlayer2D" parent="." unique_id=437535446]
 stream = ExtResource("4_twnyg")
 
+[connection signal="pressed" from="Title/CheatButton" to="." method="_on_cheat_button_pressed"]
 [connection signal="pressed" from="Control/VBoxContainer/Play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="Control/VBoxContainer/Settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="Control/VBoxContainer/Quit" to="." method="_on_quit_pressed"]

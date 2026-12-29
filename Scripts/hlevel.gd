@@ -6,6 +6,7 @@ var max_lvl_x:int
 var time:=5.0
 
 func _ready() -> void:
+	super()
 	if self.has_node("BackPackTimer"):
 		self.get_node("BackPackTimer").start(time)
 	resume_music()

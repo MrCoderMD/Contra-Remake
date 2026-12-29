@@ -2,12 +2,13 @@ extends Node2D
 
 var direction:Vector2
 var bull_vel:Vector2
+var old_dir:int
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	get_tree().current_scene.get_node("UI/joystick").connect("joystickpressed",on_joystick_pressed)
 
 func on_joystick_pressed(dir):
-	#print(dir)
 	if dir==Vector2.ZERO:
 		direction=dir
 		bull_vel=(-1 if get_parent().upper.flip_h else 1)*Vector2.RIGHT
@@ -23,3 +24,6 @@ func on_joystick_pressed(dir):
 		angle=int(4*angle/PI)*PI/4
 		direction=Vector2(Vector2i(Vector2(cos(angle),-sin(angle))*1000)/1000.0)
 		bull_vel=Vector2(Vector2i(Vector2(cos(angle),-sin(angle))*1000)/1000.0)
+		if direction.x==0:
+			if get_parent().state==$"../StateMachine/Jump":
+				direction.x=old_dir

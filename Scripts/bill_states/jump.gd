@@ -11,6 +11,7 @@ func enter():
 		parent.get_node("ReCollide").start(0.25)
 		parent.timer_start.emit()
 	parent.collisionJump.disabled=false
+	$"../../Controls".old_dir=parent.direction.x
 	if parent.player_type==1:
 		parent.base_y=88
 	for i in 2:

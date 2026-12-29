@@ -13,7 +13,7 @@ var level_name=["JUNGLE","BASE 1","WATERFALL","BASE 2","SNOW FIELD","ENERGY ZONE
 
 var score:=0
 var lives:=3
-var weapon:=Weapons.S #Decides current weopon
+var weapon:=Weapons.D #Decides current weopon
 var difficulty:=1.0
 var FireInterval=[0.2,0.2,0.15,0.5,0.2]
 var level:int

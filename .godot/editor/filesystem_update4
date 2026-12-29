@@ -19,3 +19,12 @@ res://Scenes/stage_4_boss.tscn
 res://Scenes/stage_6.tscn
 res://Scenes/bill.tscn
 res://Scripts/bill.gd
+res://Scripts/bill_states/death.gd
+res://Scripts/level.gd
+res://Scripts/touch_controls.gd
+res://Scripts/bill_states/jump.gd
+res://Scripts/hlevel.gd
+res://Scripts/global.gd
+res://Scenes/game_over_icon.tscn
+res://Scripts/title_screen.gd
+res://Scenes/title_screen.tscn
