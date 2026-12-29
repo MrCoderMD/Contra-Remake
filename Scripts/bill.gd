@@ -18,6 +18,8 @@ enum PlayerType{NORMAL,PSEUDO3D,BOSS3D}
 signal timer_start
 @warning_ignore("unused_signal")
 signal timer_stop
+@warning_ignore("unused_signal")
+signal life_count_update
 
 const SPEED = 75.0
 const JUMP_VELOCITY = -192
