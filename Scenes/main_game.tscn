@@ -20,8 +20,6 @@ offset_bottom = 23.0
 scale = Vector2(0.75, 0.75)
 label_settings = ExtResource("2_0e3vx")
 
-[node name="UI" parent="." unique_id=1787892788 instance=ExtResource("1_l756w")]
-
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1610014210]
 layout_mode = 1
 anchors_preset = 8
@@ -42,3 +40,6 @@ canvas_item_default_texture_filter = 0
 audio_listener_enable_2d = true
 size = Vector2i(320, 240)
 render_target_update_mode = 4
+
+[node name="UI" parent="." unique_id=1787892788 instance=ExtResource("1_l756w")]
+layer = 0

@@ -1,8 +1,8 @@
-extends Control
+extends CanvasLayer
 
 @onready var mslider=$MarginContainer/VBoxContainer/SoundOptions/Music/Slider
 @onready var sslider=$MarginContainer/VBoxContainer/SoundOptions/Sfx/Slider
-@onready var seslider=$MarginContainer/VBoxContainer/SoundOptions/Music/Slider
+@onready var seslider=$MarginContainer/VBoxContainer/GameplayOptions/Sensi/Slider
 @onready var fps_toggle = $MarginContainer/VBoxContainer/GameplayOptions/FPS/CheckButton
 
 

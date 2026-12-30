@@ -172,9 +172,9 @@ func _physics_process(delta: float) -> void:
 					_on_anim_timer_timeout()
 	#Checking direction to move except PRONE state as there will be no movement in PRONE state
 	if direction and state not in [$StateMachine/Prone,$StateMachine/Death,$StateMachine/Shocked,$StateMachine/Run3D,$StateMachine/Drowned,$StateMachine/Jump]:
-		velocity.x = direction.x * SPEED
+		velocity.x = sign(direction.x) * SPEED
 	elif state==$StateMachine/Jump:
-		velocity.x = $Controls.old_dir * SPEED
+		velocity.x = sign($Controls.old_dir) * SPEED
 	else: #To stop movement
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 	if direction.x!=0:

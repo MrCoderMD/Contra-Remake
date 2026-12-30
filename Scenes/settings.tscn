@@ -5,24 +5,26 @@
 [ext_resource type="FontFile" uid="uid://dsbpnw1b1xb15" path="res://PressStart2P.ttf" id="3_j2dne"]
 [ext_resource type="Script" uid="uid://2d4pn7n7mbpf" path="res://Scripts/setting_sliders.gd" id="4_j2dne"]
 
-[node name="Settings" type="Control" unique_id=235199108]
+[node name="Settings" type="CanvasLayer" unique_id=1429472495]
 process_mode = 3
-layout_mode = 3
+layer = 3
+script = ExtResource("1_aaqfp")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=104345509]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=294237206]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_6kysc")
-script = ExtResource("1_aaqfp")
-
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=294237206]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 20
@@ -138,7 +140,8 @@ text = "SENSITIVITY"
 [node name="Slider" type="HSlider" parent="MarginContainer/VBoxContainer/GameplayOptions/Sensi" unique_id=1369361812]
 layout_mode = 2
 size_flags_horizontal = 3
-value = 100.0
+min_value = 10.0
+value = 50.0
 script = ExtResource("4_j2dne")
 
 [node name="Value" type="Label" parent="MarginContainer/VBoxContainer/GameplayOptions/Sensi" unique_id=1318545333]

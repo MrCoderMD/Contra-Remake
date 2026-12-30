@@ -14,10 +14,10 @@ func _on_resume_pressed() -> void:
 func _on_main_menu_pressed() -> void:
 	Config.save_play_settings("hiscore",Global.hiscore)
 	Config.save_play_settings("level",Global.level)
-	get_tree().paused=true
+	get_tree().paused=false
 	get_tree().change_scene_to_file("res://Scenes/title_screen.tscn")
 
 func _on_option_pressed() -> void:
 	var settings=load("res://Scenes/settings.tscn").instantiate()
-	self.add_child(settings)
+	add_sibling(settings)
 	settings.is_child=true

@@ -12,6 +12,7 @@ shader_parameter/blur_amount = 4.0
 
 [node name="PauseMenu" type="CanvasLayer" unique_id=381641263]
 process_mode = 3
+layer = 2
 script = ExtResource("1_1och7")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1165180456]

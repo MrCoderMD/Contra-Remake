@@ -98,9 +98,18 @@ border_color = Color(0.972549, 0.72156864, 0, 1)
 border_blend = true
 expand_margin_top = 3.0
 
-[node name="Layout" type="Node2D" unique_id=725876923]
+[node name="Layout" type="CanvasLayer" unique_id=1657451245]
 process_mode = 3
+layer = 4
 script = ExtResource("1_fm8au")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1275306419]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
 
 [node name="joystick" type="Sprite2D" parent="." unique_id=1751179984]
 position = Vector2(60.999992, 174)
@@ -112,11 +121,13 @@ script = ExtResource("3_yohy4")
 position = Vector2(393, 133)
 scale = Vector2(0.05, 0.05)
 texture = ExtResource("4_yohy4")
+script = ExtResource("3_yohy4")
 
 [node name="pause" type="Sprite2D" parent="." unique_id=1046675619]
 position = Vector2(413, 14.000004)
 scale = Vector2(0.05, 0.05)
 texture = ExtResource("2_lvm3a")
+script = ExtResource("3_yohy4")
 
 [node name="shoot" type="Sprite2D" parent="." unique_id=772144319]
 position = Vector2(375, 196)
@@ -291,10 +302,10 @@ text = "COLLAPSE
 "
 icon_alignment = 1
 
-[connection signal="value_changed" from="Control/SoundOptions/Size/Slider" to="." method="_on_size_slider_value_changed"]
 [connection signal="value_changed" from="Control/SoundOptions/Size/Slider" to="Control/SoundOptions/Size/Slider" method="_on_value_changed"]
-[connection signal="value_changed" from="Control/SoundOptions/Opacity/Slider" to="." method="_on_opacity_slider_value_changed"]
+[connection signal="value_changed" from="Control/SoundOptions/Size/Slider" to="." method="_on_size_slider_value_changed"]
 [connection signal="value_changed" from="Control/SoundOptions/Opacity/Slider" to="Control/SoundOptions/Opacity/Slider" method="_on_value_changed"]
+[connection signal="value_changed" from="Control/SoundOptions/Opacity/Slider" to="." method="_on_opacity_slider_value_changed"]
 [connection signal="button_down" from="Control/SoundOptions/Control/Up" to="." method="_on_up_pressed"]
 [connection signal="button_up" from="Control/SoundOptions/Control/Up" to="." method="_on_not_pressed"]
 [connection signal="button_down" from="Control/SoundOptions/Control/Down" to="." method="_on_down_pressed"]

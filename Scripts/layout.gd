@@ -1,4 +1,4 @@
-extends Node2D
+extends CanvasLayer
 
 @onready var button=$jump
 
@@ -6,6 +6,7 @@ var is_child:=false
 var dir:=Vector2.ZERO
 
 func _ready() -> void:
+	button.modulate=Color(1.0,0.202,0.023,1.0)
 	var controls=Config.load_control_settings()
 	for buttons in get_children():
 		if buttons is Sprite2D:

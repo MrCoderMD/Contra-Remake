@@ -1,10 +1,9 @@
 extends Node2D
 
-var knob_clampzone_size=144
+var knob_clampzone_size=36
 var deadzone_size:float
 
-@onready var area=$Area
-@onready var knob=$Area/Knob
+@onready var knob=$Knob
 
 signal joystickpressed(distance:Vector2)
 
@@ -20,8 +19,8 @@ func _process(_delta: float) -> void:
 	if knob.position==Vector2.ZERO:
 		joystickpressed.emit(Vector2.ZERO)
 	else:
-		if (knob.position-Vector2.ZERO).length()>=deadzone_size-10:
-			joystickpressed.emit((knob.position-Vector2.ZERO)/(knob.position-Vector2.ZERO).length())
+		if knob.position.length()>=deadzone_size:
+			joystickpressed.emit(knob.position.normalized())
 		else:
 			joystickpressed.emit(Vector2.ZERO)
 
@@ -40,9 +39,5 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventScreenDrag:
 		if is_pressed and touch_idx==event.index:
 			touch_pos=event.position-self.global_position
-			move_joystick()
-			
-func move_joystick():
-	var pos=touch_pos
-	pos=pos.limit_length(knob_clampzone_size)
-	knob.position=pos
+			touch_pos=touch_pos.limit_length(knob_clampzone_size)
+			knob.position=touch_pos

@@ -16,7 +16,6 @@ radius = 20.0
 radius = 16.0
 
 [node name="UI" type="CanvasLayer" unique_id=1787892788]
-layer = 2
 script = ExtResource("1_q7pk6")
 
 [node name="joystick" parent="." unique_id=87661162 instance=ExtResource("1_2246s")]
